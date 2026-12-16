@@ -1,0 +1,18 @@
+{
+  "name": "antd",
+  "label": "Ant Design",
+  "description": "Ant Design (antd), the React components of the Ant Design system.",
+  "packages": {
+    "antd": "6.7.2",
+    "@ant-design/icons": "6.3.4"
+  },
+  "entry": "entry.jsx",
+  "sample": "sample-menu.tsx",
+  "components": "components.md",
+  "docs": "https://ant.design/",
+  "docsPage": {
+    "url": "https://ant.design/components/{slug}",
+    "slug": "name",
+    "packages": "^antd$"
+  }
+}

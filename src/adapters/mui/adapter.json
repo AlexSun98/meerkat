@@ -1,0 +1,20 @@
+{
+  "name": "mui",
+  "label": "Material UI",
+  "description": "Material UI (MUI), the React components of Google's Material Design.",
+  "packages": {
+    "@mui/material": "9.6.0",
+    "@mui/icons-material": "9.6.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1"
+  },
+  "entry": "entry.jsx",
+  "sample": "sample-menu.tsx",
+  "components": "components.md",
+  "docs": "https://mui.com/material-ui/",
+  "docsPage": {
+    "url": "https://mui.com/material-ui/api/{slug}/",
+    "slug": "name",
+    "packages": "^@mui/material$"
+  }
+}

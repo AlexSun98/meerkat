@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- Meerkat page shell (the source of the page skeleton).
+     scripts/build-offline.js turns this file into adapters/<adapter>/template.html: it puts shell.css, the empty spec
+     (skeleton-spec.html), the core and the shell scripts, the runtime, the precompiled Tailwind and the sample menu of the
+     adapter in place of their marks. An agent does not edit a built page. It writes src/proto.tsx and src/spec.html,
+     and assemble.js builds index.html. The rules of this file are in references/page-structure.md. The star marks are replace points.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>★System name prototype</title>
+<!-- The styles of the page shell (shell.css). Keep this block BEFORE Tailwind -->
+<style id="chromeBase">
+/* @@SHELL_CSS@@ */
+</style>
+<!-- Tailwind from the CDN: a build input only. scripts/build-offline.js puts the precompiled CSS inline in template.html.
+     The shell does not use Tailwind classes. Tailwind stays for its base reset, which the adapters were tuned with -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- React, the design system of the adapter and the TSX compiler: a build input only. The offline file has adapters/<adapter>/runtime.js inline -->
+<script src="runtime.js"></script>
+</head>
+<!-- ★ data-module = the system name (the file names of the exports start with it). data-active-menu = the id of the screen that opens first -->
+<body data-module="★System name" data-active-menu="demo" data-spec="shown" data-badges="on" data-width="full" data-scenario="default">
+
+<!-- The banner of the read-only handoff copy: it shows only with data-lock="deliver" -->
+<div id="deliverBanner" data-chrome role="note"><b>Handoff copy</b><span>This file is the requirement. To change it, ask the product manager.</span><span id="deliverOpen"></span></div>
+
+<!-- The top bar: system name and status, then the designer tools and Share -->
+<header id="topBar" data-chrome>
+  <div class="mk-tb-l">
+    <span id="tbName" class="mk-tb-name"></span>
+    <span id="tbStatus" class="mk-status" data-s="draft" title="The status of the spec, from the product layer"><span class="mk-dot" aria-hidden="true"></span><span id="tbStatusText">Draft</span></span>
+    <!-- Every screen of the prototype. The home icon marks the screen that opens first (view.js, V.renderScreens) -->
+    <nav id="screenNav" aria-label="Screens" hidden></nav>
+  </div>
+  <div class="mk-tb-r">
+    <button type="button" id="tbBadges" class="mk-tgl" aria-pressed="true" title="Show or hide the number badges"><span class="mk-tgl-sw" aria-hidden="true"></span>Badges</button>
+    <div class="mk-seg" role="group" aria-label="Prototype width">
+      <button type="button" data-w="1280" aria-pressed="false">1280</button><button type="button" data-w="1440" aria-pressed="false">1440</button><button type="button" data-w="full" aria-pressed="true">Full</button>
+    </div>
+    <label class="mk-state"><span>State</span><select id="stateSelect"></select></label>
+    <span class="mk-tb-sep" aria-hidden="true"></span>
+    <button type="button" id="tbHelp" class="mk-ibtn" aria-label="Help" aria-expanded="false" aria-controls="helpPop">?</button>
+    <button type="button" id="tbShare" class="mk-btn mk-btn-pri" aria-haspopup="menu" aria-expanded="false" aria-controls="shareMenu">Share</button>
+  </div>
+</header>
+
+<!-- The first-run tip: one line, closed with one click, remembered in this browser -->
+<div id="firstTip" data-chrome hidden><span id="firstTipText"></span><button type="button" id="firstTipClose" class="mk-ibtn mk-ibtn-sm" aria-label="Close the tip"></button></div>
+
+<div id="pageRoot">
+
+  <!-- ==================== The prototype canvas (React owns #app) ==================== -->
+  <div id="protoWrap">
+    <!-- Every function number of the screen. A click brings it into view (view-reveal.js) -->
+    <div id="fnBar" data-chrome hidden></div>
+    <div id="app"></div>
+  </div>
+
+  <!-- Drag to resize the panel. Double click: back to 400 px -->
+  <div id="panelResizer" data-chrome role="separator" aria-orientation="vertical" aria-label="Resize the panel" tabindex="0"></div>
+
+  <!-- ==================== The panel: Decide, Product, Spec, Build, Test ==================== -->
+  <aside id="specAside" data-chrome data-tab="decide" aria-label="Spec panel">
+    <div id="panelRail">
+      <button type="button" id="panelExpand" class="mk-ibtn" aria-label="Open the panel"></button>
+      <div class="mk-rail-n"><span id="railCount" class="mk-count">0</span><span>open</span></div>
+    </div>
+    <div id="panelHead">
+      <div id="panelTabs" role="tablist" aria-label="Panel">
+        <button type="button" role="tab" id="tabDecide" data-tab="decide" aria-controls="decidePane" aria-selected="true">Decide <span id="cntDecide" class="mk-count">0</span></button>
+        <button type="button" role="tab" id="tabProduct" data-tab="product" aria-controls="specBody" aria-selected="false" title="The whole product: problem, goals, users, all screens">Product</button>
+        <button type="button" role="tab" id="tabSpec" data-tab="spec" aria-controls="specBody" aria-selected="false" title="The screen that shows now, and its functions">Spec</button>
+        <button type="button" role="tab" id="tabBuild" data-tab="build" aria-controls="buildPane" aria-selected="false" title="For developers: the code, the components, Markdown">Build</button>
+        <button type="button" role="tab" id="tabTest" data-tab="test" aria-controls="testPane" aria-selected="false" title="Where each check runs: Storybook, E2E or a person. Play the checks">Test</button>
+      </div>
+      <button type="button" id="panelCollapse" class="mk-ibtn" aria-label="Collapse the panel"></button>
+    </div>
+    <div id="specNav"></div>
+    <div id="needBar" role="group" aria-label="Items that need you" hidden></div>
+    <div id="decidePane" role="tabpanel" aria-labelledby="tabDecide" tabindex="-1"></div>
+    <!-- The spec: static DOM. Only #specBody is saved and merged. assemble.js replaces everything between its open tag and the end marker -->
+    <div id="specBody" role="tabpanel" aria-labelledby="tabSpec">
+<!-- @@SPEC@@ -->
+    </div><!-- /specBody -->
+    <div id="buildPane" role="tabpanel" aria-labelledby="tabBuild" tabindex="-1"></div>
+    <div id="testPane" role="tabpanel" aria-labelledby="tabTest" tabindex="-1"></div>
+    <div id="panelFooter"><span id="saveStatus" role="status" aria-live="polite"></span><button type="button" id="authorBtn" class="mk-link"></button></div>
+  </aside>
+</div>
+
+<!-- Overlays of the shell. They are outside #app and #specBody, so React does not overwrite them and they are not saved -->
+<div id="exportToast" data-chrome role="status" hidden>
+  <div id="etTitle" class="mk-et-t"></div>
+  <div id="etName" class="mk-et-n"></div>
+  <div id="etHint" class="mk-et-h"></div>
+  <div class="mk-et-a"><button type="button" id="etCopyBtn" class="mk-btn mk-btn-sm mk-btn-pri">Copy the message</button><button type="button" id="etClose" class="mk-btn mk-btn-sm">Close</button></div>
+</div>
+<div id="exportChoice" data-chrome hidden>
+  <div class="mk-back"><div class="mk-dlg" role="dialog" aria-modal="true" aria-labelledby="ecTitle">
+    <h2 id="ecTitle">Some decisions are still open</h2>
+    <p id="ecText"></p>
+    <div class="mk-dlg-a"><button type="button" id="ecCancel" class="mk-btn">Cancel</button><button type="button" id="ecShow" class="mk-btn">Show open decisions</button><button type="button" id="ecGo" class="mk-btn mk-btn-pri">Download anyway</button></div>
+  </div></div>
+</div>
+<div id="shareMenu" data-chrome role="menu" aria-label="Share" hidden>
+  <button type="button" role="menuitem" class="mk-mi mk-mi-pri mk-edit-only" data-share="review"><span class="mk-mi-t">Copy review for the agent</span><span class="mk-mi-s" id="shareReviewSub">Your decisions and comments as short text</span></button>
+  <button type="button" role="menuitem" class="mk-mi mk-edit-only" data-share="reviewFile"><span class="mk-mi-t">Download review file (.txt)</span><span class="mk-mi-s">The same text as a file</span></button>
+  <div class="mk-mi-sep mk-edit-only" role="separator"></div>
+  <button type="button" role="menuitem" class="mk-mi mk-edit-only" data-share="edit"><span class="mk-mi-t">Download editable copy (.html)</span><span class="mk-mi-s">The whole page with your changes, for another reviewer</span></button>
+  <button type="button" role="menuitem" class="mk-mi mk-edit-only" data-share="deliver"><span class="mk-mi-t">Download handoff copy (.html)</span><span class="mk-mi-s" id="shareDeliverSub">Read-only, for developers</span></button>
+  <div class="mk-mi-sep mk-edit-only" role="separator"></div>
+  <button type="button" role="menuitem" class="mk-mi" data-share="md"><span class="mk-mi-t">Copy spec as Markdown</span><span class="mk-mi-s">The product, the screens table and every screen</span></button>
+</div>
+<div id="helpPop" data-chrome role="dialog" aria-label="Help" hidden>
+  <h3 class="mk-help-h">Review a screen in 3 checks</h3>
+  <p>Pick a screen at the top. The house marks the screen where the prototype starts.</p>
+  <ol class="mk-help-steps">
+    <li><strong>Does it match?</strong> Click a number on the prototype, or a chip in the Functions bar. The spec opens at the same function. Point to a column or field name in the spec to see it boxed in the prototype.</li>
+    <li><strong>Does it work?</strong> Use the State menu at the top, or click a row in Screen states, to see empty, loading and error. Read "Done when" in each function: each line is one check.</li>
+    <li><strong>Does it look right?</strong> In "Built with", each name opens its page in the design system. Designers and design QA compare spacing, colour and text with it.</li>
+  </ol>
+  <p>Then open Decide. Accept, change or ask about each open point. Your work stays in this browser until you click Share.</p>
+  <div class="mk-help-keys">Keys: 1 to 9 go to a function. [ and ] go back and next. In Decide: J and K move, A accepts.</div>
+  <div class="mk-help-links"><button type="button" id="helpTip" class="mk-link">Show the first-run tip again</button><button type="button" id="helpRestore" class="mk-link mk-link-danger mk-edit-only">Restore the spec from the file</button></div>
+</div>
+<div id="badgeTip" data-chrome role="tooltip" hidden></div>
+<div id="fieldTools" data-chrome hidden><span id="ftMeta"></span><button type="button" id="ftEdit" class="mk-ibtn mk-ibtn-sm" aria-label="Edit this field"></button></div>
+<div id="editBar" data-chrome hidden><button type="button" id="ebSave" class="mk-btn mk-btn-sm mk-btn-pri">Save</button><button type="button" id="ebCancel" class="mk-btn mk-btn-sm">Cancel</button><span id="ebHint"></span></div>
+<div id="pageToast" data-chrome role="status" aria-live="polite" hidden></div>
+<div id="dialogHost" data-chrome></div>
+
+<!-- ==================== The prototype code (the render does not overwrite it; an export keeps it as it is) ==================== -->
+<script type="text/x-template" id="protoTpl">
+/* =====================================================================================
+   The prototype code: TSX with the components of the adapter. The page compiles it when it opens.
+
+   Rules (the left side shows an error box when one is broken):
+   - No import lines and no export lines. Each export of the adapter's packages is in scope by its name,
+     with the React hooks (useState ...). The adapter's components.md lists them.
+   - Helpers of the page: Numbered and Num (the number badges), useMenu (the screen that shows),
+     useScenario (the screen state that the State select shows), useReveal (the steps to a hidden function number).
+   - function App() is the root. The page mounts it inside the root of the adapter (theme, toasts, dialogs).
+   - The code of one screen is one top-level function Menu_<screen id>. <screen id> is the data-screen of its layer.
+     A large screen can have parts: Menu_<screen id>_<Part>.
+   - Use the components and the tokens of the adapter only. Write no colour and no font size of your own.
+   ===================================================================================== */
+
+/* @@SAMPLE_MENU@@ */
+</script>
+
+<!-- ==================== The core and the shell: spec model, panel, review, share, prototype mount ==================== -->
+<script id="meerkatShell">
+var PROTO_KEY = "proto-★system-x1y2z3";
+/* @@SHELL_JS@@ */
+</script>
+</body>
+</html>

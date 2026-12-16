@@ -1,0 +1,342 @@
+<!-- ========== Product layer: one per file. Why and for whom. No screen or function facts ========== -->
+      <article data-layer="product" data-label="Room booking" data-status="Draft">
+        <section data-part="problem"><h3>Problem</h3>
+          <div data-edit data-id="product.problem">The office has 12 meeting rooms. Staff book them in a shared spreadsheet.
+Two people often book the same room for the same time.
+Nobody can see which rooms are free right now.
+A small web app replaces the spreadsheet, stops double bookings and shows the free rooms.</div>
+        </section>
+        <section data-part="users"><h3>Users and roles</h3>
+          <table>
+            <thead><tr><th data-col="role" data-lock style="width:28%">Role</th><th data-col="what-they-do-here">What they do here</th><th data-col="notes" style="width:28%">Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">Staff</td><td data-edit data-id="product.users.staff.what-they-do-here">Find a free room, book it for their own meetings, see and cancel their own bookings</td><td data-edit data-optional data-id="product.users.staff.notes"></td></tr>
+              <tr><td class="lock">Office manager</td><td data-edit data-id="product.users.office-manager.what-they-do-here">Looks after the rooms. Takes a room out of use, for example for repairs</td><td data-edit data-suggest="The office manager also books rooms, the same as staff" data-basis="The office manager is also a member of the staff. Not stated in the requirement" data-id="product.users.office-manager.notes"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="goals"><h3>Goals and non-goals</h3>
+          <table>
+            <thead><tr><th data-col="kind" data-lock style="width:22%">Kind</th><th data-col="statement">Statement</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">Goals</td><td data-edit data-id="product.goals.goals.statement">No room has two bookings at the same time. Everyone can see which rooms are free now. Staff book and cancel rooms without the spreadsheet.</td></tr>
+              <tr><td class="lock">Non-goals</td><td data-edit data-suggest="No screen to add, edit or delete a room. No repeating bookings. No calendar or email invites. No edit of a booking: cancel and book again." data-basis="Not in the requirement. A reader could expect them" data-id="product.goals.non-goals.statement"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="metrics"><h3>Success metrics</h3>
+          <table>
+            <thead><tr><th data-col="metric">Metric</th><th data-col="today" style="width:18%">Today</th><th data-col="target" style="width:18%">Target</th><th data-col="how-it-is-measured">How it is measured</th></tr></thead>
+            <tbody>
+              <tr><td data-edit data-suggest="Double bookings of a room each month" data-basis="From the problem of the requirement: two people often book the same room" data-id="product.metrics.r1.metric"></td><td data-edit data-id="product.metrics.r1.today"></td><td data-edit data-id="product.metrics.r1.target"></td><td data-edit data-suggest="Today: count the clashes in the spreadsheet. After release: count the refused clash attempts in the app" data-basis="From the problem of the requirement" data-id="product.metrics.r1.how-it-is-measured"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="journeys"><h3>Key journeys</h3>
+          <ol>
+            <li data-edit data-id="product.journeys.1">Book a free room: 1. Rooms 1: find a free room for the meeting. 2. Rooms 2: book it. 3. My bookings 1: see the booking in the list.</li>
+            <li data-edit data-id="product.journeys.2">Cancel a booking: 1. My bookings 1: find the booking. 2. My bookings 2: open it. 3. My bookings 3: cancel it. 4. Rooms 1: the room is free for that time again.</li>
+            <li data-edit data-id="product.journeys.3">Take a room out of use: 1. Rooms 3: take the room out of use. 2. Rooms 1: the room shows Out of use, and nobody can book it.</li>
+          </ol>
+        </section>
+        <section data-part="data"><h3>Data and integrations</h3>
+          <table>
+            <thead><tr><th data-col="entity-or-system" data-lock style="width:26%">Entity or system</th><th data-col="used-by" data-lock style="width:22%">Used by</th><th data-col="source">Source</th><th data-col="notes" style="width:22%">Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">Room</td><td class="lock">Rooms, My bookings</td><td data-edit data-suggest="This product. The office manager keeps the list of the 12 rooms" data-basis="From the requirement: the office manager looks after the rooms" data-id="product.data.room.source"></td><td data-edit data-suggest="The rooms are loaded once at the start. No screen adds or edits a room in this release" data-basis="The requirement names no add or edit of a room" data-id="product.data.room.notes"></td></tr>
+              <tr><td class="lock">Booking</td><td class="lock">Rooms, My bookings</td><td data-edit data-id="product.data.booking.source">This product. It replaces the shared spreadsheet</td><td data-edit data-optional data-id="product.data.booking.notes"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="quality"><h3>Quality</h3>
+          <table>
+            <thead><tr><th data-col="area" data-lock style="width:28%">Area</th><th data-col="requirement">Requirement</th><th data-col="how-it-is-checked" style="width:28%">How it is checked</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">Performance</td><td data-edit data-suggest="The room list shows within 2 seconds. Free now is correct to the minute" data-basis="Product default" data-id="product.quality.performance.requirement"></td><td data-edit data-optional data-id="product.quality.performance.how-it-is-checked"></td></tr>
+              <tr><td class="lock">Browsers and devices</td><td data-edit data-id="product.quality.browsers-and-devices.requirement">Product default</td><td data-edit data-optional data-id="product.quality.browsers-and-devices.how-it-is-checked"></td></tr>
+              <tr><td class="lock">Accessibility</td><td data-edit data-id="product.quality.accessibility.requirement">Product default</td><td data-edit data-optional data-id="product.quality.accessibility.how-it-is-checked"></td></tr>
+              <tr><td class="lock">Security and privacy</td><td data-edit data-suggest="Only signed-in staff use the app. A person sees the titles of their own bookings only" data-basis="Product default. Who sees other bookings is an open question" data-id="product.quality.security-and-privacy.requirement"></td><td data-edit data-optional data-id="product.quality.security-and-privacy.how-it-is-checked"></td></tr>
+              <tr><td class="lock">Audit</td><td data-edit data-suggest="Keep who booked, cancelled or took a room out of use, and when" data-basis="The problem is double bookings, so a person must be able to see who booked a room" data-id="product.quality.audit.requirement"></td><td data-edit data-optional data-id="product.quality.audit.how-it-is-checked"></td></tr>
+              <tr><td class="lock">Locale and formats</td><td data-edit data-suggest="Dates as Wed 2 Dec 2026. Times as 24-hour hh:mm, in the time zone of the office" data-basis="The prototype does this" data-id="product.quality.locale-and-formats.requirement"></td><td data-edit data-optional data-id="product.quality.locale-and-formats.how-it-is-checked"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="questions"><h3>Open questions</h3>
+          <ul>
+            <li data-edit data-q="Can a person see the bookings of other people?" data-suggest="Partly. Rooms shows that a room is in use and until when. It shows no name and no title of another person's booking" data-basis="From the requirement, Not decided yet. The prototype shows only In use until and the end time" data-id="product.q1"></li>
+            <li data-edit data-q="Do the bookings in the shared spreadsheet move into the app before the release?" data-id="product.q2"></li>
+          </ul>
+        </section>
+        <section data-part="changelog"><h3>Change log</h3>
+          <table>
+            <thead><tr><th data-col="version" data-lock style="width:14%">Version</th><th data-col="date" data-lock style="width:24%">Date</th><th data-col="author" data-lock style="width:20%">Author</th><th data-col="what-changed" data-lock>What changed</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">0.1</td><td class="lock">2026-12-02</td><td class="lock">Agent</td><td class="lock">First prototype and spec from the requirement: Rooms and My bookings</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <aside data-part="comments" hidden></aside>
+      </article>
+
+      <!-- ========== Screen: Rooms ========== -->
+      <article data-layer="screen" data-screen="rooms" data-label="Rooms">
+        <section data-part="where"><h3>Where</h3>
+          <div data-edit data-id="rooms.where">Main navigation, Rooms. The app opens on this screen.</div>
+        </section>
+        <section data-part="purpose"><h3>Purpose</h3>
+          <div data-edit data-id="rooms.purpose">Staff see which rooms are free now, find a room that fits the meeting and book it. The office manager takes a room out of use.</div>
+        </section>
+        <section data-part="access"><h3>Who can open</h3>
+          <div data-edit data-suggest="Staff, Office manager" data-basis="From the requirement: staff book rooms, the office manager looks after them" data-id="rooms.access"></div>
+        </section>
+        <section data-part="states"><h3>Screen states</h3>
+          <table>
+            <thead><tr><th data-col="state" data-lock style="width:22%">State</th><th data-col="in-prototype" data-lock style="width:16%">In prototype</th><th data-col="when-it-happens">When it happens</th><th data-col="what-shows">What shows</th></tr></thead>
+            <tbody>
+              <tr data-state="loading"><td class="lock">Loading</td><td class="lock">Yes</td><td data-edit data-id="rooms.states.loading.when-it-happens">The room list is fetched</td><td data-edit data-id="rooms.states.loading.what-shows">Placeholder rows in the table</td></tr>
+              <tr data-state="empty"><td class="lock">Empty</td><td class="lock">Yes</td><td data-edit data-id="rooms.states.empty.when-it-happens">No room is set up in the app</td><td data-edit data-id="rooms.states.empty.what-shows">"No rooms to show" and a line that says to ask the office manager</td></tr>
+              <tr data-state="no-results"><td class="lock">No results</td><td class="lock">Yes</td><td data-edit data-id="rooms.states.no-results.when-it-happens">The search, Floor or People match no room</td><td data-edit data-id="rooms.states.no-results.what-shows">"No rooms match" and a Clear filters button</td></tr>
+              <tr data-state="error"><td class="lock">Load failed</td><td class="lock">Yes</td><td data-edit data-id="rooms.states.error.when-it-happens">The server or the network fails</td><td data-edit data-id="rooms.states.error.what-shows">"Could not load the rooms" with Try again</td></tr>
+              <tr data-state="no-access"><td class="lock">No access</td><td class="lock">No</td><td data-edit data-id="rooms.states.no-access.when-it-happens">The person is not signed in</td><td data-edit data-suggest="The sign-in page shows" data-basis="Common rule, not in the requirement" data-id="rooms.states.no-access.what-shows"></td></tr>
+              <tr data-state="saving"><td class="lock">Saving</td><td class="lock">Yes</td><td data-edit data-id="rooms.states.saving.when-it-happens">A booking is being saved</td><td data-edit data-id="rooms.states.saving.what-shows">The Book dialog stays open. Its buttons are disabled, and Confirm booking says Booking...</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="flow"><h3>Status flow</h3>
+          <table>
+            <thead><tr><th data-col="from" data-lock>From</th><th data-col="action" data-lock>Action</th><th data-col="to" data-lock>To</th><th data-col="who-can-do-it">Who can do it</th><th data-col="condition">Condition</th><th data-col="notes">Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">Bookable</td><td class="lock">3 Take a room out of use</td><td class="lock">Out of use</td><td data-edit data-suggest="Office manager" data-basis="From the requirement: the office manager can take a room out of use" data-id="rooms.flow.bookable.who-can-do-it"></td><td data-edit data-optional data-id="rooms.flow.bookable.condition"></td><td data-edit data-suggest="Out of use back to Bookable is not built. See the question of function 3" data-basis="The requirement names only taking a room out of use" data-id="rooms.flow.bookable.notes"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="functions"><h3>Functions</h3>
+
+          <section data-layer="function" data-k="1" data-type="list" data-id="rooms.f1">
+            <h4 data-part="name">Room list</h4>
+            <div data-part="priority" data-edit data-suggest="P0" data-basis="The purpose of the screen" data-id="rooms.f1.priority"></div>
+            <div data-part="who" data-edit data-suggest="Staff, Office manager" data-basis="From the requirement: staff book rooms, the office manager looks after them" data-id="rooms.f1.who"></div>
+            <div data-part="which-data" data-edit data-suggest="Everyone sees all rooms. A booking of another person shows only as In use until and the end time" data-basis="From the requirement: see which rooms are free now. Who sees other bookings is not decided" data-id="rooms.f1.which-data"></div>
+            <div data-part="components" class="lock">Table, TableContainer, TableHead, TableBody, TableRow, TableCell, Paper, TextField (search, select, number), InputAdornment, SearchIcon, MenuItem, Chip, Button, IconButton, MoreVertIcon, Skeleton, Alert, Typography, Stack, Box</div>
+            <div data-part="interaction" data-edit data-id="rooms.f1.interaction">The screen opens on the list of all rooms.
+Type in "Search by room name" to show the rooms whose name has the text.
+Pick a floor in Floor to show the rooms on that floor.
+Type a number in People to show the rooms that hold at least that many people.
+Clear filters empties the search and the filters.
+Book on a row opens the Book dialog (function 2). The three-dot button opens the row menu (function 3).</div>
+            <table data-part="columns">
+              <thead><tr><th data-col="element" data-lock style="width:24%">Element</th><th data-col="how-it-shows">How it shows</th><th data-col="notes" style="width:26%">Notes</th></tr></thead>
+              <tbody>
+                <tr><td class="lock">Name</td><td data-edit data-id="rooms.f1.columns.name.how-it-shows">Text</td><td data-edit data-optional data-id="rooms.f1.columns.name.notes"></td></tr>
+                <tr><td class="lock">Floor</td><td data-edit data-id="rooms.f1.columns.floor.how-it-shows">The floor number</td><td data-edit data-optional data-id="rooms.f1.columns.floor.notes"></td></tr>
+                <tr><td class="lock">Seats</td><td data-edit data-id="rooms.f1.columns.seats.how-it-shows">How many people fit. A number, right-aligned</td><td data-edit data-optional data-id="rooms.f1.columns.seats.notes"></td></tr>
+                <tr><td class="lock">Equipment</td><td data-edit data-id="rooms.f1.columns.equipment.how-it-shows">The names with commas: Screen, Video call kit, Whiteboard. "None" when the room has none</td><td data-edit data-optional data-id="rooms.f1.columns.equipment.notes"></td></tr>
+                <tr><td class="lock">Now</td><td data-edit data-id="rooms.f1.columns.now.how-it-shows">A status badge: "Free now" with the positive tone, "In use until hh:mm" with the warning tone, or "Out of use" with the neutral tone</td><td data-edit data-optional data-id="rooms.f1.columns.now.notes"></td></tr>
+                <tr><td class="lock">Actions</td><td data-edit data-id="rooms.f1.columns.actions.how-it-shows">A Book button and a three-dot button for the row menu</td><td data-edit data-id="rooms.f1.columns.actions.notes">Book is disabled when the room is out of use</td></tr>
+              </tbody>
+            </table>
+            <div data-part="calculations" data-edit data-suggest="Free now: the room is not out of use, and no booking of the room covers the time now. In use until: the end time of the booking that covers the time now." data-basis="From the requirement: whether the room is free now. The prototype does this" data-id="rooms.f1.calculations"></div>
+            <div data-part="notes" data-edit data-id="rooms.f1.notes">The prototype uses a fixed clock: Wed 2 Dec 2026, 10:20. Free now and In use until use it.</div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="rooms-1.1" data-path="happy" data-id="ac:rooms-1.1">Given the rooms load, when the screen opens, then each row shows name, floor, seats, equipment and Now, sorted by floor and then by name.</li>
+              <li data-edit data-ac="rooms-1.2" data-path="happy" data-id="ac:rooms-1.2">Given a search text, when the user types it, then the list shows only the rooms whose name contains the text.</li>
+              <li data-edit data-ac="rooms-1.3" data-path="happy" data-id="ac:rooms-1.3">Given a floor is picked in Floor, when the list updates, then it shows only the rooms on that floor.</li>
+              <li data-edit data-ac="rooms-1.4" data-path="happy" data-id="ac:rooms-1.4">Given a number in People, when the list updates, then it shows only the rooms that hold at least that many people.</li>
+              <li data-edit data-ac="rooms-1.5" data-path="edge" data-id="ac:rooms-1.5">Given a room is out of use, when the list shows, then its Now cell says "Out of use" and its Book button is disabled.</li>
+              <li data-edit data-ac="rooms-1.6" data-path="edge" data-id="ac:rooms-1.6">Given a booking covers the time now, when the list shows, then the Now cell of that room says "In use until" and the end time.</li>
+              <li data-edit data-ac="rooms-1.7" data-path="error" data-id="ac:rooms-1.7">Given no room matches the search and the filters, when the list updates, then it shows "No rooms match" and a Clear filters button.</li>
+              <li data-edit data-ac="rooms-1.8" data-path="error" data-id="ac:rooms-1.8">Given the room list fails to load, when the screen opens, then it shows "Could not load the rooms" with Try again.</li>
+            </ol>
+          </section>
+
+          <section data-layer="function" data-k="2" data-type="form-create" data-id="rooms.f2">
+            <h4 data-part="name">Book a room</h4>
+            <div data-part="priority" data-edit data-suggest="P0" data-basis="The main job of the app" data-id="rooms.f2.priority"></div>
+            <div data-part="who" data-edit data-suggest="Staff, Office manager" data-basis="From the requirement: staff book rooms for their own meetings" data-id="rooms.f2.who"></div>
+            <div data-part="which-data" data-edit data-optional data-id="rooms.f2.which-data"></div>
+            <div data-part="components" class="lock">Dialog, DialogTitle, DialogContent, DialogActions, TextField (date, time, text, number), Alert, Button, Snackbar, Typography, Stack</div>
+            <div data-part="interaction" data-edit data-id="rooms.f2.interaction">Click Book on a row of the list. A dialog opens (not a page), with the floor, seats and equipment of the room.
+Pick the date, the start time and the end time. Type a title and the number of people.
+Click Confirm booking. The checks run. A message shows under each field that is wrong.
+When the room already has a booking at that time, a message at the top of the dialog says so.
+When all is right, the dialog closes and a message says "Booked" with the room, the date and the times.
+Cancel closes the dialog and books nothing.</div>
+            <table data-part="fields">
+              <thead><tr><th data-col="element" data-lock>Element</th><th data-col="type" data-lock>Type</th><th data-col="required" data-lock>Required</th><th data-col="check-rule" data-lock>Check rule</th><th data-col="default" data-lock>Default</th><th data-col="notes">Notes</th></tr></thead>
+              <tbody>
+                <tr><td class="lock">Date</td><td class="lock">TextField, type date</td><td class="lock">Yes</td><td class="lock">Today or later</td><td class="lock">Today</td><td data-edit data-suggest="The field shows the date format of the browser. A person can book any date ahead, with no limit" data-basis="The requirement sets no limit on how far ahead" data-id="rooms.f2.fields.date.notes"></td></tr>
+                <tr><td class="lock">Start</td><td class="lock">TextField, type time</td><td class="lock">Yes</td><td class="lock">Not before now, when the date is today</td><td class="lock">10:30, the next quarter hour</td><td data-edit data-suggest="Times move in 15-minute steps" data-basis="The shortest booking is 15 minutes" data-id="rooms.f2.fields.start.notes"></td></tr>
+                <tr><td class="lock">End</td><td class="lock">TextField, type time</td><td class="lock">Yes</td><td class="lock">After the start. 15 minutes to 4 hours after the start</td><td class="lock">30 minutes after the start</td><td data-edit data-optional data-id="rooms.f2.fields.end.notes"></td></tr>
+                <tr><td class="lock">Title</td><td class="lock">TextField</td><td class="lock">Yes</td><td class="lock">Not empty</td><td class="lock">Empty</td><td data-edit data-optional data-id="rooms.f2.fields.title.notes"></td></tr>
+                <tr><td class="lock">Number of people</td><td class="lock">TextField, type number</td><td class="lock">Yes</td><td class="lock">A whole number from 1 to the seats of the room</td><td class="lock">The People filter of the list, or empty</td><td data-edit data-optional data-id="rooms.f2.fields.number-of-people.notes"></td></tr>
+              </tbody>
+            </table>
+            <div data-part="notes" data-edit data-id="rooms.f2.notes">The prototype uses a fixed clock: Wed 2 Dec 2026, 10:20. The past-time check uses it.</div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="rooms-2.1" data-path="happy" data-id="ac:rooms-2.1">Given the Book dialog has valid values, when the user clicks Confirm booking, then the dialog closes and a message says "Booked" with the room, the date and the times.</li>
+              <li data-edit data-ac="rooms-2.2" data-path="error" data-id="ac:rooms-2.2">Given the end time is not after the start time, when the user clicks Confirm booking, then "Pick an end time after the start time" shows under End.</li>
+              <li data-edit data-ac="rooms-2.3" data-path="edge" data-id="ac:rooms-2.3">Given the booking is shorter than 15 minutes, when the user clicks Confirm booking, then "A booking is at least 15 minutes" shows under End.</li>
+              <li data-edit data-ac="rooms-2.4" data-path="edge" data-id="ac:rooms-2.4">Given the booking is longer than 4 hours, when the user clicks Confirm booking, then "A booking is at most 4 hours" shows under End.</li>
+              <li data-edit data-ac="rooms-2.5" data-path="error" data-id="ac:rooms-2.5">Given the date is today and the start time has passed, when the user clicks Confirm booking, then "Pick a start time after" the time now shows under Start.</li>
+              <li data-edit data-ac="rooms-2.6" data-path="error" data-id="ac:rooms-2.6">Given the date is before today, when the user clicks Confirm booking, then "Pick today or a later date" shows under Date.</li>
+              <li data-edit data-ac="rooms-2.7" data-path="edge" data-id="ac:rooms-2.7">Given the room has a booking that overlaps the times, when the user clicks Confirm booking, then the dialog stays open and says the room is already booked, with that booking's start and end.</li>
+              <li data-edit data-ac="rooms-2.8" data-path="edge" data-level="e2e" data-journey="server" data-id="ac:rooms-2.8">Given two people confirm the same room and time at the same moment, when the second request reaches the server, then only the first booking is saved and the second person sees the already-booked message.</li>
+              <li data-edit data-ac="rooms-2.9" data-path="error" data-id="ac:rooms-2.9">Given the number of people is more than the seats, when the user clicks Confirm booking, then a message under Number of people says how many people the room holds.</li>
+              <li data-edit data-ac="rooms-2.10" data-path="error" data-id="ac:rooms-2.10">Given the title is empty, when the user clicks Confirm booking, then "Enter a title for the meeting" shows under Title.</li>
+              <li data-edit data-ac="rooms-2.11" data-path="happy" data-level="e2e" data-journey="1" data-id="ac:rooms-2.11">Given a booking is confirmed, when the person opens My bookings, then the booking is in the list in time order.</li>
+              <li data-edit data-ac="rooms-2.12" data-path="error" data-suggest="Given the save fails, when the user clicks Confirm booking, then the dialog stays open, keeps the values and says &quot;Could not book the room. Try again.&quot;" data-basis="Common rule, not in the requirement" data-id="ac:rooms-2.12"></li>
+              <li data-edit data-ac="rooms-2.13" data-path="edge" data-suggest="Given the booking is being saved, when the user clicks Confirm booking again, then no second booking is made" data-basis="Common rule, not in the requirement. The Saving state shows the disabled buttons" data-id="ac:rooms-2.13"></li>
+            </ol>
+            <ul data-part="questions">
+              <li data-edit data-q="Does a booking hold the number of people? The Rules name it, the Book a room steps do not." data-suggest="Yes. A required field, checked against the seats of the room" data-basis="From the requirement, Rules: the number of people cannot be more than the room holds" data-id="rooms.f2.q1"></li>
+            </ul>
+          </section>
+
+          <section data-layer="function" data-k="3" data-type="other" data-id="rooms.f3">
+            <h4 data-part="name">Take a room out of use</h4>
+            <div data-part="priority" data-edit data-suggest="P1" data-basis="The requirement names it under Who uses it, not under the screens" data-id="rooms.f3.priority"></div>
+            <div data-part="who" data-edit data-suggest="Office manager" data-basis="From the requirement: the office manager can take a room out of use" data-id="rooms.f3.who"></div>
+            <div data-part="which-data" data-edit data-optional data-id="rooms.f3.which-data"></div>
+            <div data-part="components" class="lock">IconButton, MoreVertIcon, Menu, MenuItem, Dialog, DialogTitle, DialogContent, DialogActions, Button, Snackbar</div>
+            <div data-part="interaction" data-edit data-id="rooms.f3.interaction">Click the three-dot button of a row. The row menu opens.
+Click Take out of use. A confirm dialog opens.
+Click Take room out of use. The dialog closes, the row shows Out of use, and a message confirms it.
+Keep in use closes the dialog and changes nothing.</div>
+            <div data-part="notes" data-edit data-id="rooms.f3.notes">The prototype shows this action to every person. It has no role switch.</div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="rooms-3.1" data-path="happy" data-id="ac:rooms-3.1">Given a room is bookable, when the user picks Take out of use in its row menu and clicks Take room out of use, then a message says the room is out of use and its row shows "Out of use".</li>
+              <li data-edit data-ac="rooms-3.2" data-path="happy" data-id="ac:rooms-3.2">Given the confirm dialog is open, when the user clicks Keep in use, then the dialog closes and the room stays bookable.</li>
+              <li data-edit data-ac="rooms-3.3" data-path="edge" data-level="e2e" data-journey="3" data-id="ac:rooms-3.3">Given a room is out of use, when anyone sends a booking for it, then the server refuses it and the person sees that the room is out of use.</li>
+              <li data-edit data-ac="rooms-3.4" data-path="edge" data-id="ac:rooms-3.4">Given a room is already out of use, when the user opens its row menu, then Take out of use is disabled.</li>
+            </ol>
+            <ul data-part="questions">
+              <li data-edit data-q="How does a room come back into use?" data-suggest="The office manager clicks Put back in use in the row menu. Not built in this prototype" data-basis="From the requirement: out of use is for example for repairs, so it ends" data-id="rooms.f3.q1"></li>
+              <li data-edit data-q="What happens to the bookings of a room that goes out of use?" data-id="rooms.f3.q2"></li>
+            </ul>
+          </section>
+        </section>
+        <section data-part="build-notes"><h3>Build notes</h3>
+          <div class="lock">The prototype has no role switch. It shows one person who is both staff and the office manager. The rooms and the bookings live in App, so a booking made here shows on My bookings.</div>
+        </section>
+        <aside data-part="comments" hidden></aside>
+      </article>
+
+      <!-- ========== Screen: My bookings ========== -->
+      <article data-layer="screen" data-screen="mybookings" data-label="My bookings">
+        <section data-part="where"><h3>Where</h3>
+          <div data-edit data-id="mybookings.where">Main navigation, My bookings.</div>
+        </section>
+        <section data-part="purpose"><h3>Purpose</h3>
+          <div data-edit data-id="mybookings.purpose">A person sees their own coming bookings, opens one to see its details, and cancels a booking that has not started.</div>
+        </section>
+        <section data-part="access"><h3>Who can open</h3>
+          <div data-edit data-suggest="Staff, Office manager" data-basis="From the requirement: staff book rooms for their own meetings" data-id="mybookings.access"></div>
+        </section>
+        <section data-part="states"><h3>Screen states</h3>
+          <table>
+            <thead><tr><th data-col="state" data-lock style="width:22%">State</th><th data-col="in-prototype" data-lock style="width:16%">In prototype</th><th data-col="when-it-happens">When it happens</th><th data-col="what-shows">What shows</th></tr></thead>
+            <tbody>
+              <tr data-state="loading"><td class="lock">Loading</td><td class="lock">Yes</td><td data-edit data-id="mybookings.states.loading.when-it-happens">The list of my bookings is fetched</td><td data-edit data-id="mybookings.states.loading.what-shows">Placeholder rows in the table</td></tr>
+              <tr data-state="empty"><td class="lock">Empty</td><td class="lock">Yes</td><td data-edit data-id="mybookings.states.empty.when-it-happens">The person has no booking that has not ended</td><td data-edit data-id="mybookings.states.empty.what-shows">"You have no bookings" and a Find a room button that opens Rooms</td></tr>
+              <tr data-state="no-results"><td class="lock">No results</td><td class="lock">No</td><td data-edit data-id="mybookings.states.no-results.when-it-happens">Cannot happen: the list has no search and no filter</td><td data-edit data-optional data-id="mybookings.states.no-results.what-shows"></td></tr>
+              <tr data-state="error"><td class="lock">Load failed</td><td class="lock">Yes</td><td data-edit data-id="mybookings.states.error.when-it-happens">The server or the network fails</td><td data-edit data-id="mybookings.states.error.what-shows">"Could not load your bookings" with Try again</td></tr>
+              <tr data-state="no-access"><td class="lock">No access</td><td class="lock">No</td><td data-edit data-id="mybookings.states.no-access.when-it-happens">The person is not signed in</td><td data-edit data-suggest="The sign-in page shows" data-basis="Common rule, not in the requirement" data-id="mybookings.states.no-access.what-shows"></td></tr>
+              <tr data-state="saving"><td class="lock">Saving</td><td class="lock">Yes</td><td data-edit data-id="mybookings.states.saving.when-it-happens">A cancel is being saved</td><td data-edit data-id="mybookings.states.saving.what-shows">The confirm dialog stays open. Its buttons are disabled, and Cancel booking says Cancelling...</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="flow"><h3>Status flow</h3>
+          <table>
+            <thead><tr><th data-col="from" data-lock>From</th><th data-col="action" data-lock>Action</th><th data-col="to" data-lock>To</th><th data-col="who-can-do-it">Who can do it</th><th data-col="condition">Condition</th><th data-col="notes">Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">(new)</td><td class="lock">Rooms 2 Book a room</td><td class="lock">Booked</td><td data-edit data-suggest="Staff, Office manager" data-basis="From the requirement: staff book rooms" data-id="mybookings.flow.new.who-can-do-it"></td><td data-edit data-id="mybookings.flow.new.condition">The room is not out of use and has no booking at that time</td><td data-edit data-optional data-id="mybookings.flow.new.notes"></td></tr>
+              <tr><td class="lock">Booked</td><td class="lock">3 Cancel a booking</td><td class="lock">Cancelled (leaves the list)</td><td data-edit data-suggest="Staff, Office manager" data-basis="Each person cancels their own bookings. Cancel by the office manager for another person is an open question" data-id="mybookings.flow.booked.who-can-do-it"></td><td data-edit data-id="mybookings.flow.booked.condition">Before the booking starts</td><td data-edit data-optional data-id="mybookings.flow.booked.notes"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="functions"><h3>Functions</h3>
+
+          <section data-layer="function" data-k="1" data-type="list" data-id="mybookings.f1">
+            <h4 data-part="name">My booking list</h4>
+            <div data-part="priority" data-edit data-suggest="P0" data-basis="The purpose of the screen" data-id="mybookings.f1.priority"></div>
+            <div data-part="who" data-edit data-suggest="Staff, Office manager" data-basis="From the requirement: a list of my bookings" data-id="mybookings.f1.who"></div>
+            <div data-part="which-data" data-edit data-suggest="Each person sees only their own bookings" data-basis="From the requirement: a list of my bookings" data-id="mybookings.f1.which-data"></div>
+            <div data-part="components" class="lock">Table, TableContainer, TableHead, TableBody, TableRow, TableCell, Paper, Link, Skeleton, Alert, Button, Typography, Box</div>
+            <div data-part="interaction" data-edit data-id="mybookings.f1.interaction">The screen opens on the list of my bookings that have not ended. The next booking is first.
+Click the title of a booking to open its detail page (function 2).</div>
+            <table data-part="columns">
+              <thead><tr><th data-col="element" data-lock style="width:24%">Element</th><th data-col="how-it-shows">How it shows</th><th data-col="notes" style="width:26%">Notes</th></tr></thead>
+              <tbody>
+                <tr><td class="lock">Room</td><td data-edit data-id="mybookings.f1.columns.room.how-it-shows">The room name</td><td data-edit data-optional data-id="mybookings.f1.columns.room.notes"></td></tr>
+                <tr><td class="lock">Date</td><td data-edit data-id="mybookings.f1.columns.date.how-it-shows">The date, as Wed 2 Dec 2026</td><td data-edit data-optional data-id="mybookings.f1.columns.date.notes"></td></tr>
+                <tr><td class="lock">Start</td><td data-edit data-id="mybookings.f1.columns.start.how-it-shows">The time, as 24-hour hh:mm</td><td data-edit data-optional data-id="mybookings.f1.columns.start.notes"></td></tr>
+                <tr><td class="lock">End</td><td data-edit data-id="mybookings.f1.columns.end.how-it-shows">The time, as 24-hour hh:mm</td><td data-edit data-optional data-id="mybookings.f1.columns.end.notes"></td></tr>
+                <tr><td class="lock">Title</td><td data-edit data-id="mybookings.f1.columns.title.how-it-shows">A text link. A click opens the detail page</td><td data-edit data-optional data-id="mybookings.f1.columns.title.notes"></td></tr>
+              </tbody>
+            </table>
+            <div data-part="notes" data-edit data-optional data-id="mybookings.f1.notes"></div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="mybookings-1.1" data-path="happy" data-id="ac:mybookings-1.1">Given I have bookings that have not ended, when the screen opens, then each row shows room, date, start, end and title, and the next booking is first.</li>
+              <li data-edit data-ac="mybookings-1.2" data-path="edge" data-suggest="Given a booking has ended, when the list shows, then that booking is not in the list" data-basis="From the requirement: the next booking comes first. The prototype does this" data-id="ac:mybookings-1.2"></li>
+              <li data-edit data-ac="mybookings-1.3" data-path="edge" data-id="ac:mybookings-1.3">Given I have no booking that has not ended, when the screen opens, then it says "You have no bookings" and shows a Find a room button.</li>
+              <li data-edit data-ac="mybookings-1.4" data-path="error" data-id="ac:mybookings-1.4">Given the list fails to load, when the screen opens, then it shows "Could not load your bookings" with Try again.</li>
+            </ol>
+            <ul data-part="questions">
+              <li data-edit data-q="Do bookings that have ended show on My bookings?" data-suggest="No. The list shows only the bookings that have not ended" data-basis="From the requirement: the next booking comes first" data-id="mybookings.f1.q1"></li>
+            </ul>
+          </section>
+
+          <section data-layer="function" data-k="2" data-type="detail" data-id="mybookings.f2">
+            <h4 data-part="name">Booking detail</h4>
+            <div data-part="priority" data-edit data-suggest="P1" data-basis="From the requirement: open a booking to see its details" data-id="mybookings.f2.priority"></div>
+            <div data-part="who" data-edit data-suggest="Staff, Office manager" data-basis="From the requirement: a list of my bookings" data-id="mybookings.f2.who"></div>
+            <div data-part="which-data" data-edit data-optional data-id="mybookings.f2.which-data"></div>
+            <div data-part="components" class="lock">Breadcrumbs, Link, Typography, Card, CardContent, Stack, Alert, Box</div>
+            <div data-part="interaction" data-edit data-id="mybookings.f2.interaction">Click the title of a booking in the list. The detail page opens (not a dialog).
+The title is the heading. The details show under it.
+My bookings in the breadcrumbs goes back to the list.</div>
+            <table data-part="shown">
+              <thead><tr><th data-col="field" data-lock style="width:24%">Field</th><th data-col="group" data-lock style="width:22%">Group</th><th data-col="how-it-shows">How it shows</th><th data-col="notes" style="width:22%">Notes</th></tr></thead>
+              <tbody>
+                <tr><td class="lock">Title</td><td class="lock">Header</td><td data-edit data-id="mybookings.f2.shown.title.how-it-shows">The page heading</td><td data-edit data-optional data-id="mybookings.f2.shown.title.notes"></td></tr>
+                <tr><td class="lock">Room</td><td class="lock">Booking details</td><td data-edit data-id="mybookings.f2.shown.room.how-it-shows">The room name</td><td data-edit data-optional data-id="mybookings.f2.shown.room.notes"></td></tr>
+                <tr><td class="lock">Floor</td><td class="lock">Booking details</td><td data-edit data-id="mybookings.f2.shown.floor.how-it-shows">"Floor" and the number</td><td data-edit data-optional data-id="mybookings.f2.shown.floor.notes"></td></tr>
+                <tr><td class="lock">Date</td><td class="lock">Booking details</td><td data-edit data-id="mybookings.f2.shown.date.how-it-shows">The date, as Wed 2 Dec 2026</td><td data-edit data-optional data-id="mybookings.f2.shown.date.notes"></td></tr>
+                <tr><td class="lock">Start</td><td class="lock">Booking details</td><td data-edit data-id="mybookings.f2.shown.start.how-it-shows">The time, as 24-hour hh:mm</td><td data-edit data-optional data-id="mybookings.f2.shown.start.notes"></td></tr>
+                <tr><td class="lock">End</td><td class="lock">Booking details</td><td data-edit data-id="mybookings.f2.shown.end.how-it-shows">The time, as 24-hour hh:mm</td><td data-edit data-optional data-id="mybookings.f2.shown.end.notes"></td></tr>
+                <tr><td class="lock">Number of people</td><td class="lock">Booking details</td><td data-edit data-id="mybookings.f2.shown.number-of-people.how-it-shows">A number</td><td data-edit data-optional data-id="mybookings.f2.shown.number-of-people.notes"></td></tr>
+              </tbody>
+            </table>
+            <div data-part="notes" data-edit data-optional data-id="mybookings.f2.notes"></div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="mybookings-2.1" data-path="happy" data-id="ac:mybookings-2.1">Given a row of the list, when the user clicks its title, then the detail page shows the room, floor, date, start, end and number of people.</li>
+              <li data-edit data-ac="mybookings-2.2" data-path="error" data-suggest="Given the booking was cancelled in another window, when the user opens it, then the page says &quot;This booking no longer exists&quot; and shows the list" data-basis="Common rule, not in the requirement" data-id="ac:mybookings-2.2"></li>
+            </ol>
+          </section>
+
+          <section data-layer="function" data-k="3" data-type="other" data-id="mybookings.f3">
+            <h4 data-part="name">Cancel a booking</h4>
+            <div data-part="priority" data-edit data-suggest="P0" data-basis="From the requirement: cancel a booking" data-id="mybookings.f3.priority"></div>
+            <div data-part="who" data-edit data-suggest="Staff, Office manager" data-basis="Each person cancels their own bookings. Cancel by the office manager for another person is an open question" data-id="mybookings.f3.who"></div>
+            <div data-part="which-data" data-edit data-suggest="Each person cancels only their own bookings" data-basis="From the requirement, Not decided yet" data-id="mybookings.f3.which-data"></div>
+            <div data-part="components" class="lock">Button, Dialog, DialogTitle, DialogContent, DialogActions, Alert, Snackbar</div>
+            <div data-part="interaction" data-edit data-id="mybookings.f3.interaction">Click Cancel booking on the detail page. A confirm dialog opens with the room, the date and the times.
+Click Cancel booking in the dialog. The detail page closes, the list shows without the booking, and a message says "Booking cancelled".
+Keep booking closes the dialog and changes nothing.
+When the booking has started, Cancel booking is disabled and a note says why.</div>
+            <div data-part="notes" data-edit data-id="mybookings.f3.notes">The prototype uses a fixed clock: Wed 2 Dec 2026, 10:20. The booking in Kurrajong at 10:00 has started.</div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="mybookings-3.1" data-path="happy" data-id="ac:mybookings-3.1">Given a booking has not started, when the user clicks Cancel booking and confirms, then a message says "Booking cancelled" and the booking leaves the list.</li>
+              <li data-edit data-ac="mybookings-3.2" data-path="edge" data-id="ac:mybookings-3.2">Given a booking has started, when the user opens it, then Cancel booking is disabled and the page says "A booking cannot be cancelled after it starts".</li>
+              <li data-edit data-ac="mybookings-3.3" data-path="happy" data-id="ac:mybookings-3.3">Given the confirm dialog is open, when the user clicks Keep booking, then the dialog closes and the booking stays.</li>
+              <li data-edit data-ac="mybookings-3.4" data-path="edge" data-level="e2e" data-journey="server" data-id="ac:mybookings-3.4">Given the booking starts while the confirm dialog is open, when the user clicks Cancel booking, then the server refuses and the page says the booking cannot be cancelled after it starts.</li>
+              <li data-edit data-ac="mybookings-3.5" data-path="happy" data-level="e2e" data-journey="2" data-id="ac:mybookings-3.5">Given a booking is cancelled, when anyone opens Rooms, then the room is free for that time.</li>
+              <li data-edit data-ac="mybookings-3.6" data-path="error" data-suggest="Given the cancel fails, when the user clicks Cancel booking, then the dialog stays open and says &quot;Could not cancel the booking. Try again.&quot;" data-basis="Common rule, not in the requirement" data-id="ac:mybookings-3.6"></li>
+            </ol>
+            <ul data-part="questions">
+              <li data-edit data-q="Can the office manager cancel the booking of another person?" data-suggest="No, not in this release" data-basis="From the requirement, Not decided yet. No screen shows the bookings of other people" data-id="mybookings.f3.q1"></li>
+            </ul>
+          </section>
+        </section>
+        <aside data-part="comments" hidden></aside>
+      </article>

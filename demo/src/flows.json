@@ -1,0 +1,154 @@
+{
+  "rooms-1.1": { "skip": "It checks the order of the rows" },
+  "rooms-1.2": [
+    { "say": "Type gum in the search", "type": "Search by room name", "value": "gum" },
+    { "say": "Blue Gum shows", "see": "Blue Gum" },
+    { "say": "Wattle is gone", "gone": "Wattle" }
+  ],
+  "rooms-1.3": [
+    { "say": "Pick floor 3", "choose": "Floor", "option": "Floor 3" },
+    { "say": "Kurrajong on floor 3 shows", "see": "Kurrajong" },
+    { "say": "Wattle on floor 1 is gone", "gone": "Wattle" }
+  ],
+  "rooms-1.4": [
+    { "say": "Type 15 in People", "type": "People", "value": "15" },
+    { "say": "Blue Gum with 22 seats shows", "see": "Blue Gum" },
+    { "say": "Jacaranda with 14 seats is gone", "gone": "Jacaranda" }
+  ],
+  "rooms-1.5": [
+    { "say": "Search for Ironbark", "type": "Search by room name", "value": "Ironbark" },
+    { "say": "Ironbark is out of use", "see": "Out of use" }
+  ],
+  "rooms-1.6": [
+    { "say": "Search for Waratah", "type": "Search by room name", "value": "Waratah" },
+    { "say": "Waratah is in use until 11:00", "see": "In use until 11:00" }
+  ],
+  "rooms-1.7": [
+    { "say": "Search for a room that does not exist", "type": "Search by room name", "value": "Boardroom" },
+    { "say": "The list says no room matches", "see": "No rooms match" }
+  ],
+  "rooms-1.8": [
+    { "say": "Switch to the Load failed state", "state": "error" },
+    { "say": "The error shows", "see": "Could not load the rooms" }
+  ],
+  "rooms-2.1": [
+    { "say": "Click Book on Wattle", "click": "Book Wattle" },
+    { "say": "Type a title", "type": "Title", "value": "Sprint review" },
+    { "say": "Type 4 people", "type": "Number of people", "value": "4" },
+    { "say": "Click Confirm booking", "click": "Confirm booking" },
+    { "say": "The message says Booked", "see": "Booked Wattle" }
+  ],
+  "rooms-2.2": [
+    { "say": "Click Book on Wattle", "click": "Book Wattle" },
+    { "say": "Type an end time before the start", "type": "End", "value": "10:15" },
+    { "say": "Type a title", "type": "Title", "value": "Sprint review" },
+    { "say": "Type 4 people", "type": "Number of people", "value": "4" },
+    { "say": "Click Confirm booking", "click": "Confirm booking" },
+    { "say": "End says how to fix it", "see": "Pick an end time after the start time" }
+  ],
+  "rooms-2.3": [
+    { "say": "Click Book on Wattle", "click": "Book Wattle" },
+    { "say": "Type an end time 10 minutes after the start", "type": "End", "value": "10:40" },
+    { "say": "Type a title", "type": "Title", "value": "Sprint review" },
+    { "say": "Type 4 people", "type": "Number of people", "value": "4" },
+    { "say": "Click Confirm booking", "click": "Confirm booking" },
+    { "say": "End says the shortest booking", "see": "A booking is at least 15 minutes" }
+  ],
+  "rooms-2.4": [
+    { "say": "Click Book on Wattle", "click": "Book Wattle" },
+    { "say": "Type an end time over 4 hours after the start", "type": "End", "value": "15:00" },
+    { "say": "Type a title", "type": "Title", "value": "Sprint review" },
+    { "say": "Type 4 people", "type": "Number of people", "value": "4" },
+    { "say": "Click Confirm booking", "click": "Confirm booking" },
+    { "say": "End says the longest booking", "see": "A booking is at most 4 hours" }
+  ],
+  "rooms-2.5": [
+    { "say": "Click Book on Wattle", "click": "Book Wattle" },
+    { "say": "Type a start time that has passed", "type": "Start", "value": "09:00" },
+    { "say": "Type an end time", "type": "End", "value": "09:30" },
+    { "say": "Type a title", "type": "Title", "value": "Sprint review" },
+    { "say": "Type 4 people", "type": "Number of people", "value": "4" },
+    { "say": "Click Confirm booking", "click": "Confirm booking" },
+    { "say": "Start says the time has passed", "see": "Pick a start time after 10:20" }
+  ],
+  "rooms-2.6": [
+    { "say": "Click Book on Wattle", "click": "Book Wattle" },
+    { "say": "Type yesterday as the date", "type": "Date", "value": "2026-12-01" },
+    { "say": "Type a title", "type": "Title", "value": "Sprint review" },
+    { "say": "Type 4 people", "type": "Number of people", "value": "4" },
+    { "say": "Click Confirm booking", "click": "Confirm booking" },
+    { "say": "Date says how to fix it", "see": "Pick today or a later date" }
+  ],
+  "rooms-2.7": [
+    { "say": "Click Book on Wattle", "click": "Book Wattle" },
+    { "say": "Type a start time inside another booking", "type": "Start", "value": "11:30" },
+    { "say": "Type an end time", "type": "End", "value": "12:00" },
+    { "say": "Type a title", "type": "Title", "value": "Sprint review" },
+    { "say": "Type 4 people", "type": "Number of people", "value": "4" },
+    { "say": "Click Confirm booking", "click": "Confirm booking" },
+    { "say": "The dialog says the room is already booked", "see": "Wattle is already booked from 11:00 to 12:00" }
+  ],
+  "rooms-2.9": [
+    { "say": "Click Book on Wattle", "click": "Book Wattle" },
+    { "say": "Type a title", "type": "Title", "value": "Sprint review" },
+    { "say": "Type 9 people for a room of 6", "type": "Number of people", "value": "9" },
+    { "say": "Click Confirm booking", "click": "Confirm booking" },
+    { "say": "The message says how many the room holds", "see": "Wattle holds 6 people" }
+  ],
+  "rooms-2.10": [
+    { "say": "Click Book on Wattle", "click": "Book Wattle" },
+    { "say": "Type 4 people and no title", "type": "Number of people", "value": "4" },
+    { "say": "Click Confirm booking", "click": "Confirm booking" },
+    { "say": "Title asks for a title", "see": "Enter a title for the meeting" }
+  ],
+  "rooms-2.12": { "skip": "A suggestion: the prototype has no server that can fail" },
+  "rooms-2.13": { "skip": "A suggestion: the Saving state shows the disabled buttons, a click cannot show a second request" },
+  "rooms-3.1": [
+    { "say": "Open the row menu of Wattle", "click": "More actions for Wattle" },
+    { "say": "Click Take out of use", "click": "Take out of use" },
+    { "say": "Confirm it", "click": "Take room out of use" },
+    { "say": "The message says Wattle is out of use", "see": "Wattle is out of use" }
+  ],
+  "rooms-3.2": [
+    { "say": "Open the row menu of Wattle", "click": "More actions for Wattle" },
+    { "say": "Click Take out of use", "click": "Take out of use" },
+    { "say": "Click Keep in use", "click": "Keep in use" },
+    { "say": "The dialog closes", "gone": "Take Wattle out of use?" }
+  ],
+  "rooms-3.4": { "skip": "It checks a disabled menu item. A click on a disabled item does nothing that text can show" },
+  "mybookings-1.1": { "skip": "It checks the order of the rows" },
+  "mybookings-1.2": { "skip": "A suggestion that waits for the question on bookings that have ended" },
+  "mybookings-1.3": [
+    { "say": "Switch to the Empty state", "state": "empty" },
+    { "say": "The list says there are no bookings", "see": "You have no bookings" }
+  ],
+  "mybookings-1.4": [
+    { "say": "Switch to the Load failed state", "state": "error" },
+    { "say": "The error shows", "see": "Could not load your bookings" }
+  ],
+  "mybookings-2.1": [
+    { "say": "Click the title of a booking", "click": "Weekly check-in with Tomasz" },
+    { "say": "The detail page shows", "see": "Booking details" },
+    { "say": "It shows the number of people", "see": "Number of people" }
+  ],
+  "mybookings-2.2": { "skip": "A suggestion: the prototype has no second window" },
+  "mybookings-3.1": [
+    { "say": "Open a booking that has not started", "click": "Weekly check-in with Tomasz" },
+    { "say": "Click Cancel booking", "click": "Cancel booking" },
+    { "say": "Confirm in the dialog", "click": "Cancel booking" },
+    { "say": "The message says Booking cancelled", "see": "Booking cancelled" },
+    { "say": "The booking leaves the list", "gone": "Weekly check-in with Tomasz" }
+  ],
+  "mybookings-3.2": [
+    { "say": "Open the booking that started at 10:00", "click": "Supplier call with Pinegrove Freight" },
+    { "say": "The page says why it cannot be cancelled", "see": "A booking cannot be cancelled after it starts" }
+  ],
+  "mybookings-3.3": [
+    { "say": "Open a booking that has not started", "click": "Weekly check-in with Tomasz" },
+    { "say": "Click Cancel booking", "click": "Cancel booking" },
+    { "say": "Click Keep booking", "click": "Keep booking" },
+    { "say": "The dialog closes", "gone": "Cancel this booking?" },
+    { "say": "The booking stays", "see": "Weekly check-in with Tomasz" }
+  ],
+  "mybookings-3.6": { "skip": "A suggestion: the prototype has no server that can fail" }
+}

@@ -1,0 +1,240 @@
+<article data-layer="product" data-label="Orders admin" data-status="Draft">
+  <section data-part="problem"><h3>Problem</h3>
+    <div data-edit>Sales staff take phone orders in a spreadsheet. Orders get lost, and nobody sees the status. This release puts orders in the product.</div>
+  </section>
+  <section data-part="users"><h3>Users and roles</h3>
+    <table>
+      <thead><tr><th data-col="role" data-lock>Role</th><th data-col="what-they-do-here">What they do here</th><th data-col="notes">Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="lock">Sales staff</td><td data-edit data-user-edited="1" data-by="Ana" data-at="2026-12-01T09:30:00Z">Find and create orders</td><td data-edit data-optional></td></tr>
+        <tr><td class="lock">Sales manager</td><td data-edit data-suggest="Sees all orders, sets targets and cancels orders" data-basis="From the requirement, line 3"></td><td data-edit data-optional></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section data-part="goals"><h3>Goals and non-goals</h3>
+    <table>
+      <thead><tr><th data-col="kind" data-lock>Kind</th><th data-col="statement">Statement</th></tr></thead>
+      <tbody>
+        <tr><td class="lock">Goals</td><td data-edit>Every phone order is in the product on the same day.</td></tr>
+        <tr><td class="lock">Non-goals</td><td data-edit data-suggest="No payment capture. No customer self-service." data-basis="The requirement names staff only"></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section data-part="metrics"><h3>Success metrics</h3>
+    <table>
+      <thead><tr><th data-col="metric">Metric</th><th data-col="today">Today</th><th data-col="target">Target</th><th data-col="how-it-is-measured">How it is measured</th></tr></thead>
+      <tbody>
+        <tr><td data-edit>Orders lost in a month</td><td data-edit></td><td data-edit></td><td data-edit data-optional></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section data-part="journeys"><h3>Key journeys</h3>
+    <ol><li data-edit>Take a phone order: 1. Orders 2: create the order during the call. 2. Orders 1: find it in the list.</li><li data-edit>Compare the month: 1. Sales report 1: read the month total. 2. Sales report 2: set the target.</li></ol>
+  </section>
+  <section data-part="data"><h3>Data and integrations</h3>
+    <table>
+      <thead><tr><th data-col="entity-or-system" data-lock>Entity or system</th><th data-col="used-by" data-lock>Used by</th><th data-col="source">Source</th><th data-col="notes">Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="lock">Customer</td><td class="lock">Orders</td><td data-edit data-suggest="The CRM, read only" data-basis="The requirement says customers come from the CRM"></td><td data-edit data-optional></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section data-part="quality"><h3>Quality</h3>
+    <table>
+      <thead><tr><th data-col="area" data-lock>Area</th><th data-col="requirement">Requirement</th><th data-col="how-it-is-checked">How it is checked</th></tr></thead>
+      <tbody>
+        <tr><td class="lock">Performance</td><td data-edit data-suggest="The list shows within 2 seconds for 5,000 orders" data-basis="Product default"></td><td data-edit data-optional></td></tr>
+        <tr><td class="lock">Browsers and devices</td><td data-edit>Product default</td><td data-edit data-optional></td></tr>
+        <tr><td class="lock">Accessibility</td><td data-edit>Product default</td><td data-edit data-optional></td></tr>
+        <tr><td class="lock">Security and privacy</td><td data-edit>Product default</td><td data-edit data-optional></td></tr>
+        <tr><td class="lock">Audit</td><td data-edit data-suggest="Record who created each order and when" data-basis="Common rule, not in the requirement"></td><td data-edit data-optional></td></tr>
+        <tr><td class="lock">Locale and formats</td><td data-edit>Australian dollars, dates as 1 Dec 2026</td><td data-edit data-optional></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section data-part="questions"><h3>Open questions</h3>
+    <ul><li data-q="Do orders need an approval step before they ship?" data-edit data-suggest="No" data-basis="The requirement names no approval"></li></ul>
+  </section>
+  <section data-part="changelog"><h3>Change log</h3>
+    <table>
+      <thead><tr><th data-col="version" data-lock>Version</th><th data-col="date" data-lock>Date</th><th data-col="author" data-lock>Author</th><th data-col="what-changed" data-lock>What changed</th></tr></thead>
+      <tbody>
+        <tr><td class="lock">0.1</td><td class="lock">2026-12-01</td><td class="lock">Agent</td><td class="lock">First draft</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <aside data-part="comments" hidden></aside>
+</article>
+<article data-layer="screen" data-screen="orders" data-label="Orders">
+  <section data-part="where"><h3>Where</h3><div data-edit>Main navigation, Sales, Orders.</div></section>
+  <section data-part="purpose"><h3>Purpose</h3><div data-edit>Sales staff find, open and create customer orders.</div></section>
+  <section data-part="access"><h3>Who can open</h3><div data-edit data-suggest="Sales staff, Sales manager" data-basis="From the requirement, line 2"></div></section>
+  <section data-part="states"><h3>Screen states</h3>
+    <table>
+      <thead><tr><th data-col="state" data-lock>State</th><th data-col="in-prototype" data-lock>In prototype</th><th data-col="when-it-happens">When it happens</th><th data-col="what-shows">What shows</th></tr></thead>
+      <tbody>
+        <tr data-state="loading"><td class="lock">Loading</td><td class="lock">Yes</td><td data-edit>The list is fetched</td><td data-edit>A progress bar above the list</td></tr>
+        <tr data-state="empty"><td class="lock">Empty</td><td class="lock">Yes</td><td data-edit>No orders exist</td><td data-edit>"No orders yet. Create the first order."</td></tr>
+        <tr data-state="no-results"><td class="lock">No results</td><td class="lock">Yes</td><td data-edit>The search matches nothing</td><td data-edit>"No orders match the search." with a hint to clear it</td></tr>
+        <tr data-state="error"><td class="lock">Load failed</td><td class="lock">Yes</td><td data-edit>The server or the network fails</td><td data-edit>An error message with "Try again"</td></tr>
+        <tr data-state="no-access"><td class="lock">No access</td><td class="lock">No</td><td data-edit>The user has no order role</td><td data-edit data-suggest="The menu is hidden" data-basis="Common rule, not in the requirement"></td></tr>
+        <tr data-state="saving"><td class="lock">Saving</td><td class="lock">No</td><td data-edit>Create is in progress</td><td data-edit data-suggest="The Create button shows a spinner and is disabled" data-basis="Common rule, not in the requirement"></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section data-part="flow"><h3>Status flow</h3>
+    <table>
+      <thead><tr><th data-col="from" data-lock>From</th><th data-col="action" data-lock>Action</th><th data-col="to" data-lock>To</th><th data-col="who-can-do-it">Who can do it</th><th data-col="condition">Condition</th><th data-col="notes">Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="lock">New</td><td class="lock">2 Create order</td><td class="lock">Draft</td><td data-edit>Sales staff</td><td data-edit>The customer is set</td><td data-edit data-optional></td></tr>
+        <tr><td class="lock">Draft</td><td class="lock">3 Order detail, Confirm</td><td class="lock">Confirmed</td><td data-edit data-suggest="Sales manager" data-basis="From the requirement, line 4"></td><td data-edit data-suggest="The order has at least one line" data-basis="Common rule, not in the requirement"></td><td data-edit data-optional></td></tr>
+        <tr><td class="lock">Draft</td><td class="lock">3 Order detail, Cancel</td><td class="lock">Cancelled</td><td data-edit data-suggest="Sales manager" data-basis="From the requirement, line 3"></td><td data-edit></td><td data-edit data-optional></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section data-part="questions"><h3>Open questions</h3>
+    <ul><li data-q="Should the list show cancelled orders?" data-edit></li></ul>
+  </section>
+  <section data-part="functions"><h3>Functions</h3>
+    <section data-layer="function" data-k="1" data-type="list">
+      <h4 data-part="name">Order list</h4>
+      <div data-part="priority" data-edit>P0</div>
+      <div data-part="who" data-edit data-suggest="Sales staff, Sales manager" data-basis="From the requirement, line 2"></div>
+      <div data-part="which-data" data-edit data-suggest="Staff see own orders, managers see all" data-basis="Common rule, not in the requirement"></div>
+      <div data-part="components" class="lock">Table, TableContainer, TextField, Chip, Paper, LinearProgress, Alert</div>
+      <div data-part="interaction" data-edit>Type in the search box. The list keeps the orders whose customer or reference has the text.</div>
+      <table data-part="columns">
+        <thead><tr><th data-col="element" data-lock>Element</th><th data-col="how-it-shows">How it shows</th><th data-col="notes">Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="lock">Order</td><td data-edit>The order number as text</td><td data-edit data-optional></td></tr>
+          <tr><td class="lock">Customer</td><td data-edit>The customer name, in full</td><td data-edit data-optional></td></tr>
+          <tr><td class="lock">Total</td><td data-edit>Australian dollars, right aligned</td><td data-edit data-optional></td></tr>
+          <tr><td class="lock">Status</td><td data-edit>A chip: Draft grey, Confirmed blue, Shipped green</td><td data-edit data-optional></td></tr>
+        </tbody>
+      </table>
+      <div data-part="notes" data-edit data-optional></div>
+      <ol data-part="criteria">
+        <li data-ac="orders-1.1" data-path="happy" data-edit>Given orders exist, when the screen opens, then the list shows the newest order first.</li>
+        <li data-ac="orders-1.2" data-path="edge" data-edit>Given the search matches nothing, when the user types, then the list says "No orders match the search."</li>
+        <li data-ac="orders-1.3" data-path="edge" data-edit data-suggest="Given more than 25 orders, when the list opens, then it shows 25 rows and a pager" data-basis="Common rule, not in the requirement"></li>
+      </ol>
+    </section>
+    <section data-layer="function" data-k="2" data-type="form-create">
+      <h4 data-part="name">Create order</h4>
+      <div data-part="priority" data-edit>P0</div>
+      <div data-part="who" data-edit data-ask data-suggest="Sales staff" data-basis="From the requirement, line 2"></div>
+      <div data-part="which-data" data-edit data-optional></div>
+      <div data-part="components" class="lock">Button, Dialog, TextField, Snackbar</div>
+      <div data-part="interaction" data-edit>Click "Create order". A dialog opens. Click Create to save, Cancel to close.</div>
+      <table data-part="fields">
+        <thead><tr><th data-col="element" data-lock>Element</th><th data-col="type" data-lock>Type</th><th data-col="required" data-lock>Required</th><th data-col="check-rule" data-lock>Check rule</th><th data-col="default" data-lock>Default</th><th data-col="notes">Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="lock">Customer</td><td class="lock">TextField</td><td class="lock">Yes</td><td class="lock">Not empty</td><td class="lock">Empty</td><td data-edit data-optional></td></tr>
+          <tr><td class="lock">Reference</td><td class="lock">TextField</td><td class="lock">No</td><td class="lock">Up to 40 characters</td><td class="lock">Empty</td><td data-edit data-suggest="Not in the requirement. 40 matches the customer form" data-basis="From the source route"></td></tr>
+        </tbody>
+      </table>
+      <div data-part="notes" data-edit>The reference is printed on the delivery note.<br>It is not shown to the customer.</div>
+      <ol data-part="criteria">
+        <li data-ac="orders-2.1" data-path="happy" data-level="e2e" data-journey="1" data-edit>Given the dialog has a customer, when the user clicks Create, then the dialog closes, a toast says "Order created" and the order is in the list after a reload.</li>
+        <li data-ac="orders-2.2" data-path="error" data-level="story" data-edit>Given the customer is empty, when the user clicks Create, then the dialog stays open and shows "Enter the customer".</li>
+        <li data-ac="orders-2.3" data-path="edge" data-edit data-suggest="Given the customer is on credit hold, when the user clicks Create, then the dialog shows the reason" data-basis="Common rule, not in the requirement"></li>
+      </ol>
+      <ul data-part="questions">
+        <li data-q="Can one customer have two draft orders for the same date?" data-edit data-suggest="Yes" data-basis="The requirement does not limit it"></li>
+      </ul>
+    </section>
+    <section data-layer="function" data-k="3" data-type="detail">
+      <h4 data-part="name">Order detail</h4>
+      <div data-part="priority" data-edit data-suggest="P1" data-basis="Second step of the journey"></div>
+      <div data-part="who" data-edit>Sales staff, Sales manager</div>
+      <div data-part="which-data" data-edit data-optional></div>
+      <div data-part="components" class="lock">Drawer, Typography, Chip, Button</div>
+      <div data-part="interaction" data-edit>Click a row of the list. A drawer opens with the order. Confirm and Cancel change the status.</div>
+      <table data-part="shown">
+        <thead><tr><th data-col="field" data-lock>Field</th><th data-col="group" data-lock>Group</th><th data-col="how-it-shows">How it shows</th><th data-col="notes">Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="lock">Order</td><td class="lock">Header</td><td data-edit>The order number and the status chip</td><td data-edit data-optional></td></tr>
+          <tr><td class="lock">Total</td><td class="lock">Header</td><td data-edit>Australian dollars</td><td data-edit data-optional></td></tr>
+        </tbody>
+      </table>
+      <div data-part="calculations" data-edit>Total = the sum of the line amounts, with GST.</div>
+      <ol data-part="criteria">
+        <li data-ac="orders-3.1" data-path="happy" data-edit>Given a Draft order, when the manager clicks Confirm, then the status chip says Confirmed.</li>
+      </ol>
+    </section>
+  </section>
+  <section data-part="build-notes"><h3>Build notes</h3><div class="lock">Source route: /sales/orders. The list API pages by 25.</div></section>
+  <aside data-part="comments" hidden>
+    <div class="comment" data-id="c-1796121720-ana" data-on="orders.f2" data-type="question" data-by="Ana" data-at="2026-12-01T10:42:00Z">Is the reference unique per customer?</div>
+  </aside>
+</article>
+<article data-layer="screen" data-screen="reports" data-label="Sales report">
+  <section data-part="where"><h3>Where</h3><div data-edit>Main navigation, Sales, Sales report.</div></section>
+  <section data-part="purpose"><h3>Purpose</h3><div data-edit>The sales manager compares the month total with the target.</div></section>
+  <section data-part="access"><h3>Who can open</h3><div data-edit>Sales manager</div></section>
+  <section data-part="states"><h3>Screen states</h3>
+    <table>
+      <thead><tr><th data-col="state" data-lock>State</th><th data-col="in-prototype" data-lock>In prototype</th><th data-col="when-it-happens">When it happens</th><th data-col="what-shows">What shows</th></tr></thead>
+      <tbody>
+        <tr data-state="loading"><td class="lock">Loading</td><td class="lock">Yes</td><td data-edit>The totals are fetched</td><td data-edit>A progress bar above the chart</td></tr>
+        <tr data-state="empty"><td class="lock">Empty</td><td class="lock">Yes</td><td data-edit>No order this month</td><td data-edit>"No orders this month."</td></tr>
+        <tr data-state="no-results"><td class="lock">No results</td><td class="lock">No</td><td data-edit>The month filter matches nothing</td><td data-edit data-suggest="The chart shows zero bars and a hint" data-basis="Common rule, not in the requirement"></td></tr>
+        <tr data-state="error"><td class="lock">Load failed</td><td class="lock">Yes</td><td data-edit>The server or the network fails</td><td data-edit>An error message with "Try again"</td></tr>
+        <tr data-state="no-access"><td class="lock">No access</td><td class="lock">No</td><td data-edit>The user is not a sales manager</td><td data-edit data-suggest="The menu is hidden" data-basis="Common rule, not in the requirement"></td></tr>
+        <tr data-state="saving"><td class="lock">Saving</td><td class="lock">No</td><td data-edit>A new target is saved</td><td data-edit></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section data-part="functions"><h3>Functions</h3>
+    <section data-layer="function" data-k="1" data-type="chart">
+      <h4 data-part="name">Month total</h4>
+      <div data-part="priority" data-edit>P1</div>
+      <div data-part="who" data-edit>Sales manager</div>
+      <div data-part="which-data" data-edit data-suggest="All orders of the month, all staff" data-basis="From the requirement, line 5"></div>
+      <div data-part="components" class="lock">Card, BarChart, Typography</div>
+      <div data-part="interaction" data-edit>The chart shows one bar for each week and a line for the target.</div>
+      <table data-part="calculations">
+        <thead><tr><th data-col="value" data-lock>Value</th><th data-col="formula">Formula</th></tr></thead>
+        <tbody>
+          <tr><td class="lock">Week total</td><td data-edit>The sum of the totals of the confirmed and shipped orders of the week</td></tr>
+          <tr><td class="lock">Target line</td><td data-edit data-suggest="The month target divided by the weeks of the month" data-basis="Common rule, not in the requirement"></td></tr>
+        </tbody>
+      </table>
+      <ol data-part="criteria">
+        <li data-ac="reports-1.1" data-path="happy" data-level="manual" data-edit>Given the month has orders, when the screen opens, then the bars and the target line are easy to compare.</li>
+      </ol>
+    </section>
+    <section data-layer="function" data-k="2" data-type="form-edit">
+      <h4 data-part="name">Edit target</h4>
+      <div data-part="priority" data-edit data-suggest="P1" data-basis="Same journey step as Month total"></div>
+      <div data-part="who" data-edit data-suggest="Sales manager" data-basis="From the requirement, line 5"></div>
+      <div data-part="which-data" data-edit data-optional></div>
+      <div data-part="components" class="lock">Dialog, TextField, Button</div>
+      <div data-part="interaction" data-edit>Click "Edit target". A dialog opens with the current target. Click Save to keep it.</div>
+      <table data-part="fields">
+        <thead><tr><th data-col="element" data-lock>Element</th><th data-col="type" data-lock>Type</th><th data-col="required">Required</th><th data-col="check-rule">Check rule</th><th data-col="default">Default</th><th data-col="notes">Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="lock">Target</td><td class="lock">TextField</td><td data-edit>Yes</td><td data-edit>A number above 0</td><td data-edit>The current target</td><td data-edit data-optional></td></tr>
+        </tbody>
+      </table>
+      <ol data-part="criteria">
+        <li data-ac="reports-2.1" data-path="error" data-edit>Given the target is 0, when the user clicks Save, then the dialog stays open and shows "Enter a target above 0".</li>
+        <li data-ac="reports-2.2" data-path="happy" data-edit data-suggest="Given a new target, when the user clicks Save, then the target line moves at once" data-basis="From the prototype"></li>
+        <li data-ac="reports-2.3" data-path="happy" data-level="e2e" data-journey="2" data-edit>Given a new target was saved, when another person opens the Sales report, then the target line is at the new value.</li>
+      </ol>
+    </section>
+    <section data-layer="function" data-k="3" data-type="other">
+      <h4 data-part="name">Export report</h4>
+      <div data-part="priority" data-edit data-suggest="P2" data-basis="Not in the first journey"></div>
+      <div data-part="who" data-edit>Sales staff, Sales manager</div>
+      <div data-part="which-data" data-edit data-optional></div>
+      <div data-part="components" class="lock">Button</div>
+      <div data-part="interaction" data-edit>Click "Export". The browser downloads a CSV file of the month.</div>
+      <ol data-part="criteria">
+        <li data-ac="reports-3.1" data-path="happy" data-edit>Given the month has orders, when the user clicks Export, then a CSV file with one row for each order downloads.</li>
+      </ol>
+    </section>
+  </section>
+  <section data-part="note" data-id="reports.n1" data-by="Ben" data-at="2026-12-01T11:00:00Z"><h3 data-edit data-user-edited="1" data-by="Ben" data-at="2026-12-01T11:00:00Z">Rollout</h3><div data-edit data-user-edited="1" data-by="Ben" data-at="2026-12-01T11:00:00Z">Pilot with the north region first.</div></section>
+  <aside data-part="comments" hidden></aside>
+</article>

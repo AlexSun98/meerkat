@@ -1,0 +1,58 @@
+{
+  "orders-1.1": {
+    "skip": "It checks the order of the rows. A person compares the dates"
+  },
+  "orders-1.2": [
+    {
+      "say": "Search for a text that no order has",
+      "type": "Search customer or reference",
+      "value": "no such order"
+    },
+    {
+      "say": "The list says that nothing matches",
+      "see": "No orders match the search"
+    }
+  ],
+  "orders-2.1": [
+    {
+      "say": "Click Create order",
+      "click": "Create order"
+    },
+    {
+      "say": "Type a customer",
+      "type": "Customer",
+      "value": "Acme Pty Ltd"
+    },
+    {
+      "say": "Click Create",
+      "click": "Create"
+    },
+    {
+      "say": "A message says the order is created",
+      "see": "Order created"
+    }
+  ],
+  "orders-2.2": [
+    {
+      "say": "Click Create order",
+      "click": "Create order"
+    },
+    {
+      "say": "Click Create with no customer",
+      "click": "Create"
+    },
+    {
+      "say": "The dialog asks for the customer",
+      "see": "Enter the customer"
+    }
+  ],
+  "orders-3.1": {
+    "skip": "The prototype closes the drawer but does not change the status"
+  },
+  "reports-2.1": {
+    "skip": "The target field has no label to find"
+  },
+  "reports-3.1": {
+    "skip": "A download cannot be checked in the page"
+  }
+}

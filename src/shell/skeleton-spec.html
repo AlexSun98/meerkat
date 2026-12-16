@@ -1,0 +1,210 @@
+      <!-- ========== Product layer: one per file. Why and for whom. No screen or function facts ========== -->
+      <article data-layer="product" data-label="★System name" data-status="Draft">
+        <section data-part="problem"><h3>Problem</h3>
+          <div data-edit>★Who has the problem, what it costs today, and why now. 3 to 6 lines.</div>
+        </section>
+        <section data-part="users"><h3>Users and roles</h3>
+          <!-- ★ The roles here are the only names that "Who can open" and "Who can do it" use -->
+          <table>
+            <thead><tr><th data-col="role" data-lock style="width:28%">Role</th><th data-col="what-they-do-here">What they do here</th><th data-col="notes" style="width:28%">Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">★Sales staff</td><td data-edit>★Find, create and edit ★items</td><td data-edit data-optional></td></tr>
+              <tr><td class="lock">★Sales manager</td><td data-edit>★The same as sales staff, for all ★items of the team</td><td data-edit data-optional></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="goals"><h3>Goals and non-goals</h3>
+          <table>
+            <thead><tr><th data-col="kind" data-lock style="width:22%">Kind</th><th data-col="statement">Statement</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">Goals</td><td data-edit>★One sentence for each goal of this release</td></tr>
+              <tr><td class="lock">Non-goals</td><td data-edit data-suggest="★No payment capture. No customer self-service." data-basis="★Not in the requirement. A reader could expect them"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="metrics"><h3>Success metrics</h3>
+          <!-- ★ Suggest a metric name. Never suggest a target: only a person can set it -->
+          <table>
+            <thead><tr><th data-col="metric">Metric</th><th data-col="today" style="width:18%">Today</th><th data-col="target" style="width:18%">Target</th><th data-col="how-it-is-measured">How it is measured</th></tr></thead>
+            <tbody>
+              <tr><td data-edit data-suggest="★New ★items entered per day" data-basis="★From the goal of the requirement"></td><td data-edit></td><td data-edit></td><td data-edit data-suggest="★A count of new ★items in the product" data-basis="★From the goal of the requirement"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- ★ Key journeys: optional with one screen, required with two or more. One item for each journey. Each step names a screen and a function number, such as "Orders 2" -->
+        <section data-part="journeys"><h3>Key journeys</h3>
+          <ol>
+            <li data-edit data-optional></li>
+          </ol>
+        </section>
+        <!-- ★ Data and integrations: optional. Remove the section when the system uses no data of another system -->
+        <section data-part="data"><h3>Data and integrations</h3>
+          <table>
+            <thead><tr><th data-col="entity-or-system" data-lock style="width:26%">Entity or system</th><th data-col="used-by" data-lock style="width:22%">Used by</th><th data-col="source">Source</th><th data-col="notes" style="width:22%">Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">★Customer</td><td class="lock">★Sample menu</td><td data-edit data-suggest="★Another system: the CRM" data-basis="★The requirement names the CRM"></td><td data-edit data-optional></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="quality"><h3>Quality</h3>
+          <!-- ★ Fixed rows. A row may say "Product default" -->
+          <table>
+            <thead><tr><th data-col="area" data-lock style="width:28%">Area</th><th data-col="requirement">Requirement</th><th data-col="how-it-is-checked" style="width:28%">How it is checked</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">Performance</td><td data-edit data-suggest="★A list shows within 2 seconds for 5,000 rows" data-basis="Product default"></td><td data-edit data-optional></td></tr>
+              <tr><td class="lock">Browsers and devices</td><td data-edit>Product default</td><td data-edit data-optional></td></tr>
+              <tr><td class="lock">Accessibility</td><td data-edit>Product default</td><td data-edit data-optional></td></tr>
+              <tr><td class="lock">Security and privacy</td><td data-edit data-suggest="★Only signed-in users with a role see ★items" data-basis="Product default"></td><td data-edit data-optional></td></tr>
+              <tr><td class="lock">Audit</td><td data-edit>Product default</td><td data-edit data-optional></td></tr>
+              <tr><td class="lock">Locale and formats</td><td data-edit>Product default</td><td data-edit data-optional></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section data-part="questions"><h3>Open questions</h3>
+          <!-- ★ Product-wide questions only. A screen or a function question goes in its own layer -->
+          <ul>
+            <li data-edit data-q="★Is there a date that this release must meet?"></li>
+          </ul>
+        </section>
+        <section data-part="changelog"><h3>Change log</h3>
+          <table>
+            <thead><tr><th data-col="version" data-lock style="width:14%">Version</th><th data-col="date" data-lock style="width:24%">Date</th><th data-col="author" data-lock style="width:20%">Author</th><th data-col="what-changed" data-lock>What changed</th></tr></thead>
+            <tbody>
+              <tr><td class="lock">0.1</td><td class="lock">★2026-12-01</td><td class="lock">★Agent</td><td class="lock">★First prototype from the requirement</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <aside data-part="comments" hidden></aside>
+      </article>
+
+      <!-- ========== Screen: ★Sample menu (replace it with the real screen; one article for each screen) ========== -->
+      <article data-layer="screen" data-screen="demo" data-label="★Sample menu">
+        <section data-part="where"><h3>Where</h3>
+          <div data-edit>★Main navigation, ★Group name, ★Sample menu</div>
+        </section>
+        <section data-part="purpose"><h3>Purpose</h3>
+          <div data-edit>★One or two sentences: the job this screen does for its users</div>
+        </section>
+        <section data-part="access"><h3>Who can open</h3>
+          <!-- ★ Roles from Users and roles only. Do not decide for the user: put your value in data-suggest -->
+          <div data-edit data-suggest="★Sales staff, Sales manager" data-basis="★From the requirement, line 2"></div>
+        </section>
+        <section data-part="states"><h3>Screen states</h3>
+          <!-- ★ Fixed rows. A row with In prototype = Yes is an option of the State select, and the code handles it with useScenario() -->
+          <table>
+            <thead><tr><th data-col="state" data-lock style="width:22%">State</th><th data-col="in-prototype" data-lock style="width:16%">In prototype</th><th data-col="when-it-happens">When it happens</th><th data-col="what-shows">What shows</th></tr></thead>
+            <tbody>
+              <tr data-state="loading"><td class="lock">Loading</td><td class="lock">Yes</td><td data-edit>★The list is fetched</td><td data-edit>★Placeholder rows in the table</td></tr>
+              <tr data-state="empty"><td class="lock">Empty</td><td class="lock">Yes</td><td data-edit>★No ★items exist yet</td><td data-edit>★An empty state with the button ★Main action</td></tr>
+              <tr data-state="no-results"><td class="lock">No results</td><td class="lock">Yes</td><td data-edit>★Search or the state filter matches nothing</td><td data-edit>★"No results" and a hint to change the filters</td></tr>
+              <tr data-state="error"><td class="lock">Load failed</td><td class="lock">Yes</td><td data-edit>★The server or the network fails</td><td data-edit>★An error message with Try again</td></tr>
+              <tr data-state="no-access"><td class="lock">No access</td><td class="lock">No</td><td data-edit>★The user has no role for this screen</td><td data-edit data-suggest="★The menu is hidden" data-basis="★Common rule, not in the requirement"></td></tr>
+              <tr data-state="saving"><td class="lock">Saving</td><td class="lock">No</td><td data-edit>★Create or edit is in progress</td><td data-edit data-suggest="★Save is disabled and shows that it is busy" data-basis="★Common rule, not in the requirement"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- ★ Status flow (optional, when the data has a status): a section data-part="flow" with a table. Columns: from, action, to (locked), who-can-do-it, condition, notes -->
+        <!-- ★ Open questions (optional): a section data-part="questions" with a list of li data-q. Only questions that no function owns -->
+        <section data-part="functions"><h3>Functions</h3>
+
+          <!-- ★ A list: priority, who, which-data, components, interaction, columns, criteria, questions (optional) -->
+          <section data-layer="function" data-k="1" data-type="list">
+            <h4 data-part="name">★Sample list</h4>
+            <div data-part="priority" data-edit data-suggest="P0" data-basis="★The purpose of the screen"></div>
+            <div data-part="who" data-edit data-suggest="★Sales staff, Sales manager" data-basis="★From the requirement, line 2"></div>
+            <div data-part="which-data" data-edit data-suggest="★Staff see their own ★items. Managers see all" data-basis="★Common rule, not in the requirement"></div>
+            <div data-part="components" class="lock">★The components that this function uses, by their names in the code</div>
+            <div data-part="interaction" data-edit>★The screen opens on the list. The list changes while the user types in the search field or picks a state. Reset clears the filters.</div>
+            <table data-part="columns">
+              <thead><tr><th data-col="element" data-lock style="width:24%">Element</th><th data-col="how-it-shows">How it shows</th><th data-col="notes" style="width:26%">Notes</th></tr></thead>
+              <tbody>
+                <tr><td class="lock">★Name</td><td data-edit>★A text link. A click opens the detail page</td><td data-edit data-optional></td></tr>
+                <tr><td class="lock">State</td><td data-edit>★A status badge with the tone of the state</td><td data-edit data-optional></td></tr>
+                <tr><td class="lock">Created</td><td data-edit>★The date, as YYYY-MM-DD</td><td data-edit data-optional></td></tr>
+                <tr><td class="lock">Actions</td><td data-edit>★A three-dot button that opens the row menu</td><td data-edit>★The row menu shows Detail and Edit in every state</td></tr>
+              </tbody>
+            </table>
+            <div data-part="notes" data-edit data-optional></div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="demo-1.1" data-path="happy">★Given the list has ★items, when the screen opens, then the rows show newest first by Created, 10 rows a page.</li>
+              <li data-edit data-ac="demo-1.2" data-path="happy">★Given a search text, when the user types, then the list shows only rows whose name or owner contains the text.</li>
+              <li data-edit data-ac="demo-1.3" data-path="edge">★Given no row matches the filters, when the list updates, then it shows "No results" and a hint to change the filters.</li>
+            </ol>
+          </section>
+
+          <!-- ★ A form for create: the fields table has only Notes editable -->
+          <section data-layer="function" data-k="2" data-type="form-create">
+            <h4 data-part="name">★Sample create</h4>
+            <div data-part="priority" data-edit data-suggest="P0" data-basis="★The purpose of the screen"></div>
+            <div data-part="who" data-edit data-suggest="★Sales staff" data-basis="★From the requirement, line 3"></div>
+            <div data-part="which-data" data-edit data-optional></div>
+            <div data-part="components" class="lock">★The components that this function uses, by their names in the code</div>
+            <div data-part="interaction" data-edit>★Click ★Main action at the top right of the list. A dialog opens (not a page). Save adds the ★item. Cancel closes the dialog.</div>
+            <table data-part="fields">
+              <thead><tr><th data-col="element" data-lock>Element</th><th data-col="type" data-lock>Type</th><th data-col="required" data-lock>Required</th><th data-col="check-rule" data-lock>Check rule</th><th data-col="default" data-lock>Default</th><th data-col="notes">Notes</th></tr></thead>
+              <tbody>
+                <tr><td class="lock">★Name</td><td class="lock">★TextField</td><td class="lock">Yes</td><td class="lock">★2 to 20 characters</td><td class="lock">Empty</td><td data-edit data-optional></td></tr>
+                <tr><td class="lock">State</td><td class="lock">★Select, one choice</td><td class="lock">Yes</td><td class="lock">★One of the states</td><td class="lock">Empty</td><td data-edit data-suggest="★Not in the requirement. The states come from the list filter" data-basis="★The prototype does this"></td></tr>
+              </tbody>
+            </table>
+            <div data-part="notes" data-edit data-optional></div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="demo-2.1" data-path="happy">★Given the dialog has valid values, when the user clicks Save, then the dialog closes, the new ★item is the first row, and a message says "Created".</li>
+              <li data-edit data-ac="demo-2.2" data-path="error">★Given a required field is empty, when the user clicks Save, then the dialog stays open and the field shows how to fix it.</li>
+              <li data-edit data-ac="demo-2.3" data-path="error" data-suggest="★Given the save fails, when the user clicks Save, then the dialog stays open, keeps the values and says &quot;Could not save. Try again.&quot;" data-basis="★Common rule, not in the requirement"></li>
+            </ol>
+            <ul data-part="questions">
+              <li data-edit data-q="★Can two ★items have the same name?" data-suggest="★No. The name is unique" data-basis="★Common rule, not in the requirement"></li>
+            </ul>
+          </section>
+
+          <!-- ★ A detail: the shown table has Field and Group locked. Field comes first: it is the row key, so each row id names its field -->
+          <section data-layer="function" data-k="3" data-type="detail">
+            <h4 data-part="name">★Sample detail</h4>
+            <div data-part="priority" data-edit data-suggest="P1" data-basis="★The purpose of the screen"></div>
+            <div data-part="who" data-edit data-suggest="★Sales staff, Sales manager" data-basis="★From the requirement, line 2"></div>
+            <div data-part="which-data" data-edit data-optional></div>
+            <div data-part="components" class="lock">★The components that this function uses, by their names in the code</div>
+            <div data-part="interaction" data-edit>★Click a name in the list, or Detail in the row menu. The detail page opens. ★Sample menu in the breadcrumbs goes back.</div>
+            <table data-part="shown">
+              <thead><tr><th data-col="field" data-lock style="width:24%">Field</th><th data-col="group" data-lock style="width:22%">Group</th><th data-col="how-it-shows">How it shows</th><th data-col="notes" style="width:22%">Notes</th></tr></thead>
+              <tbody>
+                <tr><td class="lock">★Name</td><td class="lock">Header</td><td data-edit>★The page heading, with the state badge</td><td data-edit data-optional></td></tr>
+                <tr><td class="lock">★Owner</td><td class="lock">Basic information</td><td data-edit>★Text. A dash when it is empty</td><td data-edit data-optional></td></tr>
+              </tbody>
+            </table>
+            <div data-part="notes" data-edit data-optional></div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="demo-3.1" data-path="happy">★Given a row of the list, when the user clicks its name, then the detail page of that ★item opens.</li>
+            </ol>
+          </section>
+
+          <!-- ★ A form for edit: Element and Type are locked. Required, Check rule, Default and Notes are editable -->
+          <section data-layer="function" data-k="4" data-type="form-edit">
+            <h4 data-part="name">★Sample edit</h4>
+            <div data-part="priority" data-edit data-suggest="P1" data-basis="★The purpose of the screen"></div>
+            <div data-part="who" data-edit data-suggest="★Sales staff" data-basis="★The prototype does this"></div>
+            <div data-part="which-data" data-edit data-optional></div>
+            <div data-part="components" class="lock">★The components that this function uses, by their names in the code</div>
+            <div data-part="interaction" data-edit>★Click Edit on the detail page, or Edit in the row menu. The same dialog as create opens with the current values.</div>
+            <table data-part="fields">
+              <thead><tr><th data-col="element" data-lock>Element</th><th data-col="type" data-lock>Type</th><th data-col="required">Required</th><th data-col="check-rule">Check rule</th><th data-col="default">Default</th><th data-col="notes">Notes</th></tr></thead>
+              <tbody>
+                <tr><td class="lock">★Name</td><td class="lock">★TextField</td><td data-edit>Yes</td><td data-edit>★2 to 20 characters</td><td data-edit>The current value</td><td data-edit data-optional></td></tr>
+                <tr><td class="lock">State</td><td class="lock">★Select, one choice</td><td data-edit>Yes</td><td data-edit>★One of the states</td><td data-edit>The current value</td><td data-edit data-optional></td></tr>
+              </tbody>
+            </table>
+            <div data-part="notes" data-edit data-optional></div>
+            <ol data-part="criteria">
+              <li data-edit data-ac="demo-4.1" data-path="happy">★Given the dialog has valid values, when the user clicks Save, then the dialog closes, the row shows the new values, and a message says "Saved".</li>
+              <li data-edit data-ac="demo-4.2" data-path="edge" data-suggest="★Given another user changed the ★item, when the user clicks Save, then the page says the ★item changed and reloads it" data-basis="★Common rule, not in the requirement"></li>
+            </ol>
+          </section>
+          <!-- ★ A chart (data-type="chart"): priority, who, which-data, components, interaction, div data-part="calculations" (data-suggest with data-basis), criteria -->
+          <!-- ★ Another function (data-type="other": delete, enable, export): priority, who, which-data, components, interaction, criteria -->
+        </section>
+        <section data-part="build-notes"><h3>Build notes</h3>
+          <div class="lock">★Optional engineering facts, such as the repository path of a source screen. Remove this section when there are none.</div>
+        </section>
+        <aside data-part="comments" hidden></aside>
+      </article>

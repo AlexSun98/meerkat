@@ -1,0 +1,23 @@
+{
+  "name": "shadcn",
+  "label": "shadcn/ui",
+  "description": "shadcn/ui (style new-york-v4, neutral theme): React components on Radix, styled with Tailwind CSS v4. The runtime compiles the Tailwind classes in the browser.",
+  "packages": {
+    "radix-ui": "1.8.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.2",
+    "lucide-react": "1.84.0",
+    "sonner": "2.0.8",
+    "@tailwindcss/browser": "4.3.5"
+  },
+  "entry": "entry.jsx",
+  "sample": "sample-menu.tsx",
+  "components": "components.md",
+  "docs": "https://ui.shadcn.com/",
+  "docsPage": {
+    "url": "https://ui.shadcn.com/docs/components/{slug}",
+    "slug": "package",
+    "packages": "^@/components/ui/"
+  }
+}
