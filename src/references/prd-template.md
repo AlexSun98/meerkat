@@ -34,6 +34,9 @@ A product manager reads this at 4 PM. Write so that one pass is enough.
 - Short sentences. One idea in each. Under 20 words where you can.
 - Everyday words. Say "the list", not "the data grid". Say "shows", not "renders".
 - "How it works" (the `interaction` part) is steps: one step on each line, in the order a person does them.
+  Do not type the step numbers. The page numbers the steps.
+  A plain new line in `src/spec.html` is only a space, and the page then makes one step of each sentence.
+  For a step of two sentences, part the steps with `<br>`.
 - Name a button or a field with the exact text that the prototype shows.
 - No words that sell: no "seamless", "robust" or "intuitive".
 
