@@ -99,6 +99,9 @@ const TEST = `<script>
     var t2 = appText();
     out.states = { body: D.body.getAttribute('data-scenario'), empty: t1 !== t0, error: t2 !== t0 && t2 !== t1, emptyText: t1.slice(0, 300), errorText: t2.slice(0, 300) };
     sel.value = 'default'; sel.dispatchEvent(new Event('change', { bubbles: true })); await wait(300);
+    // How it works: the list gives the numbers, so a number that the writer typed is not a step and not a part of one
+    out.steps = { lost: V.steps('1. Open the order of table 2. 2. Click Edit. A dialog opens. 3. Click Save.'), typed: V.steps('1. Open the order.\\n2) Click Edit.'),
+      lines: V.steps('Click Edit. A dialog opens.\\nClick Save.'), plain: V.steps('The screen opens on the list. Reset clears the filters.'), count: V.steps('3 rows show.\\nClick a row.') };
     // Edit in place: a double click, two lines of text, Ctrl+Enter
     Meerkat.setTab('spec');
     var el = D.querySelector('#specBody [data-id="orders.f2.interaction"]');
@@ -192,6 +195,13 @@ expect("needs you: Next shows every open item once, also in folded sections, and
 expect("a badge click shows the Spec tab and opens card 2 of the active screen", r.badge.tab === "spec" && r.badge.open && r.badge.shown, JSON.stringify(r.badge));
 expect("the state switch to empty changes the prototype", r.states.empty && /no orders yet/i.test(r.states.emptyText), r.states.emptyText.replace(/\s+/g, " ").slice(0, 80));
 expect("the state switch to error changes the prototype", r.states.error && /did not load/i.test(r.states.errorText), r.states.errorText.replace(/\s+/g, " ").slice(0, 80));
+{
+  const same = (got, want) => JSON.stringify(got) === JSON.stringify(want);
+  expect("how it works: typed numbers with no line breaks give one step for each number, and a step keeps its sentences", same(r.steps.lost, ["Open the order of table 2.", "Click Edit. A dialog opens.", "Click Save."]), JSON.stringify(r.steps.lost));
+  expect("how it works: a typed number at the start of a line is not shown, so no step has two numbers", same(r.steps.typed, ["Open the order.", "Click Edit."]), JSON.stringify(r.steps.typed));
+  expect("how it works: one step for each line, or for each sentence when the text is one line", same(r.steps.lines, ["Click Edit. A dialog opens.", "Click Save."]) && same(r.steps.plain, ["The screen opens on the list.", "Reset clears the filters."]), JSON.stringify([r.steps.lines, r.steps.plain]));
+  expect("how it works: a step that starts with a count keeps the count", same(r.steps.count, ["3 rows show.", "Click a row."]), JSON.stringify(r.steps.count));
+}
 expect("edit in place: the field is editable after a double click", r.editable);
 expect("edit in place saves a two-line value as two lines (a br)", /A dialog opens\.<br>Create saves/.test(r.edit.html) && r.edit.text === "Click Create order. A dialog opens.\nCreate saves the order. Cancel closes the dialog.", r.edit.html.slice(0, 120));
 expect("edit in place marks the author and saves the copy in this browser", r.edit.by === "Tess Tester" && r.edit.saved && !r.edit.editable);

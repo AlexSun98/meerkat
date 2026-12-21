@@ -10995,13 +10995,27 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     return bar;
   }
 
-  // "How it works" as numbered steps: one step for each line, or for each sentence when the text is one line
+  // "How it works" as numbered steps: one step for each line, or for each sentence when the text is one line.
+  // The list numbers its steps. A number that the writer typed before a step ("1.") is not a step and not a part of one
+  var TYPED_NUMBER = /^\d+[.)]$/;
   function steps(text) {
     var trim = function (s) { return s.trim(); };
     var lines = String(text || '').split('\n').map(trim).filter(Boolean);
-    if (lines.length < 2) lines = String(text || '').split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).map(trim).filter(Boolean);
-    return lines;
+    if (lines.length < 2) {
+      var parts = String(text || '').split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).map(trim).filter(Boolean);
+      // Typed numbers and no line breaks: each number starts a step, and the sentences after it stay in that step
+      if (parts.some(function (p) { return TYPED_NUMBER.test(p); })) {
+        lines = [];
+        parts.forEach(function (p) {
+          if (TYPED_NUMBER.test(p)) lines.push('');
+          else if (lines.length) lines[lines.length - 1] = trim(lines[lines.length - 1] + ' ' + p);
+          else lines.push(p);
+        });
+      } else lines = parts;
+    }
+    return lines.map(function (s) { return s.replace(/^\d+[.)]\s+/, ''); }).filter(Boolean);
   }
+  V.steps = steps;
   function decorateSteps(el) {
     if (el.hasAttribute('data-ui-st') || el === V.editing) return;
     var list = steps(store.textOf(el));
