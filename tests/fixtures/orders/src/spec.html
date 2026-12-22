@@ -20,13 +20,8 @@
       </tbody>
     </table>
   </section>
-  <section data-part="metrics"><h3>Success metrics</h3>
-    <table>
-      <thead><tr><th data-col="metric">Metric</th><th data-col="today">Today</th><th data-col="target">Target</th><th data-col="how-it-is-measured">How it is measured</th></tr></thead>
-      <tbody>
-        <tr><td data-edit>Orders lost in a month</td><td data-edit></td><td data-edit></td><td data-edit data-optional></td></tr>
-      </tbody>
-    </table>
+  <section data-part="metrics"><h3>Success metrics (optional)</h3>
+    <div data-edit data-optional>Suggested action for the product owner: count the orders lost in a month, before and after the release.</div>
   </section>
   <section data-part="journeys"><h3>Key journeys</h3>
     <ol><li data-edit>Take a phone order: 1. Orders 2: create the order during the call. 2. Orders 1: find it in the list.</li><li data-edit>Compare the month: 1. Sales report 1: read the month total. 2. Sales report 2: set the target.</li></ol>
@@ -53,7 +48,7 @@
     </table>
   </section>
   <section data-part="questions"><h3>Open questions</h3>
-    <ul><li data-q="Do orders need an approval step before they ship?" data-edit data-suggest="No" data-basis="The requirement names no approval"></li></ul>
+    <ul><li data-q="Do orders need an approval step before they ship?" data-edit data-suggest="No" data-basis="The requirement names no approval" data-evidence="Not proven | The requirement has no line about approval | requirement, whole text"></li></ul>
   </section>
   <section data-part="changelog"><h3>Change log</h3>
     <table>
@@ -122,7 +117,7 @@
     <section data-layer="function" data-k="2" data-type="form-create">
       <h4 data-part="name">Create order</h4>
       <div data-part="priority" data-edit>P0</div>
-      <div data-part="who" data-edit data-ask data-suggest="Sales staff" data-basis="From the requirement, line 2"></div>
+      <div data-part="who" data-edit data-ask data-suggest="Sales staff" data-basis="From the requirement, line 2" data-evidence="Requirement | Sales staff take the phone orders | requirement, line 2"></div>
       <div data-part="which-data" data-edit data-optional></div>
       <div data-part="components" class="lock">Button, Dialog, TextField, Snackbar</div>
       <div data-part="interaction" data-edit>Click "Create order". A dialog opens. Click Create to save, Cancel to close.</div>
@@ -140,7 +135,13 @@
         <li data-ac="orders-2.3" data-path="edge" data-edit data-suggest="Given the customer is on credit hold, when the user clicks Create, then the dialog shows the reason" data-basis="Common rule, not in the requirement"></li>
       </ol>
       <ul data-part="questions">
-        <li data-q="Can one customer have two draft orders for the same date?" data-edit data-suggest="Yes" data-basis="The requirement does not limit it"></li>
+        <li data-q="Can one customer have two draft orders for the same date?" data-edit data-suggest="Yes" data-basis="The requirement does not limit it" data-evidence="Requirement | A customer can phone more than once a day | https://example.com/requirement#line-3
+Not proven | No line limits the number of drafts" data-example="One customer phones twice for the same date.
+Call | *Two drafts | One draft
+First | Draft A | Draft A
+Second | Draft B | Stopped
+So: With one draft, the second call is lost.
+Checked: by hand. Not run"></li>
       </ul>
     </section>
     <section data-layer="function" data-k="3" data-type="detail">

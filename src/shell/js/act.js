@@ -44,6 +44,11 @@
   };
   A.comment = function (on, type, text) { return run('comment', on, { type: type, text: text }, type === 'question' ? 'Question added' : 'Comment added'); };
   A.resolve = function (cid) { return run('resolve', cid, {}); };
+  // A place where the AI changed what a person decided: the person picks. Only a pick needs a name
+  A.settle = function (id, how) {
+    var go = function (n) { store.settle(id, how, n); V.setStatus(store.save()); V.refresh(); };
+    if (how === 'seen') go(''); else withAuthor(go, function () { V.refresh(); });
+  };
   A.toggleOk = function (fnEl) {
     if (fnEl.getAttribute('data-review') === 'ok') {
       store.unsetOk(fnEl); V.setStatus(store.save()); V.refresh();

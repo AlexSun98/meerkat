@@ -24,13 +24,8 @@ A small web app replaces the spreadsheet, stops double bookings and shows the fr
             </tbody>
           </table>
         </section>
-        <section data-part="metrics"><h3>Success metrics</h3>
-          <table>
-            <thead><tr><th data-col="metric">Metric</th><th data-col="today" style="width:18%">Today</th><th data-col="target" style="width:18%">Target</th><th data-col="how-it-is-measured">How it is measured</th></tr></thead>
-            <tbody>
-              <tr><td data-edit data-suggest="Double bookings of a room each month" data-basis="From the problem of the requirement: two people often book the same room" data-id="product.metrics.r1.metric"></td><td data-edit data-id="product.metrics.r1.today"></td><td data-edit data-id="product.metrics.r1.target"></td><td data-edit data-suggest="Today: count the clashes in the spreadsheet. After release: count the refused clash attempts in the app" data-basis="From the problem of the requirement" data-id="product.metrics.r1.how-it-is-measured"></td></tr>
-            </tbody>
-          </table>
+        <section data-part="metrics"><h3>Success metrics (optional)</h3>
+          <div data-edit data-optional data-id="product.metrics">Suggested action for the product owner: count the double bookings of a room each month. Before the release, count the clashes in the spreadsheet. After it, count the refused clash attempts in the app.</div>
         </section>
         <section data-part="journeys"><h3>Key journeys</h3>
           <ol>
@@ -63,7 +58,8 @@ A small web app replaces the spreadsheet, stops double bookings and shows the fr
         </section>
         <section data-part="questions"><h3>Open questions</h3>
           <ul>
-            <li data-edit data-q="Can a person see the bookings of other people?" data-suggest="Partly. Rooms shows that a room is in use and until when. It shows no name and no title of another person's booking" data-basis="From the requirement, Not decided yet. The prototype shows only In use until and the end time" data-id="product.q1"></li>
+            <li data-edit data-q="Can a person see the bookings of other people?" data-suggest="Partly. Rooms shows that a room is in use and until when. It shows no name and no title of another person's booking" data-basis="A person needs to know when a room is free, not who has it" data-evidence="Requirement | Nobody can see which rooms are free right now. That is the problem to solve | requirement.md, first paragraph
+Not proven | The requirement leaves this open, so the choice is yours | requirement.md, Not decided yet" data-id="product.q1"></li>
             <li data-edit data-q="Do the bookings in the shared spreadsheet move into the app before the release?" data-id="product.q2"></li>
           </ul>
         </section>
@@ -188,7 +184,13 @@ Cancel closes the dialog and books nothing.</div>
               <li data-edit data-ac="rooms-2.13" data-path="edge" data-suggest="Given the booking is being saved, when the user clicks Confirm booking again, then no second booking is made" data-basis="Common rule, not in the requirement. The Saving state shows the disabled buttons" data-id="ac:rooms-2.13"></li>
             </ol>
             <ul data-part="questions">
-              <li data-edit data-q="Does a booking hold the number of people? The Rules name it, the Book a room steps do not." data-suggest="Yes. A required field, checked against the seats of the room" data-basis="From the requirement, Rules: the number of people cannot be more than the room holds" data-id="rooms.f2.q1"></li>
+              <li data-edit data-q="Does a booking hold the number of people? The Rules name it, the Book a room steps do not." data-suggest="Yes. A required field, checked against the seats of the room" data-basis="Without the number, the app cannot keep the rule about the seats" data-evidence="Requirement | The number of people cannot be more than the room holds | requirement.md, Rules
+Conflict | The steps to book a room name the date, the times and the title. They name no number | requirement.md, Screen 1" data-example="Two people book a room with 4 seats.
+Booking | *With the field | Without it
+3 people | Booked | Booked
+6 people | Stopped with a message | Booked, 2 have no seat
+So: Only the field can stop a booking that is too big.
+Checked: by hand from the rule. Not run" data-id="rooms.f2.q1"></li>
             </ul>
           </section>
 
@@ -210,7 +212,8 @@ Keep in use closes the dialog and changes nothing.</div>
               <li data-edit data-ac="rooms-3.4" data-path="edge" data-id="ac:rooms-3.4">Given a room is already out of use, when the user opens its row menu, then Take out of use is disabled.</li>
             </ol>
             <ul data-part="questions">
-              <li data-edit data-q="How does a room come back into use?" data-suggest="The office manager clicks Put back in use in the row menu. Not built in this prototype" data-basis="From the requirement: out of use is for example for repairs, so it ends" data-id="rooms.f3.q1"></li>
+              <li data-edit data-q="How does a room come back into use?" data-suggest="The office manager clicks Put back in use in the row menu. Not built in this prototype" data-basis="A repair ends, so the room must come back" data-evidence="Requirement | The office manager can take a room out of use, for example for repairs | requirement.md, Who uses it
+Not proven | No line says who puts the room back, or how | requirement.md" data-id="rooms.f3.q1"></li>
               <li data-edit data-q="What happens to the bookings of a room that goes out of use?" data-id="rooms.f3.q2"></li>
             </ul>
           </section>
@@ -282,7 +285,12 @@ Click the title of a booking to open its detail page (function 2).</div>
               <li data-edit data-ac="mybookings-1.4" data-path="error" data-id="ac:mybookings-1.4">Given the list fails to load, when the screen opens, then it shows "Could not load your bookings" with Try again.</li>
             </ol>
             <ul data-part="questions">
-              <li data-edit data-q="Do bookings that have ended show on My bookings?" data-suggest="No. The list shows only the bookings that have not ended" data-basis="From the requirement: the next booking comes first" data-id="mybookings.f1.q1"></li>
+              <li data-edit data-q="Do bookings that have ended show on My bookings?" data-suggest="No. The list shows only the bookings that have not ended" data-basis="The list starts with the next booking, so it looks forward" data-evidence="Requirement | The next booking comes first | requirement.md, Screen 2" data-example="It is 2 pm. A person has two bookings today.
+Booking | *Hide ended | Show ended
+9:00 to 10:00 | Not in the list | First in the list
+15:00 to 16:00 | First in the list | Second
+So: With ended bookings in the list, the next booking is not first.
+Checked: by hand from the rule. Not run" data-id="mybookings.f1.q1"></li>
             </ul>
           </section>
 
@@ -334,7 +342,8 @@ When the booking has started, Cancel booking is disabled and a note says why.</d
               <li data-edit data-ac="mybookings-3.6" data-path="error" data-suggest="Given the cancel fails, when the user clicks Cancel booking, then the dialog stays open and says &quot;Could not cancel the booking. Try again.&quot;" data-basis="Common rule, not in the requirement" data-id="ac:mybookings-3.6"></li>
             </ol>
             <ul data-part="questions">
-              <li data-edit data-q="Can the office manager cancel the booking of another person?" data-suggest="No, not in this release" data-basis="From the requirement, Not decided yet. No screen shows the bookings of other people" data-id="mybookings.f3.q1"></li>
+              <li data-edit data-q="Can the office manager cancel the booking of another person?" data-suggest="No, not in this release" data-basis="No screen shows the bookings of other people, so there is no place for it" data-evidence="Requirement | A person cancels from the list of my bookings | requirement.md, Screen 2
+Not proven | The requirement leaves this open, so the choice is yours | requirement.md, Not decided yet" data-id="mybookings.f3.q1"></li>
             </ul>
           </section>
         </section>

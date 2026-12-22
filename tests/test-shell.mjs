@@ -121,6 +121,39 @@ const TEST = `<script>
     var mine = function (t) { return Meerkat.openPoints().filter(function (x) { return x.tier === t && (x.screen === 'orders' || x.layer === 'product'); }).length; };
     Meerkat.setTab('decide'); await wait(150);
     out.tier = { badge: +D.getElementById('cntDecide').textContent, asks: mine('ask'), before: mine('assume'), linesBefore: Meerkat.reviewLines().filter(function (l) { return l.indexOf('accept') === 0; }).length };
+    // The list numbers its items. A jump marks one place, long enough to find it, in a colour that nothing else has
+    var asm = function () { return Array.from(D.querySelectorAll('#decidePane .mk-dz-item-a')); };
+    out.asm = { n: asm().map(function (x) { return x.querySelector('.mk-dz-n').textContent; }) };
+    var jump = async function (i) { Meerkat.setTab('decide'); await wait(100); var it = asm()[i]; it.querySelector('[data-act="show"]').click(); await wait(200); return it.getAttribute('data-pid'); };
+    var marked = function () { return Array.from(D.querySelectorAll('[data-ui-found]')).map(function (x) { return x.getAttribute('data-id'); }).join(); };
+    var first5 = await jump(4); out.asm.first = marked() === first5;
+    var last = asm().length - 1, want = await jump(last), pl = D.querySelector('[data-ui-found]'), cs = getComputedStyle(pl), pb = pl.getBoundingClientRect(), sb = V.specBody().getBoundingClientRect();
+    out.asm.moved = marked() === want; out.asm.width = cs.outlineWidth; out.asm.color = cs.outlineColor; out.asm.back = cs.backgroundColor; out.asm.seen = pb.height > 0 && pb.bottom > sb.top && pb.top < sb.bottom;
+    V.refresh(); await wait(4300); out.asm.after4 = marked() === want; await wait(2000); out.asm.after6 = marked();
+    out.asm.saved = Meerkat.specHtml().indexOf('data-ui-found') < 0;
+    Meerkat.setTab('decide'); await wait(150);
+    // Accept in the open list: the list stays open, and the next item is at the place of the accepted one. The same after a jump to the spec and back
+    var dp = D.getElementById('decidePane'), fold = function () { return D.querySelector('#decidePane .mk-dz-assume'); };
+    fold().open = true; await wait(100);
+    var at = Math.min(5, asm().length - 2), next = asm()[at + 1].getAttribute('data-pid'), len = asm().length, y0 = asm()[at].getBoundingClientRect().top;
+    asm()[at].scrollIntoView({ block: 'center' }); y0 = asm()[at].getBoundingClientRect().top;
+    var btn = asm()[at].querySelector('[data-act="accept"]'); btn.focus(); btn.click(); await wait(300);
+    out.fold = { open: fold().open, one: asm().length === len - 1, next: asm()[at].getAttribute('data-pid') === next, focus: D.activeElement === asm()[at], moved: Math.round(asm()[at].getBoundingClientRect().top - y0), top: dp.scrollTop };
+    asm()[at].querySelector('[data-act="show"]').click(); await wait(200); Meerkat.setTab('decide'); await wait(200);
+    out.fold.back = fold().open && Math.abs(dp.scrollTop - out.fold.top) < 3; out.fold.topBack = dp.scrollTop;
+    fold().open = false; V.renderDecide(); out.fold.closed = !fold().open;
+    // The proof of an answer shows in Needs you only: the example as a table with the suggested column marked, then the facts
+    var pf = D.querySelector('.mk-dz-item[data-pid="orders.f2.q1"] .mk-pf'), li0 = D.querySelector('.mk-dz-item[data-pid="product.q1"] .mk-pf');
+    out.pf = pf && li0 && { pick: Array.prototype.map.call(pf.querySelectorAll('[data-pick]'), function (c) { return c.textContent; }).join(), color: getComputedStyle(pf.querySelector('td[data-pick]')).backgroundColor, so: pf.querySelector('.mk-pf-so').textContent,
+      link: pf.querySelector('a').href, own: pf.querySelector('a').target, none: pf.querySelectorAll('[data-none]').length, place: li0.querySelector('code').textContent, links: li0.querySelectorAll('a').length,
+      wide: pf.scrollWidth <= pf.clientWidth + 1, asm: D.querySelectorAll('.mk-dz-assume .mk-pf').length, saved: Meerkat.reviewText().indexOf('second call is lost') < 0 };
+    // A question that the AI answered is in the Decided list, with its reason. It was in no list before, so nobody could find it
+    var qe = V.byId('orders.f2.q1'), qs = qe.getAttribute('data-suggest'), byAi = function () { var b = D.querySelector('#decidePane [data-act="dshow"][data-id="orders.f2.q1"]'); return b && b.parentNode.textContent; };
+    var setT = function (e, t) { e.textContent = t; };
+    out.ai = { before: byAi() };
+    qe.removeAttribute('data-suggest'); setT(qe, 'Yes, two drafts'); MeerkatShell.store.changed(); V.refresh();
+    out.ai.after = byAi(); D.querySelector('#decidePane [data-act="dshow"][data-id="orders.f2.q1"]').click(); await wait(200); out.ai.goes = marked();
+    qe = V.byId('orders.f2.q1'); setT(qe, ''); qe.setAttribute('data-suggest', qs); MeerkatShell.store.changed(); Meerkat.setTab('decide'); V.closeAllSections(); V.refresh(); await wait(100); out.ai.end = byAi();
     var allBtn = D.querySelector('#decidePane [data-act="accept-all"]');
     out.tier.hasAll = !!allBtn;
     if (allBtn) { allBtn.click(); await wait(400); }
@@ -176,7 +209,7 @@ const TEST = `<script>
 const ERRS = "<script>window.__errs=[];addEventListener('error',function(e){window.__errs.push(String(e.message)+' line '+e.lineno)});</script>";
 const testPage = path.join(dir, "shell-test.html");
 fs.writeFileSync(testPage, html.replace("<head>", "<head>" + ERRS).replace(/<\/body>(?![\s\S]*<\/body>)/, TEST + "\n</body>"), "utf8");
-const { dom } = E.runEdge(E.fileUrl(testPage), { width: 1440, height: 1000, budget: 20000 });
+const { dom } = E.runEdge(E.fileUrl(testPage), { width: 1440, height: 1000, budget: 30000 });
 const m = dom.match(/<script type="application\/json" id="shellTest">([\s\S]*?)<\/script>/);
 let r = null;
 try { r = m ? JSON.parse(m[1]) : null; } catch (e) { r = null; }
@@ -208,6 +241,15 @@ expect("edit in place marks the author and saves the copy in this browser", r.ed
 const setLine = "set     orders.f2.interaction :: Click Create order. A dialog opens.\\nCreate saves the order. Cancel closes the dialog.";
 expect("right after load, the bar already knows the reveal step of function 3", r.bar0.join(" ") === "1:here 2:here 3:step", r.bar0.join(" "));
 expect("the Decide count shows only the points that need a person", r.tier.badge === r.tier.asks && r.tier.before > 0, JSON.stringify(r.tier));
+expect("AI assumptions: the items count 1, 2, 3 with no number twice", r.asm.n.length === r.tier.before && r.asm.n.every((x, i) => x === (i + 1) + "."), r.asm.n.join(" "));
+expect("a jump marks one place on the screen with a strong pink box, and the next jump moves it", r.asm.first && r.asm.moved && r.asm.seen && r.asm.width === "4px" && r.asm.color === "rgb(230, 0, 122)" && r.asm.back === "rgb(255, 224, 240)", JSON.stringify(r.asm));
+expect("the mark of a jump stays more than 4 seconds, also after a refresh, then goes and is never saved", r.asm.after4 && r.asm.after6 === "" && r.asm.saved, JSON.stringify([r.asm.after4, r.asm.after6, r.asm.saved]));
+expect("Accept keeps the AI assumptions open, and the next item takes the place of the accepted one", r.fold.open && r.fold.one && r.fold.next && r.fold.focus && Math.abs(r.fold.moved) < 40, JSON.stringify(r.fold));
+expect("after a jump to the spec, the Decide tab is open at the same place, and a closed list stays closed", r.fold.back && r.fold.top > 0 && r.fold.closed, JSON.stringify(r.fold));
+expect("Needs you shows the proof: a table with the suggested column in green, the point, and a source to open", r.pf && r.pf.pick === "Two drafts,Draft A,Draft B" && r.pf.color === "rgb(181, 242, 106)" && /second call is lost/.test(r.pf.so) && r.pf.link === "https://example.com/requirement#line-3" && r.pf.own === "_blank" && r.pf.none === 1 && r.pf.wide && r.pf.saved, JSON.stringify(r.pf));
+expect("a source that is no web address is text, and an AI assumption shows no proof", r.pf && r.pf.links === 0 && r.pf.place === "requirement, whole text" && r.pf.asm === 0, JSON.stringify(r.pf));
+expect("a question that the AI answered shows its proof in the Decided list", /second call is lost/.test(r.ai.after), r.ai.after);
+expect("a question that the AI answered is in the Decided list with its reason, and a click goes to it", !r.ai.before && /Yes, two drafts/.test(r.ai.after) && /Why: The requirement does not limit it/.test(r.ai.after) && /Decided by the AI/.test(r.ai.after) && r.ai.goes === "orders.f2.q1" && !r.ai.end, JSON.stringify(r.ai));
 expect("Accept all clears every AI assumption of the screen and the product, and leaves Needs you alone", r.tier.hasAll && r.tier.after === 0 && r.tier.asksAfter === r.tier.asks, JSON.stringify(r.tier));
 expect("Accept all writes one accept line for each assumption in the review text", r.tier.linesAfter - r.tier.linesBefore === r.tier.before, (r.tier.linesAfter - r.tier.linesBefore) + " lines for " + r.tier.before);
 {

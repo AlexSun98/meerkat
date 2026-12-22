@@ -13,7 +13,7 @@ const spec = path.join(dir, "src", "spec.html");
 
 const l = run(skill, "edit-spec.js", [dir, "--list"]);
 expect("--list exit 0", l.status === 0, "exit " + l.status);
-expect("--list counts, with the open points split into need a person and AI assumptions", /Screens: 2\s+Functions: 6\s+Criteria: 12 \(3 open\)\s+Open points: 33 \(8 need a person, 25 AI assumptions; the page counts only the first\)\s+Comments: 1 \(1 open\)\s+User-edited: 3/.test(l.out), (l.out.match(/Screens:.*$/m) || [""])[0]);
+expect("--list counts, with the open points split into need a person and AI assumptions", /Screens: 2\s+Functions: 6\s+Criteria: 12 \(3 open\)\s+Open points: 31 \(6 need a person, 25 AI assumptions; the page counts only the first\)\s+Comments: 1 \(1 open\)\s+User-edited: 3/.test(l.out), (l.out.match(/Screens:.*$/m) || [""])[0]);
 expect("--list names functions, criteria with levels and comments", /2 Create order\s+\(id orders\.f2, form-create/.test(l.out) && /orders-2\.1 \(e2e\), orders-2\.2 \(story\), orders-2\.3 \(story\)/.test(l.out) && /\[question\] on orders\.f2 by Ana/.test(l.out));
 expect("--list marks locked parts and columns", /Components: Button, Dialog, TextField, Snackbar \[locked\]/.test(l.out) && /Columns: Element \[locked\] \| How it shows \| Notes/.test(l.out));
 
@@ -37,7 +37,7 @@ if (json) {
   const fields = f2 && f2.parts.find((p) => p.name === "fields");
   expect("--to-json: screens and functions", json.screens.length === 2 && !!f2 && f2.name === "Create order" && json.product.label === "Orders admin");
   expect("--to-json: a table with keyed columns and rows", !!fields && fields.table.rows[1].key === "reference" && fields.table.rows[1].cells[3].text === "Up to 40 characters");
-  expect("--to-json: counts, open points, criteria with levels, roll-ups", json.counts.openPoints === 33 && json.criteria.find((c) => c.ac === "reports-1.1").level === "manual" && json.rollups.screens.length === 2);
+  expect("--to-json: counts, open points, criteria with levels, roll-ups", json.counts.openPoints === 31 && json.criteria.find((c) => c.ac === "reports-1.1").level === "manual" && json.rollups.screens.length === 2);
 }
 
 // --verify with no backup yet: exit 1

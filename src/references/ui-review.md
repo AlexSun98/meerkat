@@ -48,6 +48,7 @@ Every fact on the screen has a source. Nothing is made up to look good.
 | EV-3 | No function, field or column that the requirement does not name | Prototype |
 | EV-4 | Another product's screen was used as a reference, not copied | Prototype |
 | EV-5 | Each suggestion in the spec has a basis in `data-basis` | Prototype |
+| EV-6 | Each answer in Needs you has a proof that is clear in one look. The sources say what the proof says, and the numbers come from a run or a calculation | Prototype |
 
 ## 3. States
 

@@ -106,6 +106,28 @@
   /* ---------------- Read: values, tables, parts ---------------- */
 
   /**
+   * The proof of a point that needs a person. null when there is none.
+   * data-evidence: one fact on each line, "Source | what it says | where" (a link, or a file and line).
+   * data-example: the case on the first line, then rows "a | b | c". The first row is the header, and "*" marks the column
+   * of the suggested answer. Then "So: ..." (what it shows) and "Checked: ..." (how the numbers were made, and when).
+   */
+  function readProof(t, el) {
+    const lines = (k) => String(t.attr(el, k) || '').split(/\r?\n/).map(norm).filter(Boolean);
+    const cells = (l) => l.split('|').map(norm);
+    const facts = lines('data-evidence').map((l) => { const c = cells(l); return { source: c[0], says: c[1] || '', where: c.slice(2).join(' | ') }; });
+    let example = null;
+    lines('data-example').forEach((l) => {
+      example = example || { about: '', head: [], rows: [], so: '', checked: '' };
+      if (/^So:/.test(l)) example.so = norm(l.slice(3));
+      else if (/^Checked:/.test(l)) example.checked = norm(l.slice(8));
+      else if (l.indexOf('|') < 0) example.about += (example.about ? ' ' : '') + l;
+      else if (example.head.length) example.rows.push(cells(l));
+      else example.head = cells(l).map((c) => ({ text: c.replace(/^\*\s*/, ''), pick: c.charAt(0) === '*' }));
+    });
+    return facts.length || example ? { facts, example } : null;
+  }
+
+  /**
    * One value. state: 'lock' (no data-edit), 'text' (editable, filled in), 'done' (filled in by a person),
    * 'sug' (empty, with a suggestion), 'q' (an open question), 'blank' (empty, no suggestion), 'opt' (empty and optional).
    * A suggestion wins over data-optional: an explicit suggestion asks for a decision.
@@ -124,7 +146,7 @@
     else if (optional) state = 'opt';
     else state = isQ ? 'q' : 'blank';
     return {
-      id: attrOr(t, el, 'data-id'), tag: t.tag(el), text, state, edit, suggest, basis: norm(t.attr(el, 'data-basis')), optional,
+      id: attrOr(t, el, 'data-id'), tag: t.tag(el), text, state, edit, suggest, basis: norm(t.attr(el, 'data-basis')), proof: readProof(t, el), optional,
       isQ, q: norm(t.attr(el, 'data-q')), ac: attrOr(t, el, 'data-ac'), level: attrOr(t, el, 'data-level'), path: attrOr(t, el, 'data-path'), journey: attrOr(t, el, 'data-journey'),
       userEdited: t.has(el, 'data-user-edited'), agentEdited: t.has(el, 'data-agent-edited'), ask: t.has(el, 'data-ask'),
       by: attrOr(t, el, 'data-by'), at: attrOr(t, el, 'data-at'), group: group || ''
@@ -435,7 +457,7 @@
    */
   function openPoints(model) {
     return values(model).filter((x) => OPEN.indexOf(x.v.state) >= 0).map((x) => ({
-      id: x.v.id, layer: x.layer, screen: x.screen, k: x.k, part: x.part, label: pointLabel(x), state: x.v.state, suggest: x.v.suggest, basis: x.v.basis,
+      id: x.v.id, layer: x.layer, screen: x.screen, k: x.k, part: x.part, label: pointLabel(x), state: x.v.state, suggest: x.v.suggest, basis: x.v.basis, proof: x.v.proof,
       tier: x.v.state === 'sug' && !x.v.ask ? 'assume' : 'ask'
     }));
   }
@@ -591,8 +613,20 @@
     table.rows.forEach((r) => { out += '| ' + r.cells.map((c) => mdCell(shown(c))).join(' | ') + ' |\n'; });
     return out + '\n';
   }
+  // What a person decided can differ from the suggestion, so the proof of the suggestion is then not shown
+  function mdProof(v) {
+    if (!v.proof || v.state === 'done') return '';
+    const e = v.proof.example;
+    let out = v.proof.facts.map((f) => '  - ' + f.source + ': ' + f.says + (f.where ? ' (' + f.where + ')' : '') + '\n').join('');
+    if (e) {
+      out += '  - Example: ' + [e.about].concat(e.rows.map((r) => r[0] + ': ' + r.slice(1).map((c, i) => (e.head[i + 1] ? e.head[i + 1].text + ' ' : '') + c).join(', ') + '.')).filter(Boolean).join(' ') + '\n';
+      if (e.so) out += '  - So: ' + e.so + '\n';
+      if (e.checked) out += '  - Checked: ' + e.checked + '\n';
+    }
+    return out;
+  }
   function mdQuestion(v) {
-    return '- ' + (v.q || 'Question') + ' ' + ind(v.text ? 'Answer: ' + v.text : shown(v)) + '\n';
+    return '- ' + (v.q || 'Question') + ' ' + ind(v.text ? 'Answer: ' + v.text : shown(v)) + '\n' + mdProof(v);
   }
   function mdCriterion(v) { return '- [ ] ' + v.ac + ' (' + (v.level || 'story') + (v.path ? ', ' + v.path : '') + (v.journey ? ', ' + (v.journey === 'server' ? 'server rule' : 'journey ' + v.journey) : '') + ') ' + ind(shown(v)) + '\n'; }
   function mdList(vals) {
@@ -955,6 +989,24 @@
    * The rules of check-consistency.js on the model, and on the prototype code when it is given.
    * Returns [{ level: 'FAIL' | 'WARN', msg }].
    */
+  // The proof is read by a tired person: these are the limits of one look
+  function proofFaults(v) {
+    const out = [], count = (s) => s.split(' ').filter(Boolean).length, e = v.proof.example;
+    if (count(v.basis) > 30) out.push('the reason has ' + count(v.basis) + ' words. Keep it to 30 and put the facts in the proof');
+    if (v.proof.facts.length > 3) out.push(v.proof.facts.length + ' facts. Keep the best 3');
+    v.proof.facts.forEach((f) => {
+      if (!f.says) out.push('the fact "' + f.source + '" says nothing. Write: Source | what it says | where');
+      else if (count(f.says) > 20) out.push('the fact of "' + f.source + '" has ' + count(f.says) + ' words. Keep it to 20');
+    });
+    if (e) {
+      if (!e.checked) out.push('the example has no "Checked:" line. Say how the numbers were made');
+      if (count(e.about) > 25 || count(e.so) > 25) out.push('a sentence of the example is over 25 words');
+      if (e.rows.length > 5 || e.head.length > 4) out.push('the example is over 5 rows or 4 columns');
+      if (e.rows.some((r) => r.length !== e.head.length)) out.push('a row of the example has not the same number of cells as its header');
+    }
+    return out;
+  }
+
   function check(model, protoCode) {
     const out = [];
     const FAIL = (msg) => out.push({ level: 'FAIL', msg });
@@ -1073,9 +1125,17 @@
     const roles = rollups(model).roles;
     if (!roles.known.length && roles.used.length) WARN('the product layer has no Users and roles table (section data-part="users"), so the role check cannot run');
     else roles.unknown.forEach((u) => WARN('role "' + u.role + '" is not in the product Users and roles table. Used in ' + u.ids.join(', ')));
+    // Success metrics are the job of the product owner. The spec gives one optional action for reference and asks for nothing
+    const metrics = openPoints(model).filter((p) => p.part === 'metrics').length;
+    if (metrics) WARN('the success metrics have ' + metrics + ' open points. Write one optional suggested action for the product owner, as text (data-edit data-optional). Do not ask the reader to fill in metrics');
     // A person reads the Needs you list first. Keep it short: more than 5 on one screen is noise
     const asks = openPoints(model).filter((p) => p.tier === 'ask');
     const perLayer = {};
+    // A person decides on proof, not on trust. An AI assumption needs none: its one-line reason is enough
+    const toProve = values(model).filter((x) => (x.v.isQ && x.v.state === 'text') || (OPEN.indexOf(x.v.state) >= 0 && x.v.suggest && (x.v.isQ || x.v.ask)));
+    const bare = toProve.filter((x) => !x.v.proof || !x.v.proof.facts.length);
+    if (bare.length) WARN(bare.length + ' answers that need a person have no proof (data-evidence): ' + bare.map((x) => x.v.id || pointLabel(x)).join(', ') + '. With no source, write "Not proven | what you looked at"');
+    values(model).filter((x) => x.v.proof && x.v.state !== 'done').forEach((x) => proofFaults(x.v).forEach((f) => WARN('proof of ' + (x.v.id || pointLabel(x)) + ': ' + f)));
     asks.forEach((p) => { const key = p.layer === 'product' ? 'the product' : 'screen ' + p.screen; perLayer[key] = (perLayer[key] || 0) + 1; });
     Object.keys(perLayer).forEach((key) => { if (perLayer[key] > 5) WARN(key + ': ' + perLayer[key] + ' points need a person. Keep it to 5 or fewer. Make the others AI assumptions: a suggestion with a basis, no data-ask'); });
     return out;

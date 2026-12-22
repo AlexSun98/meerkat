@@ -260,6 +260,8 @@
       else if (a === 'cancel') V.renderDecide();
       else if (a === 'resolve' && item) A.resolve(item.getAttribute('data-cid'));
       else if (a === 'cshow' && item) V.goTo(item.getAttribute('data-on'), switchScreen);
+      else if (a.indexOf('cf-') === 0) A.settle(b.closest('[data-cf]').getAttribute('data-cf'), a.slice(3));
+      else if (a === 'dshow') V.goTo(b.getAttribute('data-id'), switchScreen);
       else if (a === 'menu') switchScreen(b.getAttribute('data-menu'));
     });
     dp.addEventListener('keydown', function (e) {
@@ -273,7 +275,7 @@
       var items = $$('.mk-dz-item', dp), cur = t.closest ? t.closest('.mk-dz-item') : null, i = items.indexOf(cur);
       if (e.key === 'j' || (e.key === 'ArrowDown' && cur === t)) { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
       else if (e.key === 'k' || (e.key === 'ArrowUp' && cur === t)) { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
-      else if (e.key === 'a' && cur && !store.locked()) { var p = V.point(cur.getAttribute('data-i')); if (p && p.suggest) { e.preventDefault(); A.accept(p.id); } }
+      else if (e.key === 'a' && cur && !store.locked() && cur.hasAttribute('data-i')) { var p = V.point(cur.getAttribute('data-i')); if (p && p.suggest) { e.preventDefault(); A.accept(p.id); } }
       else if (e.key === 'c' && cur && !store.locked() && cur.hasAttribute('data-i')) { e.preventDefault(); V.openBox(cur, 'change'); }
     });
   }
@@ -289,6 +291,8 @@
   })();
   store.init(specBody);
   V.setStatus(store.loadSaved());
+  var took = store.carry(), left = took ? store.carryState().items.length : 0;
+  if (took) V.setStatus(took);
   bind();
   V.updateFooter();
   var w = parseInt(store.pref('panelW'), 10); V.setPanelW(w > 0 ? w : 480, false);
@@ -304,8 +308,9 @@
   V.setScenario(hm ? hm[1] : (bodySc || 'default'), true);
   // A script can change data-scenario on <body> later. The prototype follows it
   new MutationObserver(function () { var v = B.getAttribute('data-scenario') || 'default'; if (v !== V.scenario()) V.setScenario(v); }).observe(B, { attributes: true, attributeFilter: ['data-scenario'] });
-  V.setTab(store.locked() ? 'spec' : (store.pref('tab') || 'decide'));
+  V.setTab(store.locked() ? 'spec' : left ? 'decide' : (store.pref('tab') || 'decide'));
   V.refresh();
+  if (took) V.toast('Your earlier decisions are kept.' + (left ? ' ' + V.plural(left, 'place needs', 'places need') + ' your choice in Decide.' : ''));
   $('#firstTip').hidden = store.locked() || store.pref('tip') === '1';
 
   /* ---------- Window functions: the prototype helpers and the scripts use them ---------- */

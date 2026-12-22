@@ -89,19 +89,20 @@ Change only `src/spec.html`. Change the prototype only when the user agrees to i
 ### Steps
 
 1. Ask the user: "Did you change the spec in the browser? If so, use Share, `Copy review for the agent`,
-   and paste it here first." After step 5 the page has a new key, and unsent browser changes no longer show.
-   If the user pastes a review, do Case B first.
+   and paste it here first." If the user pastes a review, do Case B first. With no answer, go on:
+   the new page keeps the decisions of the same browser. Decide asks the person where you changed the same place.
 2. Find the place: `node "<skill>/scripts/edit-spec.js" <folder> --list`. It prints the screens, the functions,
    the parts, the lock of each table column, and the open points.
 3. Find the kind of the change in the consistency table. On "Yes, ask first", stop and ask the user.
 4. Edit `src/spec.html`:
    - Put `data-agent-edited="1"` on each `[data-edit]` element that you change.
    - A value from the user is text: write it and remove `data-suggest`. A value that you propose goes into
-     `data-suggest`, with its reason in `data-basis`.
+     `data-suggest`, with its reason in `data-basis`. When the user asks you to decide, add the proof (`prd-template.md`, "Proof").
    - Do not overwrite an element that has `data-user-edited`. List the conflict and let the user decide.
    - Do not change a `data-id` or a `data-ac`. A new criterion takes the next free number of its function.
    - Do not change a components part.
-5. Run `node "<skill>/scripts/assemble.js" <folder>`. The exit code must be 0.
+5. Run `node "<skill>/scripts/assemble.js" <folder>`. The exit code must be 0. Exit code 4 is the gate:
+   you changed what a person decided. Put it back, or ask the person. Use `--person-agreed <id>` only after a yes.
 6. Verify: `node "<skill>/scripts/edit-spec.js" <folder> --verify`.
 7. Tell the user the result.
 

@@ -79,8 +79,8 @@ an event handler shows only in the browser console. Click each control.
 - You see: the spec in the file changed, and a person still sees the spec from before.
 - Cause: the page loads the spec from the browser storage under `PROTO_KEY`, when a copy is there.
 - Do: nothing by hand. `assemble.js` makes the key from a hash of the spec, so a new spec gets a new key.
-  A change in the browser that was not sent back stays under the old key and no longer shows.
-  So ask for the review before each change (Case C, step 1).
+  The new page takes over the decisions of the person from the old key, in the same browser.
+  Another browser or another computer has no old key. So ask for the review before each change (Case C, step 1).
 
 ### Two elements have the same id
 

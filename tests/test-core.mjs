@@ -75,7 +75,7 @@ expect("read: Screen states rows keep data-state", states.rows.map((r) => r.stat
 expect("read: the model is plain data (JSON round trip keeps it)", JSON.stringify(JSON.parse(JSON.stringify(m))) === JSON.stringify(m));
 
 /* ---------------- assignIds ---------------- */
-expect("assignIds: returns the count added", base.added === 136, String(base.added));
+expect("assignIds: returns the count added", base.added === 133, String(base.added));
 expect("assignIds: every id is unique", ids.size === m.ids.length);
 const forms = ["product.problem", "product.users.sales-manager.what-they-do-here", "product.goals.non-goals.statement", "product.journeys.1", "product.journeys.2", "product.q1",
   "orders.where", "orders.states.empty.what-shows", "orders.q1", "orders.f2", "orders.f2.who", "orders.f2.fields.reference.notes", "ac:orders-2.1", "orders.f2.q1", "reports.n1.title", "reports.n1.text"];
@@ -112,22 +112,41 @@ expect("tier: blanks and questions always need a person", op.filter((o) => o.sta
   const few = C.check(m, CODE).filter((r) => /points need a person/.test(r.msg));
   expect("check: more than 5 Needs you points on a screen warns, 1 does not", w.length >= 1 && w[0].level === "WARN" && !few.length, w.map((r) => r.msg).join(" | "));
 }
-expect("openPoints: 33 in the fixture", op.length === 33, String(op.length));
-expect("openPoints: each kind: a suggestion, a blank, a question", byId("orders.f2.who").state === "sug" && byId("product.metrics.orders-lost-in-a-month.target").state === "blank" && byId("orders.q1").state === "q");
+{
+  // A person decides on proof. An answer in Needs you has it, and an AI assumption stays short with only its reason
+  const q = byId("orders.f2.q1").proof;
+  expect("proof: each line is a fact with its source and place, and the example is a table with the suggested column marked", q.facts.length === 2 && q.facts[0].source === "Requirement" && q.facts[0].where === "https://example.com/requirement#line-3" && q.facts[1].where === "" &&
+    q.example.about === "One customer phones twice for the same date." && q.example.head.map((c) => c.text + (c.pick ? "*" : "")).join() === "Call,Two drafts*,One draft" && q.example.rows.length === 2 && q.example.rows[1][2] === "Stopped" && /second call is lost/.test(q.example.so) && q.example.checked === "by hand. Not run", JSON.stringify(q));
+  const warns = (change) => C.check(load(change).model, CODE).filter((r) => r.level === "WARN" && /proof/.test(r.msg)).map((r) => r.msg);
+  const bare = (s) => s.replace(/ data-(evidence|example)="[^"]*"/g, "");
+  const all = warns(bare);
+  expect("check: an answer that needs a person and has no proof is a WARN with its id", all.length === 1 && ["product.q1", "orders.f2.who", "orders.f2.q1"].every((i) => all[0].includes(i)) && !warns().length, JSON.stringify([all, warns()]));
+  expect("check: an AI assumption and a question with no suggestion need no proof", /^3 answers/.test(all[0]) && !all[0].includes("orders.q1") && !all[0].includes("orders.access"), all[0]);
+  const byAi = warns((s) => bare(s).replace('data-edit data-suggest="Yes" data-basis="The requirement does not limit it"></li>', 'data-edit data-basis="The requirement does not limit it">Yes, two drafts</li>'));
+  expect("check: a question that the AI answered still needs its proof", byAi.length === 1 && byAi[0].includes("orders.f2.q1"), JSON.stringify(byAi));
+  const long = warns((s) => s.replace("Checked: by hand. Not run", "").replace("Second | Draft B | Stopped", "Second | Draft B").replace("No line limits the number of drafts", "word ".repeat(21)).replace('data-basis="The requirement does not limit it"', 'data-basis="' + "word ".repeat(31) + '"'));
+  expect("check: a proof that is too long, has a broken row, or does not say how it was checked is a WARN", long.length === 4 && [/31 words/, /21 words/, /Checked:/, /same number of cells/].every((x) => long.some((l) => x.test(l))), JSON.stringify(long));
+}
+expect("openPoints: 31 in the fixture", op.length === 31, String(op.length));
+expect("openPoints: each kind: a suggestion, a blank, a question", byId("orders.f2.who").state === "sug" && byId("orders.flow.draft-2.condition").state === "blank" && byId("orders.q1").state === "q");
 expect("openPoints: a question with a suggestion is a question and keeps the suggestion", byId("orders.f2.q1").state === "q" && byId("orders.f2.q1").suggest === "Yes");
 expect("openPoints: optional, filled and person-decided values are not open", !byId("orders.f2.which-data") && !byId("orders.f1.priority") && !byId("product.users.sales-staff.what-they-do-here"));
 expect("openPoints: notes and comments are not open points", !op.some((o) => /\.n1|^c-/.test(o.id)));
 expect("openPoints: layer, screen and function of each point", byId("product.q1").layer === "product" && byId("orders.access").layer === "screen" && byId("orders.f2.who").layer === "function" && byId("orders.f2.who").k === "2");
 expect("openPoints: a cell gives a full question that names its row", byId("orders.f2.fields.reference.notes").label === 'Is there more to know about "Reference"?', byId("orders.f2.fields.reference.notes").label);
 {
-  // A metric name that is only suggested still names its row. Before, the person read "Today: row r1?"
-  const sug = load((s) => s.replace(/<td data-edit>Orders lost in a month<\/td>/, '<td data-edit data-suggest="Orders lost in a month" data-basis="b"></td>')).model;
+  // A row name that is only suggested still names its row. Before, the person read "Today: row r1?". An older page has this metrics table
+  const sug = load((s) => s.replace(/(<section data-part="metrics">)[\s\S]*?<\/section>/, '$1<h3>Success metrics</h3><table><thead><tr><th data-col="metric">Metric</th><th data-col="target">Target</th></tr></thead>' +
+    '<tbody><tr><td data-edit data-suggest="Orders lost in a month" data-basis="b"></td><td data-edit></td></tr></tbody></table></section>')).model;
+  // Success metrics are the job of the product owner: the page must never ask its reader for them
+  const asked = (mm) => C.check(mm, CODE).filter((r) => r.level === "WARN" && /success metrics have 2 open points/.test(r.msg)).length;
+  expect("metrics: the suggested action is text and no open point, and a metric to fill in is a WARN", !op.some((o) => o.part === "metrics") && asked(sug) === 1 && asked(m) === 0);
   const at = (mm, id) => (C.openPoints(mm).find((p) => p.part === "metrics" && p.id.endsWith(id)) || {}).label;
   expect("openPoints: a suggested row name is used in the question", at(sug, ".metric") && at(sug, ".target") === 'What is the target for "Orders lost in a month"?', String(at(sug, ".target")));
   expect("openPoints: no question shows an id of the file", [m, sug].every((x) => C.openPoints(x).every((p) => !/\brow r?\d|\.f\d|-\d+\.\d/.test(p.label) && /\?/.test(p.label) && p.label.split(" ").length > 3)));
   const steps = C.openPoints(m).filter((p) => p.part === "flow").map((p) => p.label);
   expect("openPoints: two steps from the same status get different questions", steps.length > 1 && new Set(steps).size === steps.length, JSON.stringify(steps));
-  const bare = load((s) => s.replace(/<td data-edit>Orders lost in a month<\/td>/, "<td data-edit></td>")).model;
+  const bare = load((s) => s.replace(/(<section data-part="metrics">)[\s\S]*?<\/section>/, "$1<table><thead><tr><th data-col=\"metric\">Metric</th></tr></thead><tbody><tr><td data-edit></td></tr></tbody></table></section>")).model;
   expect("check: an open row with no name is a FAIL", C.check(bare).some((x) => x.level === "FAIL" && /no name, so nobody can tell/.test(x.msg)));
   const ask = (q) => C.check(load((s) => s.replace('data-q="Should the list show cancelled orders?"', 'data-q="' + q + '"')).model);
   expect("check: a question with a file id is a FAIL", ask("Is the target of row r1 right?").some((x) => x.level === "FAIL" && /uses an id of the file/.test(x.msg)));
@@ -189,6 +208,12 @@ expect("markdown: the product comes first, then each screen", md.indexOf("## Ord
 expect("markdown: the screens roll-up follows the success metrics", md.indexOf("### Success metrics") < md.indexOf("### Screens") && md.indexOf("### Screens") < md.indexOf("### Key journeys") && md.includes("| Orders | Sales staff find, open and create customer orders. | 1 Order list (P0); 2 Create order (P0); 3 Order detail (P1 suggested) |"));
 expect("markdown: the level and the path beside each criterion id", md.includes("- [ ] orders-2.1 (e2e, happy, journey 1) Given the dialog") && md.includes("- [ ] orders-1.1 (story, happy) Given") && md.includes("- [ ] reports-1.1 (manual, happy)") && md.includes("- [ ] orders-2.2 (story, error)"));
 expect("markdown: an open point shows the suggestion and the basis", md.includes("- Who can do it: Not decided. Suggested: Sales staff (From the requirement, line 2)"));
+expect("markdown: a question shows its proof and its example", md.includes("  - Requirement: A customer can phone more than once a day (https://example.com/requirement#line-3)\n") && md.includes("  - Example: One customer phones twice for the same date. First: Two drafts Draft A, One draft Draft A. Second: Two drafts Draft B, One draft Stopped.\n") && md.includes("  - So: With one draft, the second call is lost.\n"));
+{
+  // The person can decide against the suggestion. The proof of the suggestion must then not stand under the other answer
+  const other = C.markdown(load((s) => s.replace('data-edit data-suggest="Yes" data-basis="The requirement does not limit it"', 'data-edit data-user-edited="1" data-basis="The requirement does not limit it"').replace(/(Checked: by hand\. Not run"[^>]*>)<\/li>/, "$1No, one draft</li>")).model, { title: "Orders admin" });
+  expect("markdown: an answer of a person does not show the proof of the suggestion", other.includes("Answer: No, one draft") && !other.includes("second call is lost"));
+}
 expect("markdown: notes and comments", md.includes("### Rollout\n\nPilot with the north region first.\n\nAdded by Ben.") && md.includes("- [question] on orders.f2, Ana"));
 const one = C.markdown(m, { screen: "reports", title: "Orders admin" });
 expect("markdown: opts.screen limits it to one screen", one.startsWith("# Orders admin: Sales report") && !one.includes("## Orders\n") && !one.includes("### Users and roles"));
@@ -249,7 +274,7 @@ const err = (text) => { try { C.parseReview(text); return null; } catch (e) { re
   const r = C.applyReview(sp.tree, p, {});
   const out = H.serialize(sp.root);
   expect("applyReview: applied, unknown and conflicts are counted", r.applied.length === 8 && r.unknown.length === 1 && r.conflicts.length === 1, [r.applied.length, r.skipped.length, r.unknown.length, r.conflicts.length].join("/"));
-  expect("applyReview: accept writes the suggestion as the person's text and removes data-suggest", /<div data-part="who" data-edit data-basis="[^"]*" data-id="orders.f2.who" data-user-edited="1" data-by="Ben" data-at="2026-12-02T10:00:00Z">Sales staff<\/div>/.test(out));
+  expect("applyReview: accept writes the suggestion as the person's text and removes data-suggest", /<div data-part="who" data-edit data-basis="[^"]*" data-evidence="[^"]*" data-id="orders.f2.who" data-user-edited="1" data-by="Ben" data-at="2026-12-02T10:00:00Z">Sales staff<\/div>/.test(out));
   expect("applyReview: a text of another person is a conflict and stays", (r.conflicts[0] || {}).id === "product.users.sales-staff.what-they-do-here" && out.includes(">Find and create orders<") && !out.includes("Only find orders"));
   expect("applyReview: the unknown id is named with its line", (r.unknown[0] || {}).id === "orders.f9.nothing" && r.unknown[0].line === 12);
   expect("applyReview: a comment goes into the comments aside of the screen of its target", /<aside data-part="comments" hidden>\s*<div class="comment"[^>]*>Is the reference unique per customer\?<\/div>\s*<div class="comment" data-id="c-\d+-ben" data-on="orders.f2" data-type="question" data-by="Ben"/.test(out));

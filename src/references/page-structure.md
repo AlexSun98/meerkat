@@ -86,7 +86,7 @@ A part is an element with `data-part`. The markup never depends on heading text.
   <section data-part="problem"><h3>Problem</h3><div data-edit>...</div></section>
   <section data-part="users"><h3>Users and roles</h3><table>...</table></section>
   <section data-part="goals"><h3>Goals and non-goals</h3><table>...</table></section>
-  <section data-part="metrics"><h3>Success metrics</h3><table>...</table></section>
+  <section data-part="metrics"><h3>Success metrics (optional)</h3><div data-edit data-optional>...</div></section>   (optional)
   <section data-part="journeys"><h3>Key journeys</h3><ol><li data-edit>...</li></ol></section>   (2+ screens)
   <section data-part="data"><h3>Data and integrations</h3><table>...</table></section>           (optional)
   <section data-part="quality"><h3>Quality</h3><table>...</table></section>
@@ -189,7 +189,7 @@ An element with no `data-id` still works in the page. The review text leaves it 
 |---|---|---|
 | `<td data-edit data-suggest="X" data-basis="B"></td>` | A full question from the column and the row ("Who can use "Create order"?"), X, B, and Accept, Change, Ask | An "AI" chip, or "Needs you" with `data-ask`, then X. In a table cell the basis is a tooltip; elsewhere it is a small line |
 | `<td data-edit></td>` | "No suggestion. Please answer", with a text box | "Needs you" and "Click to fill in" |
-| `<li data-edit data-q="..." ...></li>` | The question, the suggestion, the basis | The question, then the answer |
+| `<li data-edit data-q="..." ...></li>` | The question, the suggestion, the basis, then the example and the facts of `data-example` and `data-evidence` | The question, then the answer and the basis. No proof |
 | `<td data-edit data-optional></td>` | Not listed | "Optional" |
 | An element with `data-user-edited` | In the "Decided" fold, with `data-by` and `data-at` | Normal text. Hover shows "Edited by Ana" |
 
@@ -198,10 +198,13 @@ An element with no `data-id` still works in the page. The review text leaves it 
 - Accept writes the suggestion as the text, sets `data-user-edited="1"`, `data-by`, `data-at`, and removes `data-suggest`.
 - Never overwrite an element with `data-user-edited`. Put `data-agent-edited="1"` on each element that you change by chat.
 - The Decide tab has "Needs you" first (blanks, questions, suggestions with `data-ask`), grouped by function, with "Screen" and "Product".
-  Below it, folded, "AI assumptions" with Accept all. The tab count, the rail and the badge marks count only Needs you.
-  The tab also lists unresolved comments of the types question and change.
-- An orange "!" marks what needs a person: cards, folded sections, values, badges.
-  The Product and Spec tabs have a bar with Previous and Next. It goes through the items in the order of the Decide tab.
+  Below it, folded, "AI assumptions" with Accept all. The items have the numbers 1, 2, 3 and the name of their function.
+  All counts are Needs you. The tab, the rail and the screen switch count the screen plus the product.
+- A click on a question goes to its place in the spec. A pink box marks the place for 6 seconds. The tab also lists open questions and change requests.
+  At the end, "Decided" lists what a person decided. It also lists each question that you answered by chat.
+  Such a question shows its `data-basis`, its proof and the mark "Decided by the AI".
+  Answer a question by chat only when the person asks you to decide it.
+- An orange "!" marks what needs a person: cards, folded sections, values, badges. The Product and Spec tabs have a bar with Previous and Next. It goes through the items in the order of the Decide tab.
 - Each "Done when" line has a tag for where its test runs: Storybook (no `data-level`, or `story`), E2E or Person.
   The card label shows the totals.
 - A state that the State select shows gets a pill at the top: "Showing the state: Saving" and "Back to Default".
@@ -218,8 +221,7 @@ An element with no `data-id` still works in the page. The review text leaves it 
 | Add a note section | Spec: `Add a note section` at the end of the screen | A note section, see below |
 | Resolve a comment | Decide or Spec: `Mark resolved` | `data-resolved="1"` on the comment |
 
-Editing one field: the field becomes editable text with Save and Cancel under it. In a one-line field Enter saves.
-In a multi-line field (a part value, the text of a note section) Ctrl+Enter saves. Esc cancels. Paste gives plain text.
+Editing one field: the field becomes editable text with Save and Cancel under it. In a one-line field Enter saves. In a multi-line field (a part value, the text of a note section) Ctrl+Enter saves. Esc cancels. Paste gives plain text.
 The name of the person is asked once, in a page dialog, and kept in localStorage (`meerkat:author`).
 
 A comment:
@@ -257,10 +259,12 @@ A note section. The shell writes it before the comments, with n = the highest no
 | `PROTO_KEY` | The clean inner HTML of `#specBody` |
 | `PROTO_KEY + ':log'` | The review actions of this browser (accept, set, answer, comment, ok, section, resolve) |
 | `PROTO_KEY + ':sent'` | A hash of the review lines at the last copy or download |
-| `PROTO_KEY + ':hidden'`, `':at'` | The panel state, the time of the last save |
+| `PROTO_KEY + ':hidden'`, `':at'`, `':base'` | The panel state, the time of the last save, the spec of the file |
+| `PROTO_KEY + ':carried'`, `':carry'` | The old copies that this page took over, and the choices that wait for the person |
 | `meerkat:author`, `meerkat:panel-w`, `meerkat:width`, `meerkat:badges`, `meerkat:tab`, `meerkat:tip-closed` | Settings of this browser |
 
 - Keep the line `var PROTO_KEY = "...";`. `assemble.js` sets it to a hash of the spec, so a new spec gets a new key.
+  At its first load the new page takes over the decisions under the old keys. Where you changed the same element, Decide asks the person.
 - A saved copy wins over the spec of the file at load. A handoff copy (`data-lock="deliver"`) never loads a saved copy.
 - The shell saves `#specBody` without its own parts. The file and the saved copy never have them:
   - Elements with `data-ui` are removed. The lock and pencil icons of the table headers are such elements.
@@ -352,7 +356,7 @@ They read the spec through the core (`core/spec-core.js`), so they all see the s
 | `data-module` on `<body>` | `assemble.js` | The system name |
 | `article[data-layer]`, `[data-screen]`, `[data-label]`, `section[data-layer=function][data-k][data-type]` | The core | Layers, screens and functions |
 | `[data-part]`, `th[data-col]`, `th[data-lock]`, `td.lock` | The core | Parts, table columns and locks |
-| `[data-edit]`, `[data-suggest]`, `[data-basis]`, `[data-optional]`, `[data-q]`, `[data-ac]`, `[data-level]` | The core | Values, open points and criteria levels |
+| `[data-edit]`, `[data-suggest]`, `[data-basis]`, `[data-evidence]`, `[data-example]`, `[data-optional]`, `[data-q]`, `[data-ac]`, `[data-level]` | The core | Values, open points and criteria levels |
 | `tr[data-state]` in the states part | The core, `check-design.mjs`, the shell | The scenarios |
 | `data-id` | `merge-review.js` | The target of each review line |
 | `aside[data-part=comments] > .comment`, `[data-review]`, `section[data-part=note]` | `merge-review.js` | Reviewer marks |

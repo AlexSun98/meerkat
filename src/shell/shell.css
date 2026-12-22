@@ -11,7 +11,7 @@
   --mk-line:#D8D4C5; --mk-line-soft:#E6E2D4; --mk-line-strong:#151415;
   --mk-text:#151415; --mk-text-2:#3A3736; --mk-muted:#625D5B; --mk-faint:#6F6A67;
   --mk-amber:#FF9A1F; --mk-amber-soft:#FFF5E6; --mk-amber-chip:#FFD8A3; --mk-amber-text:#7A3D00;
-  --mk-red:#B3261E; --mk-red-soft:#FDE7E4; --mk-green:#14673B;
+  --mk-find:#E6007A; --mk-find-soft:#FFE0F0; --mk-red:#B3261E; --mk-red-soft:#FDE7E4; --mk-green:#14673B;
   --mk-r1:5px; --mk-r2:8px;
   --mk-sh1:2px 2px 0 var(--mk-ink); --mk-sh2:4px 4px 0 var(--mk-ink);
   --mk-pop:5px 5px 0 var(--mk-ink);
@@ -251,6 +251,24 @@ body[data-lock="deliver"] #specBody [data-edit][data-optional]:empty::after{cont
 .mk-dz-sug{margin-top:6px;color:var(--mk-text)}
 .mk-dz-sug .mk-chip-sug{margin-right:6px}
 .mk-dz-basis{margin-top:2px;font-size:12px;color:var(--mk-muted)}
+/* The proof of an answer: the eye goes to the marked column, then to the bold line under it */
+.mk-pf{margin-top:8px;padding:8px 10px;border-radius:var(--mk-r1);background:var(--mk-subtle);font-size:13px;color:var(--mk-text-2)}
+.mk-pf-h{margin:10px 0 2px;font-size:12px;font-weight:700;color:var(--mk-muted)}
+.mk-pf-h:first-child{margin-top:0}
+.mk-pf p{margin:0}
+.mk-pf .mk-pf-so{margin-top:6px;font-weight:700;color:var(--mk-text)}
+.mk-pf-c{margin-top:2px;font-size:12px;color:var(--mk-muted)}
+.mk-pf table{width:100%;margin-top:6px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mk-pf th,.mk-pf td{padding:4px 8px;border:0;border-bottom:1px solid var(--mk-line);text-align:left;vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.mk-pf th{font-size:12px;color:var(--mk-muted)}
+.mk-pf [data-pick]{background:var(--mk-lime);color:var(--mk-text);font-weight:700}
+.mk-pf ul{margin:0;padding:0;list-style:none}
+.mk-pf li{display:flex;gap:8px;align-items:baseline;padding:3px 0}
+.mk-pf li b{flex:none;width:76px;font-weight:700;color:var(--mk-text)}
+.mk-pf li b[data-none]{color:var(--mk-amber-text)}
+.mk-pf li span{min-width:0}
+.mk-pf code{font:12px/1.4 var(--mk-mono);color:var(--mk-muted);overflow-wrap:anywhere}
+.mk-pf a{color:var(--mk-accent-strong);text-decoration:underline}
 .mk-dz-none{margin-top:4px;font-size:12px;color:var(--mk-muted)}
 .mk-dz-act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .mk-dz-box{margin-top:8px;display:flex;flex-direction:column;gap:6px}
@@ -715,3 +733,17 @@ a.mk-comp::after{content:"\2197";font-size:12px;color:var(--mk-muted)}
 
 /* The "!" of a badge: above its middle, so the edge of a scroll box does not cut it */
 .mk-badge[data-dot]::after{top:-12px;left:50%;margin-left:-8px}
+
+/* ---------- The place that a jump goes to: 6 seconds. No other mark has this colour. No !important on the outline: it would stop the fade ---------- */
+@keyframes mk-found{0%,88%{outline-color:var(--mk-find)}100%{outline-color:transparent}}
+#specBody [data-ui-found]{outline:4px solid var(--mk-find);outline-offset:3px;border-radius:6px;animation:mk-found 6s linear forwards}
+#specBody td[data-ui-found]{outline-offset:-4px}
+#specBody [data-ui-found][data-ui-found][data-ui-found]{background:var(--mk-find-soft) !important;transition:none}
+.mk-dz-n{flex:none;min-width:22px;font-variant-numeric:tabular-nums;color:var(--mk-muted)}
+@media (prefers-reduced-motion:reduce){#specBody [data-ui-found]{animation:none}}
+/* After a rebuild by the AI: the earlier decisions of the person, and the places where the person must pick */
+.mk-cf{margin:12px 0 16px;padding:0 12px 12px;border:2px solid var(--mk-find);border-radius:var(--mk-r1);background:var(--mk-surface);font-size:14px}
+.mk-cf .mk-dz-tier{margin-top:10px}
+.mk-cf p{margin:0 0 8px}
+.mk-cf-i{padding:10px 0;border-top:1px solid var(--mk-line-soft)}
+.mk-cf-i > div{margin-top:4px;white-space:pre-line}

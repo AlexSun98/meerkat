@@ -14,7 +14,7 @@ const spec = path.join(dir, "src", "spec.html"), page = path.join(dir, "index.ht
 const r1 = run(skill, "assemble.js", [dir]);
 expect("first assemble exit 0 (adapter from the skeleton runtime)", r1.status === 0, "exit " + r1.status + " " + r1.out.slice(0, 200));
 const ids1 = idsOf(read(spec)), key1 = keyOf(read(page)), html1 = read(page);
-expect("ids written back to src/spec.html", ids1.length === 138, ids1.length + " ids");
+expect("ids written back to src/spec.html", ids1.length === 135, ids1.length + " ids");
 expect("ids are unique", new Set(ids1).size === ids1.length);
 expect("contract id forms", ["orders.f2", "orders.f2.fields.reference.notes", "orders.f2.q1", "ac:orders-2.1", "orders.states.empty.what-shows", "product.journeys.1", "product.goals.goals.statement"].every((id) => ids1.includes(id)));
 expect("PROTO_KEY form: proto-<module slug>-<8 hex of the spec sha1>", /^proto-ordersadmin-[0-9a-f]{8}$/.test(key1), key1);

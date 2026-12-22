@@ -27,6 +27,30 @@ A roll-up is made by code from the layers. You never type a roll-up, and the spe
 So do not write a table of screens, a table of function access, or a list of all criteria.
 When a fact seems to belong in two places, put it in the lower layer. The code shows it in the upper one.
 
+## Review the requirement first
+
+Most requirements leave things out. Find the gaps yourself, so that the person only decides. Do this before `plan.md`.
+
+1. Read every source that you can reach: the requirement, its comments and pictures, the code, the project documents.
+2. Look for these five faults.
+
+| Fault | Question to ask |
+|---|---|
+| Gap | What does a person do next that no line describes? What happens at zero, at the limit, on a failure? |
+| Conflict | Do two lines, a line and a picture, or a line and the code say different things? |
+| Unstated rule | Which formula, order, role or law does a line take for granted? |
+| Side effect | Which existing data, users or screens change on the release day? |
+| Not testable | Which line has a word such as "fast" or "easy", with no number? |
+
+3. Answer each one yourself from the sources. For a law, a tax or a standard, read the official page. Do not use your memory.
+4. Sort each answer.
+
+| Your answer | Write it as | Proof |
+|---|---|---|
+| Sure: a source says it, or it is the normal way and cheap to change | An AI assumption: `data-suggest` and a one-line `data-basis` | None. Keep it short |
+| Costly when wrong, or two answers are possible | A question or `data-ask`: it shows in Needs you | Yes. See "Proof" |
+| No answer in any source, and no good guess | A question with no suggestion | None. Say in `data-q` what you need |
+
 ## Write for a tired reader
 
 A product manager reads this at 4 PM. Write so that one pass is enough.
@@ -67,7 +91,7 @@ The Product tab shows it, with the screens table, which is a roll-up.
 | `problem` | Problem | Who has the problem, what it costs today, why now. 3 to 6 lines | Yes | Agent draft, the person confirms |
 | `users` | Users and roles | Table. These roles are the only names that "Who can open" and "Who can do it" use | Yes | Agent draft, the person confirms |
 | `goals` | Goals and non-goals | Table with two fixed rows. A non-goal names a thing that a reader could expect and will not get | Yes | Agent draft. A new non-goal is a suggestion |
-| `metrics` | Success metrics | Table. It may say "None for this release" | Yes | Human. You may suggest metric names, never targets |
+| `metrics` | Success metrics (optional) | One suggested action for the product owner, for reference: what to count, before and after the release. Write it as text in one `data-edit data-optional` element. No question, no blank, no `data-suggest`, no target | Optional | You write. Success metrics are the job of the product owner, so never ask the reader to fill them in |
 | `journeys` | Key journeys | One `li` for each journey, written as "Title: 1. Orders 2: create an order. 2. Orders 1: find it." Each step names a screen and a function number. The page shows each journey as a card, with a chip that goes to each function. How to pick them: "Key journeys" below | With 2 or more screens | Agent draft, the person confirms |
 | `data` | Data and integrations | Table. No storage design | Optional | Agent draft, suggest for unknowns |
 | `quality` | Quality | Table with fixed rows | Yes. A row may say "Product default" | Suggest |
@@ -78,7 +102,6 @@ The Product tab shows it, with the screens table, which is a roll-up.
 |---|---|---|
 | Users and roles | Role | What they do here, Notes (optional) |
 | Goals and non-goals | Kind (rows: Goals, Non-goals) | Statement |
-| Success metrics | none | Metric, Today, Target, How it is measured |
 | Data and integrations | Entity or system, Used by (screens) | Source (this product, another system, a file), Notes |
 | Quality | Area | Requirement, How it is checked. Rows: Performance, Browsers and devices, Accessibility, Security and privacy, Audit, Locale and formats |
 | Change log | Version, Date, Author, What changed | none |
@@ -222,10 +245,49 @@ and on a question with a file id. It warns about a question of under 4 words, or
 | Open point | How you write it |
 |---|---|
 | A suggestion (an AI assumption) | An empty `data-edit` element with `data-suggest` and `data-basis` |
-| A suggestion that needs a person | The same, with `data-ask` |
-| A question with a suggestion | An `li` with the question in `data-q`, and `data-suggest` and `data-basis` |
+| A suggestion that needs a person | The same, with `data-ask` and the proof |
+| A question with a suggestion | An `li` with the question in `data-q`, `data-suggest`, `data-basis` and the proof |
 | A question with no suggestion | An `li` with `data-q` only |
 | A required blank | An empty `data-edit` element with no `data-suggest` and no `data-optional` |
+
+### Proof
+
+A point in Needs you asks a person to trust an answer. Show the proof, so that one look is enough.
+The same rule holds for a question that you answered because the person asked you to. An AI assumption gets no proof.
+
+The page shows it in this order: the question, the answer, one reason, the example, the facts.
+
+```text
+<li data-edit data-q="Does the weekend rate apply to a booking that starts on Friday?"
+  data-suggest="No. The start day decides the rate" data-basis="The price list names the start day"
+  data-example="A room costs $20 an hour, and $30 at the weekend. A booking runs from Friday 23:00 to Saturday 01:00.
+Hour | *Rate of the start day | Rate of each hour
+Friday 23:00 | $20 | $20
+Saturday 00:00 | $20 | $30
+Total | $40 | $50
+So: The price list gives $40 for this booking, so the start day is right.
+Checked: price function run with both rules, 2026-12-02"
+  data-evidence="Price list | The start day sets the rate for the whole booking | https://example.com/prices
+Code | The price uses the start day today | src/price.ts:42"></li>
+```
+
+| Attribute | Lines | Limit |
+|---|---|---|
+| `data-basis` | The reason, in one line | 30 words |
+| `data-evidence` | One fact on each line: `Source \| what it says \| where` | 3 facts, 20 words each |
+| `data-example` | The case. Then rows with `\|`, the header first. Then `So:` and `Checked:` | 5 rows, 4 columns, 25 words for a sentence |
+
+- **Source** is one or two words: Law, Code, Ticket, Requirement, Test. **Where** is a link, or a file and its line.
+- Put `*` before the header of the column that shows your answer. The page marks that column in green.
+- Compare the ways in columns: today, after, and what the source gives. Put the cases in rows. Two or three rows are enough.
+- Give an example when the answer changes a number, a date, a rule or an amount that a person sees. Skip it for a label or a colour.
+- Get each number from a run or a calculation in code, never from your head. `Checked:` says which one, and the date.
+  When you did not run the product, write "Not run".
+- Show the case that goes against your answer too, when there is one.
+- No source? Write `Not proven | what you looked at`. The page shows it in orange. Never make a source fit.
+- Sample data is made up. Put no real name and no real pay amount in an example.
+
+`check-consistency.js` warns about an answer in Needs you with no proof, and about a proof over the limits.
 
 Put each question in the lowest layer that owns it: a function, then a screen, then the product.
 Put each non-blocking question of `plan.md` into the page this way. Do not leave it only in your report.

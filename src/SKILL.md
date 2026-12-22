@@ -41,8 +41,8 @@ An adapter is the design system of the prototype: `mui` (Material UI), `antd` (A
 
 ## Make or extend a prototype (Case A)
 
-1. Read the requirement. Write `plan.md`: the layout, the menus, the numbered functions, the open points. Pick the layout from the job of the screen (`references/prototype-code.md`, "Pick the layout"). The side menu and the table of the sample are one example, not the default. Each open point is a full question in plain words, with a suggestion, a basis, and blocking or not.
-2. Ask the user the blocking questions only. Each other question goes into the page as a suggestion or a question.
+1. Read the requirement and review it (`references/prd-template.md`, "Review the requirement first"). Write `plan.md`: the layout, the menus, the numbered functions, the open points. Pick the layout from the job of the screen (`references/prototype-code.md`, "Pick the layout"). The side menu and the table of the sample are one example, not the default. Each open point is a full question in plain words, with a suggestion, a basis, and blocking or not.
+2. Ask the user the blocking questions only. Each other question goes into the page: a suggestion when you are sure, else a point that needs a person, with its proof.
 3. Get the source files. A new system: `node <skill>/scripts/assemble.js --extract <skill>/adapters/<adapter>/template.html <folder>`. A folder with `src/`: use its files. A folder with only `index.html`: run `--extract` on that page.
 4. Write `src/proto.tsx` by `references/prototype-code.md` and `references/add-menu-checklist.md`. Show each "In prototype: Yes" state with `useScenario()`.
 5. Write `src/spec.html` from `shell/skeleton-spec.html` by `references/prd-template.md`. One fact, one layer: never type a roll-up.
@@ -55,7 +55,7 @@ An adapter is the design system of the prototype: `mui` (Material UI), `antd` (A
 
 - Build only what the requirement names. Add no menu, field or function of your own.
 - Do not decide for the user: who can do what, which data a role sees, a status flow, a formula, a guessed rule.
-  Leave the cell empty and put your best value in `data-suggest`, with its basis in `data-basis`.
+  Leave the cell empty. `data-suggest` has your best value, `data-basis` one short reason. Prove each answer in "Needs you".
 - Never edit `index.html` or `PROTO_KEY` by hand. Write `src/proto.tsx` and `src/spec.html`, then run `assemble.js`.
 - One system is one folder and one `index.html`. A new menu goes into the same folder.
 - Never overwrite an element that has `data-user-edited`. It is the person's final text.
@@ -72,7 +72,7 @@ Run each script with Node. `<skill>` is this folder. `<folder>` is the prototype
 
 | Command | Use | Exit codes |
 |---|---|---|
-| `assemble.js <folder> [--adapter <a>]` | Builds `index.html` from the `src/` files. Adds missing ids, sets the key, backs up the spec, runs the consistency check | 0 good, 3 check failed, 1 bad input |
+| `assemble.js <folder> [--adapter <a>]` | Builds `index.html` from the `src/` files. Adds missing ids, sets the key, backs up the spec, runs the consistency check | 0 good, 3 check failed, 1 bad input, 4 a decision of a person would be lost: ask the person |
 | `assemble.js --extract <index.html> <folder>` | Writes the `src/` files from a built page | 0, 1 bad input |
 | `check-consistency.js <index.html or folder>` | Badges and functions, unique ids, criteria, the Screen states table, the role check, what the page needs to load | 0, 3 a fault, 1 |
 | `merge-review.js <review.txt or export.html> <folder> [--dry-run]` | Applies a review by id, then assembles (Case B) | 0 good, 2 some ids unknown, 1 bad input |

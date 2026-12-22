@@ -22,14 +22,9 @@
             </tbody>
           </table>
         </section>
-        <section data-part="metrics"><h3>Success metrics</h3>
-          <!-- ★ Suggest a metric name. Never suggest a target: only a person can set it -->
-          <table>
-            <thead><tr><th data-col="metric">Metric</th><th data-col="today" style="width:18%">Today</th><th data-col="target" style="width:18%">Target</th><th data-col="how-it-is-measured">How it is measured</th></tr></thead>
-            <tbody>
-              <tr><td data-edit data-suggest="★New ★items entered per day" data-basis="★From the goal of the requirement"></td><td data-edit></td><td data-edit></td><td data-edit data-suggest="★A count of new ★items in the product" data-basis="★From the goal of the requirement"></td></tr>
-            </tbody>
-          </table>
+        <section data-part="metrics"><h3>Success metrics (optional)</h3>
+          <!-- ★ One suggested action for the product owner, as text. Never a question, a blank or a data-suggest: nobody has to fill this in -->
+          <div data-edit data-optional>★Suggested action for the product owner: count the new ★items per day, before and after the release.</div>
         </section>
         <!-- ★ Key journeys: optional with one screen, required with two or more. One item for each journey. Each step names a screen and a function number, such as "Orders 2" -->
         <section data-part="journeys"><h3>Key journeys</h3>
@@ -154,7 +149,12 @@
               <li data-edit data-ac="demo-2.3" data-path="error" data-suggest="★Given the save fails, when the user clicks Save, then the dialog stays open, keeps the values and says &quot;Could not save. Try again.&quot;" data-basis="★Common rule, not in the requirement"></li>
             </ol>
             <ul data-part="questions">
-              <li data-edit data-q="★Can two ★items have the same name?" data-suggest="★No. The name is unique" data-basis="★Common rule, not in the requirement"></li>
+              <li data-edit data-q="★Can two ★items have the same name?" data-suggest="★No. The name is unique" data-basis="★Two items with one name look the same in a list" data-evidence="★Not proven | ★The requirement says nothing about names | ★requirement, whole text" data-example="★Two people add an item with the same name.
+★Item | *★Unique name | ★Any name
+★First | ★Saved | ★Saved
+★Second | ★Stopped with a message | ★Saved, two look the same
+So: ★A unique name stops the mix-up.
+Checked: ★by hand. Not run"></li>
             </ul>
           </section>
 

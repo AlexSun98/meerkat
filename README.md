@@ -154,6 +154,7 @@ node tests/run-all.mjs
 | `test-check.mjs` | The consistency check, on a good page and on broken copies |
 | `test-edit.mjs` | The list, the export and the check of a spec change |
 | `test-merge.mjs` | The merge of a review into the spec |
+| `test-carry.mjs` | The decisions of a person after a rebuild by the agent, and the gate of `assemble.js`. It needs Microsoft Edge |
 | `test-shell.mjs` | The page itself in a browser. It needs Microsoft Edge on Windows |
 | `lint-docs.mjs` | The guides in `src` |
 

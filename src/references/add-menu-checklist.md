@@ -97,6 +97,7 @@ The menu id has letters and digits only: `requests`, not `leave_requests`. An un
    Give each line its ID in `data-ac`: `orders-2.1`. A guessed rule is a suggestion line.
 10. [ ] Open points. Each question of `plan.md` for this menu goes into the page: a suggestion cell,
     or a `data-q` question in the lowest layer that owns it: the function, the screen or the product.
+    An answer that needs a person has its proof: `references/prd-template.md`, "Proof".
 11. [ ] Number badges. Put a badge with the number of the card on each entry point of the function.
     - A badge beside a control: `Numbered` with `data-k="2"`. For a full-width block, add `block`.
       Pick `side` (`right`, `left` or `top`) so that the badge covers no label.

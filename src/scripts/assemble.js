@@ -3,7 +3,7 @@
  * assemble.js: builds index.html of a prototype folder from its source files. The agent never edits index.html by hand.
  *
  * Usage:
- *   node assemble.js <folder> [--adapter <name>] [--module "<system name>"] [--fresh]
+ *   node assemble.js <folder> [--adapter <name>] [--module "<system name>"] [--fresh] [--person-agreed <id,id>]
  *   node assemble.js --extract <index.html> <folder> [--force]
  *
  * Build (the first form):
@@ -24,7 +24,11 @@
  * Extract (the second form):
  *   - Writes src/proto.tsx and src/spec.html from a built page. With no index.html in the folder, it copies the page there.
  *
- * Exit codes: 0 good, 3 the consistency check failed (index.html is written), 1 bad input (nothing is written).
+ * The gate: a value, a comment or a note of a person in the page must still be in src/spec.html with the same text. A later mark of a
+ * person (merge-review.js writes one) may change it. Else the script stops. --person-agreed names the ids that the person said yes to.
+ *
+ * Exit codes: 0 good, 3 the consistency check failed (index.html is written), 1 bad input (nothing is written),
+ *   4 the gate: a decision of a person would be lost (index.html is not written).
  */
 'use strict';
 const fs = require('fs');
@@ -38,7 +42,7 @@ const skill = path.resolve(__dirname, '..');
 const argv = process.argv.slice(2);
 const opt = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] || '' : ''; };
 const flag = (name) => argv.indexOf(name) >= 0;
-const valued = new Set(['--adapter', '--module', '--extract']);
+const valued = new Set(['--adapter', '--module', '--extract', '--person-agreed']);
 const positional = argv.filter((a, i) => a.indexOf('--') !== 0 && !(i > 0 && valued.has(argv[i - 1])));
 
 function fail(msg) { console.error('FAIL: ' + msg); process.exit(1); }
@@ -157,6 +161,31 @@ if (!moduleName && fs.existsSync(path.join(folder, 'plan.md'))) {
 if (!moduleName) moduleName = path.basename(folder);
 const moduleSlug = moduleName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'page';
 const key = 'proto-' + moduleSlug + '-' + S.sha1(spec).slice(0, 8);
+
+/* The gate: the agent must not change or remove what a person decided */
+if (existing && S.extractParts(existing)) {
+  const agreed = opt('--person-agreed').split(',').map((x) => x.trim());
+  const marks = (m) => {
+    const o = new Map();
+    C.values(m).forEach((x) => { if (x.v.userEdited && x.v.id) o.set(x.v.id, { text: x.v.text, at: x.v.at, by: x.v.by }); });
+    [m.product].concat(m.screens).filter(Boolean).forEach((L) => {
+      L.comments.forEach((c) => { if (c.id) o.set(c.id, { text: c.text, at: c.at, by: c.by }); });
+      L.notes.forEach((n) => { if (n.id) o.set(n.id, { text: (n.title ? n.title.text : '') + '\n' + (n.text ? n.text.text : ''), at: n.at, by: n.by, note: true }); });
+    });
+    return o;
+  };
+  const now = marks(model), lost = [];
+  marks(S.loadSpec(S.extractParts(existing).spec).model).forEach((was, id) => {
+    const is = now.get(id);
+    if (agreed.indexOf(id) >= 0 || (is && (is.text === was.text || is.at !== was.at))) return;
+    lost.push('  ' + id + (is ? ': the text changed' : ': the value or its mark is gone') + '. ' + (was.by || 'A person') + ' wrote: ' + C.norm(was.text).slice(0, 80));
+  });
+  if (lost.length) {
+    console.error('STOP: src/spec.html changes or removes ' + lost.length + ' decision(s) of a person. index.html is not written.\n' + lost.join('\n') +
+      '\nPut the text of the person back, with its marks. Or ask the person first, and after a yes run again with --person-agreed <id,id>');
+    process.exit(4);
+  }
+}
 
 /* The backup of the old spec */
 let backup = '';

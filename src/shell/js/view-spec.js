@@ -423,6 +423,14 @@
     el.removeAttribute(attr); void el.offsetWidth; el.setAttribute(attr, '');
     setTimeout(function () { el.removeAttribute(attr); }, 650);
   };
+  // The place that a jump goes to: a strong box for 6 seconds, so that a person has the time to find it. A new jump moves it
+  var found = null, foundTimer = 0;
+  V.markFound = function (el) {
+    clearTimeout(foundTimer);
+    if (found) found.removeAttribute('data-ui-found');
+    found = el; void el.offsetWidth; el.setAttribute('data-ui-found', '');
+    foundTimer = setTimeout(function () { el.removeAttribute('data-ui-found'); found = null; }, 6000);
+  };
   function scrollToEl(el, center) {
     var body = V.specBody(), r = el.getBoundingClientRect(), a = body.getBoundingClientRect();
     body.scrollTop += center ? (r.top - a.top) - (a.height / 2 - Math.min(r.height, a.height) / 2) : (r.top - a.top) - 12;
@@ -441,7 +449,7 @@
     if (card) { if (!(opts && opts.noScroll)) scrollToEl(card); V.flashEl(card); }
     if (!(opts && opts.noProto)) V.flashProto(k);
   };
-  // Show one element of the spec: its layer, its function card or its folded part, then scroll and outline
+  // Show one element of the spec: its layer, its function card or its folded part, then scroll and mark it
   V.goTo = function (id, switchScreen) {
     var el = V.byId(id);
     if (!el) return false;
@@ -458,7 +466,7 @@
     }
     var bn = el.closest('section[data-part="build-notes"]'); if (bn) V.toggleOpen(bn, true);
     V.refresh();
-    scrollToEl(el, true); V.flashEl(el);
+    scrollToEl(el, true); V.markFound(el);
     return true;
   };
 })(window.MeerkatCore, window.MeerkatShell.store, window.MeerkatShell.view);

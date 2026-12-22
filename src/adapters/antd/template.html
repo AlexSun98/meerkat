@@ -25,7 +25,7 @@
   --mk-line:#D8D4C5; --mk-line-soft:#E6E2D4; --mk-line-strong:#151415;
   --mk-text:#151415; --mk-text-2:#3A3736; --mk-muted:#625D5B; --mk-faint:#6F6A67;
   --mk-amber:#FF9A1F; --mk-amber-soft:#FFF5E6; --mk-amber-chip:#FFD8A3; --mk-amber-text:#7A3D00;
-  --mk-red:#B3261E; --mk-red-soft:#FDE7E4; --mk-green:#14673B;
+  --mk-find:#E6007A; --mk-find-soft:#FFE0F0; --mk-red:#B3261E; --mk-red-soft:#FDE7E4; --mk-green:#14673B;
   --mk-r1:5px; --mk-r2:8px;
   --mk-sh1:2px 2px 0 var(--mk-ink); --mk-sh2:4px 4px 0 var(--mk-ink);
   --mk-pop:5px 5px 0 var(--mk-ink);
@@ -265,6 +265,24 @@ body[data-lock="deliver"] #specBody [data-edit][data-optional]:empty::after{cont
 .mk-dz-sug{margin-top:6px;color:var(--mk-text)}
 .mk-dz-sug .mk-chip-sug{margin-right:6px}
 .mk-dz-basis{margin-top:2px;font-size:12px;color:var(--mk-muted)}
+/* The proof of an answer: the eye goes to the marked column, then to the bold line under it */
+.mk-pf{margin-top:8px;padding:8px 10px;border-radius:var(--mk-r1);background:var(--mk-subtle);font-size:13px;color:var(--mk-text-2)}
+.mk-pf-h{margin:10px 0 2px;font-size:12px;font-weight:700;color:var(--mk-muted)}
+.mk-pf-h:first-child{margin-top:0}
+.mk-pf p{margin:0}
+.mk-pf .mk-pf-so{margin-top:6px;font-weight:700;color:var(--mk-text)}
+.mk-pf-c{margin-top:2px;font-size:12px;color:var(--mk-muted)}
+.mk-pf table{width:100%;margin-top:6px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mk-pf th,.mk-pf td{padding:4px 8px;border:0;border-bottom:1px solid var(--mk-line);text-align:left;vertical-align:top;font-weight:400;overflow-wrap:break-word}
+.mk-pf th{font-size:12px;color:var(--mk-muted)}
+.mk-pf [data-pick]{background:var(--mk-lime);color:var(--mk-text);font-weight:700}
+.mk-pf ul{margin:0;padding:0;list-style:none}
+.mk-pf li{display:flex;gap:8px;align-items:baseline;padding:3px 0}
+.mk-pf li b{flex:none;width:76px;font-weight:700;color:var(--mk-text)}
+.mk-pf li b[data-none]{color:var(--mk-amber-text)}
+.mk-pf li span{min-width:0}
+.mk-pf code{font:12px/1.4 var(--mk-mono);color:var(--mk-muted);overflow-wrap:anywhere}
+.mk-pf a{color:var(--mk-accent-strong);text-decoration:underline}
 .mk-dz-none{margin-top:4px;font-size:12px;color:var(--mk-muted)}
 .mk-dz-act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .mk-dz-box{margin-top:8px;display:flex;flex-direction:column;gap:6px}
@@ -729,6 +747,20 @@ a.mk-comp::after{content:"\2197";font-size:12px;color:var(--mk-muted)}
 
 /* The "!" of a badge: above its middle, so the edge of a scroll box does not cut it */
 .mk-badge[data-dot]::after{top:-12px;left:50%;margin-left:-8px}
+
+/* ---------- The place that a jump goes to: 6 seconds. No other mark has this colour. No !important on the outline: it would stop the fade ---------- */
+@keyframes mk-found{0%,88%{outline-color:var(--mk-find)}100%{outline-color:transparent}}
+#specBody [data-ui-found]{outline:4px solid var(--mk-find);outline-offset:3px;border-radius:6px;animation:mk-found 6s linear forwards}
+#specBody td[data-ui-found]{outline-offset:-4px}
+#specBody [data-ui-found][data-ui-found][data-ui-found]{background:var(--mk-find-soft) !important;transition:none}
+.mk-dz-n{flex:none;min-width:22px;font-variant-numeric:tabular-nums;color:var(--mk-muted)}
+@media (prefers-reduced-motion:reduce){#specBody [data-ui-found]{animation:none}}
+/* After a rebuild by the AI: the earlier decisions of the person, and the places where the person must pick */
+.mk-cf{margin:12px 0 16px;padding:0 12px 12px;border:2px solid var(--mk-find);border-radius:var(--mk-r1);background:var(--mk-surface);font-size:14px}
+.mk-cf .mk-dz-tier{margin-top:10px}
+.mk-cf p{margin:0 0 8px}
+.mk-cf-i{padding:10px 0;border-top:1px solid var(--mk-line-soft)}
+.mk-cf-i > div{margin-top:4px;white-space:pre-line}
 </style>
 <!-- Tailwind from the CDN: a build input only. scripts/build-offline.js puts the precompiled CSS inline in template.html.
      The shell does not use Tailwind classes. Tailwind stays for its base reset, which the adapters were tuned with -->
@@ -8536,14 +8568,9 @@ react/cjs/react-jsx-runtime.production.js:
             </tbody>
           </table>
         </section>
-        <section data-part="metrics"><h3>Success metrics</h3>
-          <!-- ★ Suggest a metric name. Never suggest a target: only a person can set it -->
-          <table>
-            <thead><tr><th data-col="metric">Metric</th><th data-col="today" style="width:18%">Today</th><th data-col="target" style="width:18%">Target</th><th data-col="how-it-is-measured">How it is measured</th></tr></thead>
-            <tbody>
-              <tr><td data-edit data-suggest="★New ★items entered per day" data-basis="★From the goal of the requirement"></td><td data-edit></td><td data-edit></td><td data-edit data-suggest="★A count of new ★items in the product" data-basis="★From the goal of the requirement"></td></tr>
-            </tbody>
-          </table>
+        <section data-part="metrics"><h3>Success metrics (optional)</h3>
+          <!-- ★ One suggested action for the product owner, as text. Never a question, a blank or a data-suggest: nobody has to fill this in -->
+          <div data-edit data-optional>★Suggested action for the product owner: count the new ★items per day, before and after the release.</div>
         </section>
         <!-- ★ Key journeys: optional with one screen, required with two or more. One item for each journey. Each step names a screen and a function number, such as "Orders 2" -->
         <section data-part="journeys"><h3>Key journeys</h3>
@@ -8668,7 +8695,12 @@ react/cjs/react-jsx-runtime.production.js:
               <li data-edit data-ac="demo-2.3" data-path="error" data-suggest="★Given the save fails, when the user clicks Save, then the dialog stays open, keeps the values and says &quot;Could not save. Try again.&quot;" data-basis="★Common rule, not in the requirement"></li>
             </ol>
             <ul data-part="questions">
-              <li data-edit data-q="★Can two ★items have the same name?" data-suggest="★No. The name is unique" data-basis="★Common rule, not in the requirement"></li>
+              <li data-edit data-q="★Can two ★items have the same name?" data-suggest="★No. The name is unique" data-basis="★Two items with one name look the same in a list" data-evidence="★Not proven | ★The requirement says nothing about names | ★requirement, whole text" data-example="★Two people add an item with the same name.
+★Item | *★Unique name | ★Any name
+★First | ★Saved | ★Saved
+★Second | ★Stopped with a message | ★Saved, two look the same
+So: ★A unique name stops the mix-up.
+Checked: ★by hand. Not run"></li>
             </ul>
           </section>
 
@@ -9230,6 +9262,28 @@ var PROTO_KEY = "proto-★system-x1y2z3";
   /* ---------------- Read: values, tables, parts ---------------- */
 
   /**
+   * The proof of a point that needs a person. null when there is none.
+   * data-evidence: one fact on each line, "Source | what it says | where" (a link, or a file and line).
+   * data-example: the case on the first line, then rows "a | b | c". The first row is the header, and "*" marks the column
+   * of the suggested answer. Then "So: ..." (what it shows) and "Checked: ..." (how the numbers were made, and when).
+   */
+  function readProof(t, el) {
+    const lines = (k) => String(t.attr(el, k) || '').split(/\r?\n/).map(norm).filter(Boolean);
+    const cells = (l) => l.split('|').map(norm);
+    const facts = lines('data-evidence').map((l) => { const c = cells(l); return { source: c[0], says: c[1] || '', where: c.slice(2).join(' | ') }; });
+    let example = null;
+    lines('data-example').forEach((l) => {
+      example = example || { about: '', head: [], rows: [], so: '', checked: '' };
+      if (/^So:/.test(l)) example.so = norm(l.slice(3));
+      else if (/^Checked:/.test(l)) example.checked = norm(l.slice(8));
+      else if (l.indexOf('|') < 0) example.about += (example.about ? ' ' : '') + l;
+      else if (example.head.length) example.rows.push(cells(l));
+      else example.head = cells(l).map((c) => ({ text: c.replace(/^\*\s*/, ''), pick: c.charAt(0) === '*' }));
+    });
+    return facts.length || example ? { facts, example } : null;
+  }
+
+  /**
    * One value. state: 'lock' (no data-edit), 'text' (editable, filled in), 'done' (filled in by a person),
    * 'sug' (empty, with a suggestion), 'q' (an open question), 'blank' (empty, no suggestion), 'opt' (empty and optional).
    * A suggestion wins over data-optional: an explicit suggestion asks for a decision.
@@ -9248,7 +9302,7 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     else if (optional) state = 'opt';
     else state = isQ ? 'q' : 'blank';
     return {
-      id: attrOr(t, el, 'data-id'), tag: t.tag(el), text, state, edit, suggest, basis: norm(t.attr(el, 'data-basis')), optional,
+      id: attrOr(t, el, 'data-id'), tag: t.tag(el), text, state, edit, suggest, basis: norm(t.attr(el, 'data-basis')), proof: readProof(t, el), optional,
       isQ, q: norm(t.attr(el, 'data-q')), ac: attrOr(t, el, 'data-ac'), level: attrOr(t, el, 'data-level'), path: attrOr(t, el, 'data-path'), journey: attrOr(t, el, 'data-journey'),
       userEdited: t.has(el, 'data-user-edited'), agentEdited: t.has(el, 'data-agent-edited'), ask: t.has(el, 'data-ask'),
       by: attrOr(t, el, 'data-by'), at: attrOr(t, el, 'data-at'), group: group || ''
@@ -9559,7 +9613,7 @@ var PROTO_KEY = "proto-★system-x1y2z3";
    */
   function openPoints(model) {
     return values(model).filter((x) => OPEN.indexOf(x.v.state) >= 0).map((x) => ({
-      id: x.v.id, layer: x.layer, screen: x.screen, k: x.k, part: x.part, label: pointLabel(x), state: x.v.state, suggest: x.v.suggest, basis: x.v.basis,
+      id: x.v.id, layer: x.layer, screen: x.screen, k: x.k, part: x.part, label: pointLabel(x), state: x.v.state, suggest: x.v.suggest, basis: x.v.basis, proof: x.v.proof,
       tier: x.v.state === 'sug' && !x.v.ask ? 'assume' : 'ask'
     }));
   }
@@ -9715,8 +9769,20 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     table.rows.forEach((r) => { out += '| ' + r.cells.map((c) => mdCell(shown(c))).join(' | ') + ' |\n'; });
     return out + '\n';
   }
+  // What a person decided can differ from the suggestion, so the proof of the suggestion is then not shown
+  function mdProof(v) {
+    if (!v.proof || v.state === 'done') return '';
+    const e = v.proof.example;
+    let out = v.proof.facts.map((f) => '  - ' + f.source + ': ' + f.says + (f.where ? ' (' + f.where + ')' : '') + '\n').join('');
+    if (e) {
+      out += '  - Example: ' + [e.about].concat(e.rows.map((r) => r[0] + ': ' + r.slice(1).map((c, i) => (e.head[i + 1] ? e.head[i + 1].text + ' ' : '') + c).join(', ') + '.')).filter(Boolean).join(' ') + '\n';
+      if (e.so) out += '  - So: ' + e.so + '\n';
+      if (e.checked) out += '  - Checked: ' + e.checked + '\n';
+    }
+    return out;
+  }
   function mdQuestion(v) {
-    return '- ' + (v.q || 'Question') + ' ' + ind(v.text ? 'Answer: ' + v.text : shown(v)) + '\n';
+    return '- ' + (v.q || 'Question') + ' ' + ind(v.text ? 'Answer: ' + v.text : shown(v)) + '\n' + mdProof(v);
   }
   function mdCriterion(v) { return '- [ ] ' + v.ac + ' (' + (v.level || 'story') + (v.path ? ', ' + v.path : '') + (v.journey ? ', ' + (v.journey === 'server' ? 'server rule' : 'journey ' + v.journey) : '') + ') ' + ind(shown(v)) + '\n'; }
   function mdList(vals) {
@@ -10079,6 +10145,24 @@ var PROTO_KEY = "proto-★system-x1y2z3";
    * The rules of check-consistency.js on the model, and on the prototype code when it is given.
    * Returns [{ level: 'FAIL' | 'WARN', msg }].
    */
+  // The proof is read by a tired person: these are the limits of one look
+  function proofFaults(v) {
+    const out = [], count = (s) => s.split(' ').filter(Boolean).length, e = v.proof.example;
+    if (count(v.basis) > 30) out.push('the reason has ' + count(v.basis) + ' words. Keep it to 30 and put the facts in the proof');
+    if (v.proof.facts.length > 3) out.push(v.proof.facts.length + ' facts. Keep the best 3');
+    v.proof.facts.forEach((f) => {
+      if (!f.says) out.push('the fact "' + f.source + '" says nothing. Write: Source | what it says | where');
+      else if (count(f.says) > 20) out.push('the fact of "' + f.source + '" has ' + count(f.says) + ' words. Keep it to 20');
+    });
+    if (e) {
+      if (!e.checked) out.push('the example has no "Checked:" line. Say how the numbers were made');
+      if (count(e.about) > 25 || count(e.so) > 25) out.push('a sentence of the example is over 25 words');
+      if (e.rows.length > 5 || e.head.length > 4) out.push('the example is over 5 rows or 4 columns');
+      if (e.rows.some((r) => r.length !== e.head.length)) out.push('a row of the example has not the same number of cells as its header');
+    }
+    return out;
+  }
+
   function check(model, protoCode) {
     const out = [];
     const FAIL = (msg) => out.push({ level: 'FAIL', msg });
@@ -10197,9 +10281,17 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     const roles = rollups(model).roles;
     if (!roles.known.length && roles.used.length) WARN('the product layer has no Users and roles table (section data-part="users"), so the role check cannot run');
     else roles.unknown.forEach((u) => WARN('role "' + u.role + '" is not in the product Users and roles table. Used in ' + u.ids.join(', ')));
+    // Success metrics are the job of the product owner. The spec gives one optional action for reference and asks for nothing
+    const metrics = openPoints(model).filter((p) => p.part === 'metrics').length;
+    if (metrics) WARN('the success metrics have ' + metrics + ' open points. Write one optional suggested action for the product owner, as text (data-edit data-optional). Do not ask the reader to fill in metrics');
     // A person reads the Needs you list first. Keep it short: more than 5 on one screen is noise
     const asks = openPoints(model).filter((p) => p.tier === 'ask');
     const perLayer = {};
+    // A person decides on proof, not on trust. An AI assumption needs none: its one-line reason is enough
+    const toProve = values(model).filter((x) => (x.v.isQ && x.v.state === 'text') || (OPEN.indexOf(x.v.state) >= 0 && x.v.suggest && (x.v.isQ || x.v.ask)));
+    const bare = toProve.filter((x) => !x.v.proof || !x.v.proof.facts.length);
+    if (bare.length) WARN(bare.length + ' answers that need a person have no proof (data-evidence): ' + bare.map((x) => x.v.id || pointLabel(x)).join(', ') + '. With no source, write "Not proven | what you looked at"');
+    values(model).filter((x) => x.v.proof && x.v.state !== 'done').forEach((x) => proofFaults(x.v).forEach((f) => WARN('proof of ' + (x.v.id || pointLabel(x)) + ': ' + f)));
     asks.forEach((p) => { const key = p.layer === 'product' ? 'the product' : 'screen ' + p.screen; perLayer[key] = (perLayer[key] || 0) + 1; });
     Object.keys(perLayer).forEach((key) => { if (perLayer[key] > 5) WARN(key + ': ' + perLayer[key] + ' points need a person. Keep it to 5 or fewer. Make the others AI assumptions: a suggestion with a basis, no data-ask'); });
     return out;
@@ -10223,6 +10315,7 @@ var PROTO_KEY = "proto-★system-x1y2z3";
   var specBody = null, fileSpec = '', baseModel = null, cache = null;
   var K = {
     log: PROTO_KEY + ':log', hidden: PROTO_KEY + ':hidden', sent: PROTO_KEY + ':sent', at: PROTO_KEY + ':at',
+    base: PROTO_KEY + ':base', carried: PROTO_KEY + ':carried', carry: PROTO_KEY + ':carry',
     tab: 'meerkat:tab', panelW: 'meerkat:panel-w', width: 'meerkat:width', badges: 'meerkat:badges', author: 'meerkat:author', tip: 'meerkat:tip-closed', secOpen: 'meerkat:sections-open'
   };
   // A browser can block its storage (a preview pane, a strict privacy setting) or it can be full. Then the value stays in memory until
@@ -10231,7 +10324,8 @@ var PROTO_KEY = "proto-★system-x1y2z3";
   var LS = {
     get: function (k) { if (k in mem) return mem[k]; try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); delete mem[k]; return true; } catch (e) { mem[k] = String(v); return false; } },
-    del: function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) { /* no storage */ } }
+    del: function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) { /* no storage */ } },
+    keys: function () { try { return Object.keys(localStorage); } catch (e) { return []; } }
   };
   var UI_ATTRS = ['contenteditable', 'tabindex', 'spellcheck'];
 
@@ -10267,6 +10361,8 @@ var PROTO_KEY = "proto-★system-x1y2z3";
   function save() {
     if (locked()) return '';
     var t = nowIso();
+    // The spec of the file, kept once: the next version of this page needs it to see what the AI changed
+    if (LS.get(K.base) === null) LS.set(K.base, fileSpec);
     if (LS.set(PROTO_KEY, cleanHtml())) { LS.set(K.at, t); return 'Saved in this browser ' + clock(t); }
     return 'Could not save in this browser. Use Share to download an editable copy.';
   }
@@ -10280,7 +10376,8 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     return 'Saved in this browser' + (at ? ' ' + clock(at) : '');
   }
   function restore() {
-    [PROTO_KEY, K.log, K.sent, K.at].forEach(LS.del);
+    // K.carried stays, so the dropped changes of an older version do not come back at the next load
+    [PROTO_KEY, K.log, K.sent, K.at, K.carry].forEach(LS.del);
     specBody.innerHTML = fileSpec; changed();
   }
   // How many marks of a person this browser added to the file: edits, comments and notes
@@ -10335,6 +10432,124 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     changed();
   }
 
+  /* ---------- Decisions from an older version of this page ----------
+     A new spec gives the page a new PROTO_KEY. The decisions of a person stay in this browser under the old key. carry() takes them over:
+     - The AI left the element alone: the decision of the person goes in, with its author and time.
+     - The AI changed the same element: nothing is written. The Decide tab shows both, and the person picks one (settle).
+     - "Looks right" on a function that is not the same any more: it goes off, so the person looks again. */
+  function modelOf(html) { var d = D.createElement('div'); d.innerHTML = html; return C.read(C.domTree(d)); }
+  function byId(m) { var o = {}; C.values(m).forEach(function (x) { if (x.v.id) o[x.v.id] = x.v; }); return o; }
+  function parse(s, or) { try { return JSON.parse(s) || or; } catch (e) { return or; } }
+  function readCarry(k) { return Object.assign({ kept: 0, again: [], items: [] }, parse(LS.get(k), {})); }
+  // The core labels every value as a point: a copy of the model where each value is open
+  function labels(m) {
+    var m2 = JSON.parse(JSON.stringify(m)), o = {};
+    C.values(m2).forEach(function (x) { x.v.state = 'blank'; });
+    C.openPoints(m2).forEach(function (p) { if (p.id) o[p.id] = C.norm(p.label); });
+    return o;
+  }
+  // What a function says, by its id. It tells if a function is still the one that a person marked
+  function fnTexts(m) {
+    var o = {};
+    m.screens.forEach(function (s) {
+      var vals = C.values({ product: null, screens: [s] });
+      s.functions.forEach(function (f) { if (f.id) o[f.id] = JSON.stringify([f.name, vals.filter(function (x) { return x.k === f.k; }).map(function (x) { return [x.v.id, x.v.q, x.v.text, x.v.suggest]; })]); });
+    });
+    return o;
+  }
+  function put(id, text, by, at) {
+    var v = byId(model())[id] || {}, verb = !v.text && v.suggest && v.suggest === C.norm(text) ? 'accept' : v.isQ ? 'answer' : 'set';
+    var res = C.applyReview(tree(), { header: {}, lines: [{ verb: verb, id: id, args: { text: text }, by: by, at: at }] }, {});
+    if (res.applied.length) { logAct({ t: verb, id: id, text: text }); changed(); }
+    return res.applied.length > 0;
+  }
+  // Returns the line for the footer, or '' when there is nothing to take over
+  function carry() {
+    if (locked()) return '';
+    var prefix = PROTO_KEY.replace(/[0-9a-f]{8}$/, ''), used = {}, olds = [];
+    if (prefix === PROTO_KEY) return '';
+    var all = LS.keys().filter(function (k) { return k.indexOf(prefix) === 0; });
+    // A copy that a later version took over already does not count again
+    all.forEach(function (k) { if (/:carried$/.test(k)) parse(LS.get(k), []).forEach(function (s) { used[s] = 1; }); });
+    all.forEach(function (k) {
+      if (k === PROTO_KEY || !/^[0-9a-f]{8}$/.test(k.slice(prefix.length))) return;
+      var at = LS.get(k + ':at') || '', stamp = k + '@' + at;
+      if (!used[stamp]) olds.push({ k: k, at: at, stamp: stamp });
+    });
+    if (!olds.length) return '';
+    olds.sort(function (a, b) { return a.at < b.at ? -1 : 1; });
+
+    // The newest word of the person on each element, over all the old copies
+    var want = {}, other = {};
+    olds.forEach(function (o) {
+      var m = modelOf(LS.get(o.k)), vals = byId(m), names = labels(m), fns = fnTexts(m), b = LS.get(o.k + ':base'), bm = b ? modelOf(b) : null, was = bm ? byId(bm) : null;
+      C.reviewItems(m, bm, parse(LS.get(o.k + ':log'), [])).forEach(function (a) {
+        if (a.verb === 'accept' || a.verb === 'set' || a.verb === 'answer') {
+          if (!want[a.id] || a.at >= want[a.id].at) want[a.id] = { id: a.id, label: names[a.id], mine: vals[a.id].text, by: a.by, at: a.at, was: was && was[a.id], accepted: a.verb === 'accept' };
+        } else other[a.verb + ' ' + (a.args.cid || a.id)] = { a: a, fn: fns[a.id] };
+      });
+      readCarry(o.k + ':carry').items.forEach(function (c) { if (!want[c.id] || want[c.id].at < c.at) want[c.id] = Object.assign({ ask: true }, c); });
+    });
+
+    var state = readCarry(K.carry), cur = byId(model());
+    function ask(w, gone) {
+      state.items = state.items.filter(function (x) { return x.id !== w.id; });
+      state.items.push({ id: w.id, label: w.label || w.id, mine: w.mine, by: w.by, at: w.at, gone: !!gone });
+    }
+    Object.keys(want).forEach(function (id) {
+      var w = want[id], c = cur[id];
+      if (!c || !c.edit) { ask(w, true); return; }
+      if (c.userEdited) {
+        // The file has the word of a person here. The same person may say something newer. Another person is a conflict
+        if (c.text === w.mine || c.at >= w.at) return;
+        if (c.by !== w.by) { ask(w); return; }
+      } else {
+        var now = c.text || c.suggest;
+        // With no copy of the old file (a page from before this rule), a text or another suggestion counts as a change of the AI
+        var moved = w.ask || (w.was ? c.text !== w.was.text || c.suggest !== w.was.suggest : !!c.text || w.accepted);
+        if (moved && now && C.norm(now) !== C.norm(w.mine)) { ask(w); return; }
+      }
+      if (put(id, w.mine, w.by, w.at)) state.kept++;
+    });
+    var texts = fnTexts(model());
+    Object.keys(other).forEach(function (key) {
+      var a = other[key].a;
+      if (a.verb === 'ok' && texts[a.id] !== other[key].fn) { if (texts[a.id]) state.again.push(a.id); return; }
+      var res = C.applyReview(tree(), { header: {}, lines: [a] }, {});
+      if (res.applied.length) { logAct({ t: a.verb, id: a.id }); state.kept++; changed(); }
+      else if (res.unknown.length || res.conflicts.length) ask({ id: a.args.cid || a.id, label: a.verb === 'section' ? 'Note section: ' + a.args.title : 'Comment on ' + a.id, mine: a.args.text || '', by: a.by, at: a.at }, true);
+    });
+
+    var line = '';
+    if (state.kept || state.again.length || state.items.length) { LS.set(K.carry, JSON.stringify(state)); line = save(); }
+    // Only a real save counts. Else the next load tries again
+    if (!(PROTO_KEY in mem)) LS.set(K.carried, JSON.stringify(parse(LS.get(K.carried), []).concat(olds.map(function (o) { return o.stamp; }))));
+    return line;
+  }
+  // What the Decide tab shows about it. An item that the person decided again in another place is done
+  function carryState() {
+    var s = readCarry(K.carry);
+    if (!s.items.length) return s;
+    var cur = byId(model());
+    s.items = s.items.filter(function (i) { var c = cur[i.id]; return i.gone || !c || !(c.userEdited && c.at > i.at); })
+      .map(function (i) { var c = cur[i.id]; return Object.assign({ now: c && !i.gone ? c.text || c.suggest : '' }, i); });
+    return s;
+  }
+  // how: 'mine' (the text of the person), 'new' (what the page has now), 'seen' (the place is gone, or the notice was read)
+  function settle(id, how, by) {
+    var s = readCarry(K.carry), i = s.items.filter(function (x) { return x.id === id; })[0], c = byId(model())[id];
+    if (!i) s.kept = 0, s.again = [];
+    else {
+      if (how === 'mine') {
+        // The person says that this text stands, also over the text of another person
+        var el = specBody.querySelector('[data-id="' + String(id).replace(/["\\]/g, '\\$&') + '"]');
+        if (el) { tree().unset(el, 'data-user-edited'); changed(); put(id, i.mine, by, nowIso()); }
+      } else if (how === 'new' && c && !c.userEdited) put(id, c.text || c.suggest, by, nowIso());
+      s.items = s.items.filter(function (x) { return x !== i; });
+    }
+    LS.set(K.carry, JSON.stringify(s));
+  }
+
   /* ---------- Review text and Markdown, by the core ---------- */
   function reviewLines() { return C.reviewLines(model(), baseline(), readLog()); }
   function reviewText() {
@@ -10353,7 +10568,7 @@ var PROTO_KEY = "proto-★system-x1y2z3";
 
   window.MeerkatShell = window.MeerkatShell || {};
   window.MeerkatShell.store = {
-    init: init, loadSaved: loadSaved, restore: restore, save: save, cleanHtml: cleanHtml, localChanges: localChanges,
+    init: init, loadSaved: loadSaved, carry: carry, carryState: carryState, settle: settle, labels: labels, restore: restore, save: save, cleanHtml: cleanHtml, localChanges: localChanges,
     tree: tree, model: model, changed: changed, baseline: baseline, textOf: textOf, locked: locked,
     apply: apply, addNote: addNote, removeNote: removeNote, unsetOk: unsetOk,
     reviewLines: reviewLines, reviewText: reviewText, markSent: markSent, pending: pending, markdown: markdown, openPoints: openPoints,
@@ -10437,7 +10652,9 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     layers = layers || V.scope();
     return C.openPoints(V.M()).filter(function (p) { return layers.indexOf(ownerOf(p)) >= 0; });
   };
-  V.scope = function () { var s = [V.activeId()]; if (V.M().product) s.push('product'); return s; };
+  // What the Decide tab shows for a screen: the screen and the product. The screen switch counts the same, so both give one number
+  V.decideScope = function (id) { return V.M().product ? [id, 'product'] : [id]; };
+  V.scope = function () { return V.decideScope(V.activeId()); };
   // Needs you: the points that need a person. AI assumptions: suggestions with a basis, reviewed in one pass (core tier)
   V.asks = function (layers) { return V.points(layers).filter(function (p) { return p.tier === 'ask'; }); };
   // The one marker of "Needs you": the icon, and the words when there is room
@@ -10659,22 +10876,18 @@ var PROTO_KEY = "proto-★system-x1y2z3";
   var dzList = [];
   V.point = function (i) { return dzList[+i] || null; };
   function dzButton(act, label, pri) { return h('button', { type: 'button', 'class': 'mk-btn mk-btn-sm' + (pri ? ' mk-btn-pri' : ''), 'data-act': act, text: label }); }
-  // The core labels every value as a point: a copy of the model where each value is open. Built again for each new model.
+  // The label of each value. Built again for each new model
   var lab = { model: null, map: {} };
   V.labelOf = function (id) {
     var m = V.M();
-    if (lab.model !== m) {
-      var m2 = JSON.parse(JSON.stringify(m));
-      C.values(m2).forEach(function (x) { x.v.state = 'blank'; });
-      lab = { model: m, map: {} };
-      C.openPoints(m2).forEach(function (p) { if (p.id) lab.map[p.id] = V.one(p.label); });
-    }
+    if (lab.model !== m) lab = { model: m, map: store.labels(m) };
     return lab.map[id] || '';
   };
-  // The values a person decided, in some layers
+  // What a person decided, and the questions that the AI answered: a person must be able to find and check those
   function decided(layers) {
-    return C.values(V.M()).filter(function (x) { return x.v.state === 'done' && x.v.id && layers.indexOf(x.layer === 'product' ? 'product' : x.screen) >= 0; })
-      .map(function (x) { return { label: V.labelOf(x.v.id), text: x.v.text, by: x.v.by, at: x.v.at }; });
+    return C.values(V.M()).filter(function (x) { return (x.v.state === 'done' || (x.v.isQ && x.v.state === 'text')) && x.v.id && layers.indexOf(x.layer === 'product' ? 'product' : x.screen) >= 0; })
+      .map(function (x) { return { id: x.v.id, label: V.labelOf(x.v.id), text: x.v.text, by: x.v.by, at: x.v.at, ai: x.v.state !== 'done', basis: x.v.basis, proof: x.v.proof }; })
+      .sort(function (a, b) { return b.ai - a.ai; });
   }
   function scopeComments() {
     var out = [];
@@ -10695,27 +10908,55 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     if (p.layer === 'function') { var f = V.fnModel(p.screen, p.k); return { key: 'f' + p.k, label: f ? V.one(f.name) : 'Function ' + p.k, k: p.k, rank: 1 + (parseFloat(p.k) || 0) }; }
     return { key: 'screen', label: 'Screen', k: '', rank: 0 };
   }
+  // The proof of an answer, for one quick look: the example as a small table with the suggested column marked, then the facts
+  function proofNode(pf) {
+    if (!pf) return null;
+    var e = pf.example, box = h('div', { 'class': 'mk-pf' });
+    var cell = function (tag) { return function (c, i) { return h(tag, { 'data-pick': e.head[i] && e.head[i].pick ? '' : null, text: c.text === undefined ? c : c.text }); }; };
+    if (e) {
+      box.appendChild(h('div', { 'class': 'mk-pf-h', text: 'Example' }));
+      if (e.about) box.appendChild(h('p', { text: e.about }));
+      if (e.head.length) box.appendChild(h('table', null, [h('thead', null, [h('tr', null, e.head.map(cell('th')))]), h('tbody', null, e.rows.map(function (r) { return h('tr', null, r.map(cell('td'))); }))]));
+      if (e.so) box.appendChild(h('p', { 'class': 'mk-pf-so', text: e.so }));
+      if (e.checked) box.appendChild(h('div', { 'class': 'mk-pf-c', text: 'Checked: ' + e.checked }));
+    }
+    if (pf.facts.length) {
+      box.appendChild(h('div', { 'class': 'mk-pf-h', text: 'Proof' }));
+      box.appendChild(h('ul', null, pf.facts.map(function (f) {
+        var web = /^https?:\/\/([^\/]+)/.exec(f.where);
+        return h('li', null, [h('b', { 'data-none': /^not proven/i.test(f.source) ? '' : null, text: f.source }), h('span', null, [f.says + ' ',
+          web ? h('a', { href: f.where, target: '_blank', rel: 'noopener', text: web[1].replace(/^www\./, '') }) : f.where ? h('code', { text: f.where }) : null])]);
+      })));
+    }
+    return box;
+  }
   function boxNode(mode, value) {
     var ta = h('textarea', { rows: '1', 'aria-label': mode === 'ask' ? 'Your question' : 'Your answer', placeholder: mode === 'ask' ? 'Your question for the author' : 'Your answer' });
     ta.value = value || '';
     return h('div', { 'class': 'mk-dz-box', 'data-mode': mode }, [ta]);
   }
+  // Every change builds the Decide tab again. The open folds and the scroll place stay, so a person goes on where they were
+  var folds = {};
   V.renderDecide = function () {
     var host = $('#decidePane'), LOCK = store.locked();
     var act = D.activeElement, items0 = $$('.mk-dz-item', host), keep = act && act.closest ? items0.indexOf(act.closest('.mk-dz-item')) : -1, focusIn = host.contains(act);
     var asks = V.asks(), assumes = V.assumes(), open = asks.concat(assumes), done = decided(V.scope()), cms = scopeComments(), active = V.screen();
     dzList = open;
+    ['mk-dz-assume', 'mk-dz-done'].forEach(function (c) { var d = $('.' + c, host); if (d) folds[c] = d.open; });
+    var top = host.scrollTop;
     host.innerHTML = '';
     var total = open.length + done.length;
     var bar = h('span', { 'class': 'mk-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(done.length), 'aria-label': 'Decided' }, [h('span', { style: 'width:' + (total ? Math.round(done.length * 100 / total) : 100) + '%' })]);
     host.appendChild(h('div', { 'class': 'mk-dz-head' }, [
       h('div', { 'class': 'mk-dz-prog' }, [h('span', { text: done.length + ' of ' + total + ' decided' }), bar]),
       h('div', { 'class': 'mk-dz-sub', text: V.label(active) + (V.M().product ? ' and the product' : '') })]));
+    var cf = LOCK ? null : carrySection();
+    if (cf) host.appendChild(cf);
     // The top bar has every screen. Here, only the ones that still wait for a person
     var others = V.screens().filter(function (s) { return s !== active && V.asks([s.id]).length; });
     if (others.length) {
       var o = h('div', { 'class': 'mk-other' }, [h('span', { 'class': 'mk-need-i', html: V.icon('need') }), h('span', { text: 'Also on:' })]);
-      others.forEach(function (s) { o.appendChild(h('button', { type: 'button', 'class': 'mk-link', 'data-act': 'menu', 'data-menu': s.id, text: V.label(s) + ' (' + V.needText(V.asks([s.id]).length) + ')' })); });
+      others.forEach(function (s) { o.appendChild(h('button', { type: 'button', 'class': 'mk-link', 'data-act': 'menu', 'data-menu': s.id, text: V.label(s) + ' (' + V.asks([s.id]).length + ' more)' })); });
       host.appendChild(o);
     }
     host.appendChild(h('h2', { 'class': 'mk-dz-tier' }, [h('span', { 'class': 'mk-need-i', html: V.icon('need') }), 'Needs you', h('span', { 'class': 'mk-count', 'data-n': String(asks.length), text: String(asks.length) })]));
@@ -10734,6 +10975,7 @@ var PROTO_KEY = "proto-★system-x1y2z3";
         if (sug) item.appendChild(h('div', { 'class': 'mk-dz-sug' }, [h('span', { 'class': 'mk-chip-sug', text: 'Suggested' }), p.suggest]));
         else item.appendChild(h('div', { 'class': 'mk-dz-none', text: 'No suggestion. Please answer.' }));
         if (p.basis) item.appendChild(h('div', { 'class': 'mk-dz-basis', text: 'Why: ' + p.basis }));
+        if (p.proof) item.appendChild(proofNode(p.proof));
         if (!LOCK) {
           if (sug) { item.appendChild(h('div', { 'class': 'mk-dz-act' }, [dzButton('accept', 'Accept', true), dzButton('change', 'Change'), dzButton('ask', 'Ask')])); item.appendChild(h('div', { 'class': 'mk-dz-box', hidden: true })); }
           else { var bx = boxNode('answer', ''); item.appendChild(bx); bx.appendChild(h('div', { 'class': 'mk-dz-act' }, [dzButton('save', 'Save', true), dzButton('ask', 'Ask')])); }
@@ -10756,27 +10998,48 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     if (assumes.length) host.appendChild(assumeSection(assumes, asks.length, LOCK));
     if (done.length) {
       var sm = h('summary', { html: V.icon('chevron') }); sm.appendChild(D.createTextNode('Decided (' + done.length + ')'));
-      var det = h('details', { 'class': 'mk-dz-done' }, [sm]);
+      var det = h('details', { 'class': 'mk-dz-done', open: (folds['mk-dz-done'] === undefined ? done[0].ai : folds['mk-dz-done']) || null }, [sm]);
       done.forEach(function (p) {
-        det.appendChild(h('div', { 'class': 'mk-dz-di' }, [h('span', { html: V.icon('check') }), h('div', null, [h('div', { 'class': 'mk-dz-di-t', text: p.label }), h('div', { 'class': 'mk-dz-di-v', text: p.text }),
-          h('div', { 'class': 'mk-dz-di-m', text: 'Decided by ' + (p.by || 'a person') + (p.at ? ', ' + V.when(p.at) : '') })])]));
+        det.appendChild(h('div', { 'class': 'mk-dz-di' }, [h('span', { html: V.icon('check') }), h('div', null, [h('button', { type: 'button', 'class': 'mk-dz-q', 'data-act': 'dshow', 'data-id': p.id, title: 'Show in the spec', text: V.one(p.label) }), h('div', { 'class': 'mk-dz-di-v', text: p.text }),
+          p.ai && p.basis ? h('div', { 'class': 'mk-dz-basis', text: 'Why: ' + p.basis }) : null, p.ai ? proofNode(p.proof) : null,
+          h('div', { 'class': 'mk-dz-di-m' }, [p.ai ? h('span', { 'class': 'mk-chip-ai', text: 'AI' }) : null, p.ai ? ' Decided by the AI. Check it. To change it, click the question, then double-click the text' : 'Decided by ' + (p.by || 'a person') + (p.at ? ', ' + V.when(p.at) : '')])])]));
       });
       host.appendChild(det);
     }
     if (!LOCK && open.length) host.appendChild(h('div', { 'class': 'mk-hint', text: 'J and K move between points. A accepts a suggestion.' }));
+    if (host.offsetParent) host.scrollTop = top;
     if (focusIn && keep >= 0) { var items = $$('.mk-dz-item', host), tgt = items[Math.min(keep, items.length - 1)]; if (tgt) tgt.focus(); }
   };
+  // After a rebuild by the AI: what came over from the last version, and each place where the AI changed what a person decided
+  function carrySection() {
+    var s = store.carryState(), n = s.items.length;
+    if (!n && !s.kept && !s.again.length) return null;
+    var box = h('section', { 'class': 'mk-cf', 'aria-label': 'Your earlier decisions' }, [h('h2', { 'class': 'mk-dz-tier' }, ['Your earlier decisions', n ? h('span', { 'class': 'mk-count', text: String(n) }) : null])]);
+    if (s.kept) box.appendChild(h('p', { text: 'The AI made this page again. ' + plural(s.kept, 'decision or comment', 'decisions and comments') + ' of your last version ' + (s.kept === 1 ? 'is' : 'are') + ' kept.' }));
+    if (s.again.length) box.appendChild(h('p', { text: 'Changed after you marked "Looks right". Please look again: ' + s.again.map(V.commentTarget).join(', ') + '.' }));
+    if (n) box.appendChild(h('p', { text: plural(n, 'place', 'places') + ' changed after you decided. Nothing is overwritten. Pick the text that stands.' }));
+    s.items.forEach(function (i) {
+      box.appendChild(h('div', { 'class': 'mk-cf-i', 'data-cf': i.id }, [
+        i.gone ? h('b', { text: i.label }) : h('button', { type: 'button', 'class': 'mk-dz-q', 'data-act': 'dshow', 'data-id': i.id, title: 'Show in the spec', text: i.label }),
+        h('div', null, [h('b', { text: 'You: ' }), i.mine]),
+        h('div', null, [h('b', { text: 'Now: ' }), i.gone ? 'This place is not in the new version' : i.now || '(empty)']),
+        h('div', { 'class': 'mk-dz-act' }, i.gone ? [dzButton('cf-seen', 'OK')] : [dzButton('cf-mine', 'Keep mine', true), dzButton('cf-new', 'Use the new text')])]));
+    });
+    if (s.kept || s.again.length) box.appendChild(h('div', { 'class': 'mk-dz-act', 'data-cf': '' }, [dzButton('cf-seen', 'Hide this message')]));
+    return box;
+  }
   // AI assumptions: folded, one block each, with Accept all. Each item keeps Accept, Change and Ask
   function assumeSection(list, base, LOCK) {
     var sm = h('summary', { html: V.icon('chevron') });
     sm.appendChild(D.createTextNode('AI assumptions (' + list.length + ')'));
-    var det = h('details', { 'class': 'mk-dz-assume' }, [sm]);
+    var det = h('details', { 'class': 'mk-dz-assume', open: folds['mk-dz-assume'] || null }, [sm]);
     det.appendChild(h('p', { 'class': 'mk-dz-sub', text: 'The AI chose these from the requirement, the source or the prototype. Each shows its reason. Accept all of them, or change the ones that are wrong.' }));
     if (!LOCK) det.appendChild(h('div', { 'class': 'mk-dz-act' }, [h('button', { type: 'button', 'class': 'mk-btn mk-btn-sm mk-btn-pri', 'data-act': 'accept-all', text: 'Accept all ' + list.length })]));
     list.forEach(function (p, j) {
       var g = groupOf(p);
       var item = h('div', { 'class': 'mk-dz-item mk-dz-item-a', tabindex: '0', 'data-i': String(base + j), 'data-pid': p.id, 'data-kind': 'sug' }, [
-        h('button', { type: 'button', 'class': 'mk-dz-q', 'data-act': 'show', title: 'Show in the spec', text: (g.k ? g.k + ' ' : '') + V.one(p.label) }),
+        h('button', { type: 'button', 'class': 'mk-dz-q mk-dz-qn', 'data-act': 'show', title: 'Show in the spec' }, [h('span', { 'class': 'mk-dz-n', text: (j + 1) + '.' }), h('span', { text: V.one(p.label) })]),
+        h('div', { 'class': 'mk-dz-basis', text: 'In: ' + g.label }),
         h('div', { 'class': 'mk-dz-sug' }, [h('span', { 'class': 'mk-chip-ai', text: 'AI' }), p.suggest])]);
       if (p.basis) item.appendChild(h('div', { 'class': 'mk-dz-basis', text: 'Why: ' + p.basis }));
       if (!LOCK) { item.appendChild(h('div', { 'class': 'mk-dz-act' }, [dzButton('accept', 'Accept'), dzButton('change', 'Change'), dzButton('ask', 'Ask')])); item.appendChild(h('div', { 'class': 'mk-dz-box', hidden: true })); }
@@ -10825,13 +11088,13 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     nav.hidden = list.length < 2;
     nav.innerHTML = '';
     if (nav.hidden) return;
-    var needs = function (s) { return store.locked() ? 0 : V.asks([s.id]).length; };
+    var needs = function (s) { return store.locked() ? 0 : V.asks(V.decideScope(s.id)).length; }, prod = V.M().product ? V.asks(['product']).length : 0;
     nav.appendChild(h('span', { 'class': 'mk-sn-l', text: 'Screens' }));
     var row = h('div', { 'class': 'mk-sn-row' });
     list.forEach(function (s) {
       var n = needs(s), start = s.id === V.startId;
       row.appendChild(h('button', { type: 'button', 'class': 'mk-sn', 'data-menu': s.id, 'aria-current': s.id === now ? 'page' : null,
-        title: (start ? 'Start screen. ' : '') + (s.id === now ? 'You are here. Click to go back to its first view' : 'Go to this screen') + (n ? '. ' + V.needText(n) : '') }, [
+        title: (start ? 'Start screen. ' : '') + (s.id === now ? 'You are here. Click to go back to its first view' : 'Go to this screen') + (n ? '. ' + V.needText(n) + (prod ? ': ' + (n - prod) + ' on this screen, ' + prod + ' for the product' : '') : '') }, [
         start ? h('span', { 'class': 'mk-sn-home', role: 'img', 'aria-label': 'Start screen:', html: V.icon('home') }) : null,
         h('span', { text: V.label(s) }),
         n ? h('span', { 'class': 'mk-count', 'aria-label': V.needText(n), text: String(n) }) : null
@@ -11316,6 +11579,14 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     el.removeAttribute(attr); void el.offsetWidth; el.setAttribute(attr, '');
     setTimeout(function () { el.removeAttribute(attr); }, 650);
   };
+  // The place that a jump goes to: a strong box for 6 seconds, so that a person has the time to find it. A new jump moves it
+  var found = null, foundTimer = 0;
+  V.markFound = function (el) {
+    clearTimeout(foundTimer);
+    if (found) found.removeAttribute('data-ui-found');
+    found = el; void el.offsetWidth; el.setAttribute('data-ui-found', '');
+    foundTimer = setTimeout(function () { el.removeAttribute('data-ui-found'); found = null; }, 6000);
+  };
   function scrollToEl(el, center) {
     var body = V.specBody(), r = el.getBoundingClientRect(), a = body.getBoundingClientRect();
     body.scrollTop += center ? (r.top - a.top) - (a.height / 2 - Math.min(r.height, a.height) / 2) : (r.top - a.top) - 12;
@@ -11334,7 +11605,7 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     if (card) { if (!(opts && opts.noScroll)) scrollToEl(card); V.flashEl(card); }
     if (!(opts && opts.noProto)) V.flashProto(k);
   };
-  // Show one element of the spec: its layer, its function card or its folded part, then scroll and outline
+  // Show one element of the spec: its layer, its function card or its folded part, then scroll and mark it
   V.goTo = function (id, switchScreen) {
     var el = V.byId(id);
     if (!el) return false;
@@ -11351,7 +11622,7 @@ var PROTO_KEY = "proto-★system-x1y2z3";
     }
     var bn = el.closest('section[data-part="build-notes"]'); if (bn) V.toggleOpen(bn, true);
     V.refresh();
-    scrollToEl(el, true); V.flashEl(el);
+    scrollToEl(el, true); V.markFound(el);
     return true;
   };
 })(window.MeerkatCore, window.MeerkatShell.store, window.MeerkatShell.view);
@@ -11872,6 +12143,11 @@ var PROTO_KEY = "proto-★system-x1y2z3";
   };
   A.comment = function (on, type, text) { return run('comment', on, { type: type, text: text }, type === 'question' ? 'Question added' : 'Comment added'); };
   A.resolve = function (cid) { return run('resolve', cid, {}); };
+  // A place where the AI changed what a person decided: the person picks. Only a pick needs a name
+  A.settle = function (id, how) {
+    var go = function (n) { store.settle(id, how, n); V.setStatus(store.save()); V.refresh(); };
+    if (how === 'seen') go(''); else withAuthor(go, function () { V.refresh(); });
+  };
   A.toggleOk = function (fnEl) {
     if (fnEl.getAttribute('data-review') === 'ok') {
       store.unsetOk(fnEl); V.setStatus(store.save()); V.refresh();
@@ -12721,6 +12997,8 @@ var PROTO_KEY = "proto-★system-x1y2z3";
       else if (a === 'cancel') V.renderDecide();
       else if (a === 'resolve' && item) A.resolve(item.getAttribute('data-cid'));
       else if (a === 'cshow' && item) V.goTo(item.getAttribute('data-on'), switchScreen);
+      else if (a.indexOf('cf-') === 0) A.settle(b.closest('[data-cf]').getAttribute('data-cf'), a.slice(3));
+      else if (a === 'dshow') V.goTo(b.getAttribute('data-id'), switchScreen);
       else if (a === 'menu') switchScreen(b.getAttribute('data-menu'));
     });
     dp.addEventListener('keydown', function (e) {
@@ -12734,7 +13012,7 @@ var PROTO_KEY = "proto-★system-x1y2z3";
       var items = $$('.mk-dz-item', dp), cur = t.closest ? t.closest('.mk-dz-item') : null, i = items.indexOf(cur);
       if (e.key === 'j' || (e.key === 'ArrowDown' && cur === t)) { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
       else if (e.key === 'k' || (e.key === 'ArrowUp' && cur === t)) { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
-      else if (e.key === 'a' && cur && !store.locked()) { var p = V.point(cur.getAttribute('data-i')); if (p && p.suggest) { e.preventDefault(); A.accept(p.id); } }
+      else if (e.key === 'a' && cur && !store.locked() && cur.hasAttribute('data-i')) { var p = V.point(cur.getAttribute('data-i')); if (p && p.suggest) { e.preventDefault(); A.accept(p.id); } }
       else if (e.key === 'c' && cur && !store.locked() && cur.hasAttribute('data-i')) { e.preventDefault(); V.openBox(cur, 'change'); }
     });
   }
@@ -12750,6 +13028,8 @@ var PROTO_KEY = "proto-★system-x1y2z3";
   })();
   store.init(specBody);
   V.setStatus(store.loadSaved());
+  var took = store.carry(), left = took ? store.carryState().items.length : 0;
+  if (took) V.setStatus(took);
   bind();
   V.updateFooter();
   var w = parseInt(store.pref('panelW'), 10); V.setPanelW(w > 0 ? w : 480, false);
@@ -12765,8 +13045,9 @@ var PROTO_KEY = "proto-★system-x1y2z3";
   V.setScenario(hm ? hm[1] : (bodySc || 'default'), true);
   // A script can change data-scenario on <body> later. The prototype follows it
   new MutationObserver(function () { var v = B.getAttribute('data-scenario') || 'default'; if (v !== V.scenario()) V.setScenario(v); }).observe(B, { attributes: true, attributeFilter: ['data-scenario'] });
-  V.setTab(store.locked() ? 'spec' : (store.pref('tab') || 'decide'));
+  V.setTab(store.locked() ? 'spec' : left ? 'decide' : (store.pref('tab') || 'decide'));
   V.refresh();
+  if (took) V.toast('Your earlier decisions are kept.' + (left ? ' ' + V.plural(left, 'place needs', 'places need') + ' your choice in Decide.' : ''));
   $('#firstTip').hidden = store.locked() || store.pref('tip') === '1';
 
   /* ---------- Window functions: the prototype helpers and the scripts use them ---------- */
