@@ -307,7 +307,7 @@
   // What a person decided, and the questions that the AI answered: a person must be able to find and check those
   function decided(layers) {
     return C.values(V.M()).filter(function (x) { return (x.v.state === 'done' || (x.v.isQ && x.v.state === 'text')) && x.v.id && layers.indexOf(x.layer === 'product' ? 'product' : x.screen) >= 0; })
-      .map(function (x) { return { id: x.v.id, label: V.labelOf(x.v.id), text: x.v.text, by: x.v.by, at: x.v.at, ai: x.v.state !== 'done', basis: x.v.basis, proof: x.v.proof }; })
+      .map(function (x) { return { id: x.v.id, label: V.labelOf(x.v.id), text: x.v.text, by: x.v.by, at: x.v.at, ai: x.v.state !== 'done', basis: x.v.basis, proof: x.v.proof, other: x.v.aiAnswer && V.one(x.v.aiAnswer) !== V.one(x.v.text) ? x.v.aiAnswer : '' }; })
       .sort(function (a, b) { return b.ai - a.ai; });
   }
   function scopeComments() {
@@ -350,6 +350,14 @@
       })));
     }
     return box;
+  }
+  // The proof of a decided answer: one green button, the same for an answer of the AI and of a person
+  function proofFold(p) {
+    if (!p.proof) return null;
+    var sm = h('summary', { html: V.icon('chevron') }), box = proofNode(p.proof);
+    sm.appendChild(D.createTextNode('Show the proof'));
+    if (p.other) box.insertBefore(h('p', { 'class': 'mk-pf-other', text: 'Your answer is different. This is the proof of the AI suggestion: ' + p.other }), box.firstChild);
+    return h('details', { 'class': 'mk-pf-fold' }, [sm, box]);
   }
   function boxNode(mode, value) {
     var ta = h('textarea', { rows: '1', 'aria-label': mode === 'ask' ? 'Your question' : 'Your answer', placeholder: mode === 'ask' ? 'Your question for the author' : 'Your answer' });
@@ -422,7 +430,7 @@
       var det = h('details', { 'class': 'mk-dz-done', open: (folds['mk-dz-done'] === undefined ? done[0].ai : folds['mk-dz-done']) || null }, [sm]);
       done.forEach(function (p) {
         det.appendChild(h('div', { 'class': 'mk-dz-di' }, [h('span', { html: V.icon('check') }), h('div', null, [h('button', { type: 'button', 'class': 'mk-dz-q', 'data-act': 'dshow', 'data-id': p.id, title: 'Show in the spec', text: V.one(p.label) }), h('div', { 'class': 'mk-dz-di-v', text: p.text }),
-          p.ai && p.basis ? h('div', { 'class': 'mk-dz-basis', text: 'Why: ' + p.basis }) : null, p.ai ? proofNode(p.proof) : null,
+          p.basis && (p.ai || (p.proof && !p.other)) ? h('div', { 'class': 'mk-dz-basis', text: 'Why: ' + p.basis }) : null, proofFold(p),
           h('div', { 'class': 'mk-dz-di-m' }, [p.ai ? h('span', { 'class': 'mk-chip-ai', text: 'AI' }) : null, p.ai ? ' Decided by the AI. Check it. To change it, click the question, then double-click the text' : 'Decided by ' + (p.by || 'a person') + (p.at ? ', ' + V.when(p.at) : '')])])]));
       });
       host.appendChild(det);

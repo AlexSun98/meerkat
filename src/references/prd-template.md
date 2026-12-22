@@ -275,11 +275,12 @@ Code | The price uses the start day today | src/price.ts:42"></li>
 |---|---|---|
 | `data-basis` | The reason, in one line | 30 words |
 | `data-evidence` | One fact on each line: `Source \| what it says \| where` | 3 facts, 20 words each |
-| `data-example` | The case. Then rows with `\|`, the header first. Then `So:` and `Checked:` | 5 rows, 4 columns, 25 words for a sentence |
+| `data-example` | The case. Then rows with `\|`, the header first. Then `So:` and `Checked:` | 5 rows, 4 columns, 25 words for a sentence, 5 words for a cell |
 
 - **Source** is one or two words: Law, Code, Ticket, Requirement, Test. **Where** is a link, or a file and its line.
 - Put `*` before the header of the column that shows your answer. The page marks that column in green.
 - Compare the ways in columns: today, after, and what the source gives. Put the cases in rows. Two or three rows are enough.
+- Tell one story about one person or one thing. A cell holds the value that a person sees, such as `$42`. The reason goes in `So:`.
 - Give an example when the answer changes a number, a date, a rule or an amount that a person sees. Skip it for a label or a colour.
 - Get each number from a run or a calculation in code, never from your head. `Checked:` says which one, and the date.
   When you did not run the product, write "Not run".
@@ -287,7 +288,9 @@ Code | The price uses the start day today | src/price.ts:42"></li>
 - No source? Write `Not proven | what you looked at`. The page shows it in orange. Never make a source fit.
 - Sample data is made up. Put no real name and no real pay amount in an example.
 
-`check-consistency.js` warns about an answer in Needs you with no proof, and about a proof over the limits.
+`check-consistency.js` fails on an answer in Needs you with no proof, on an AI assumption with a proof, and on a proof over the limits.
+It also fails on a fact with no place (only `Not proven` needs none), on a table with no `*` column, and on success metrics with an open point.
+To pass the check on an AI assumption, choose: you are sure, so remove the proof. You are not sure, so add `data-ask`.
 
 Put each question in the lowest layer that owns it: a function, then a screen, then the product.
 Put each non-blocking question of `plan.md` into the page this way. Do not leave it only in your report.

@@ -117,15 +117,28 @@ expect("tier: blanks and questions always need a person", op.filter((o) => o.sta
   const q = byId("orders.f2.q1").proof;
   expect("proof: each line is a fact with its source and place, and the example is a table with the suggested column marked", q.facts.length === 2 && q.facts[0].source === "Requirement" && q.facts[0].where === "https://example.com/requirement#line-3" && q.facts[1].where === "" &&
     q.example.about === "One customer phones twice for the same date." && q.example.head.map((c) => c.text + (c.pick ? "*" : "")).join() === "Call,Two drafts*,One draft" && q.example.rows.length === 2 && q.example.rows[1][2] === "Stopped" && /second call is lost/.test(q.example.so) && q.example.checked === "by hand. Not run", JSON.stringify(q));
-  const warns = (change) => C.check(load(change).model, CODE).filter((r) => r.level === "WARN" && /proof/.test(r.msg)).map((r) => r.msg);
+  const warns = (change) => C.check(load(change).model, CODE).filter((r) => r.level === "FAIL" && /proof/.test(r.msg)).map((r) => r.msg);
   const bare = (s) => s.replace(/ data-(evidence|example)="[^"]*"/g, "");
   const all = warns(bare);
-  expect("check: an answer that needs a person and has no proof is a WARN with its id", all.length === 1 && ["product.q1", "orders.f2.who", "orders.f2.q1"].every((i) => all[0].includes(i)) && !warns().length, JSON.stringify([all, warns()]));
+  expect("check: an answer that needs a person and has no proof is a FAIL with its id", all.length === 1 && ["product.q1", "orders.f2.who", "orders.f2.q1"].every((i) => all[0].includes(i)) && !warns().length, JSON.stringify([all, warns()]));
   expect("check: an AI assumption and a question with no suggestion need no proof", /^3 answers/.test(all[0]) && !all[0].includes("orders.q1") && !all[0].includes("orders.access"), all[0]);
   const byAi = warns((s) => bare(s).replace('data-edit data-suggest="Yes" data-basis="The requirement does not limit it"></li>', 'data-edit data-basis="The requirement does not limit it">Yes, two drafts</li>'));
   expect("check: a question that the AI answered still needs its proof", byAi.length === 1 && byAi[0].includes("orders.f2.q1"), JSON.stringify(byAi));
+  // A proof costs reading time. On an AI assumption it says that the AI is not sure, and then a person must decide
+  const onAssume = warns((s) => s.replace("data-edit data-ask data-suggest=\"Sales staff\"", "data-edit data-suggest=\"Sales staff\""));
+  expect("check: a proof on an AI assumption is a FAIL with its id", onAssume.length === 1 && /^1 AI assumptions have a proof: orders\.f2\.who/.test(onAssume[0]), JSON.stringify(onAssume));
   const long = warns((s) => s.replace("Checked: by hand. Not run", "").replace("Second | Draft B | Stopped", "Second | Draft B").replace("No line limits the number of drafts", "word ".repeat(21)).replace('data-basis="The requirement does not limit it"', 'data-basis="' + "word ".repeat(31) + '"'));
-  expect("check: a proof that is too long, has a broken row, or does not say how it was checked is a WARN", long.length === 4 && [/31 words/, /21 words/, /Checked:/, /same number of cells/].every((x) => long.some((l) => x.test(l))), JSON.stringify(long));
+  expect("check: a proof that is too long, has a broken row, or does not say how it was checked is a FAIL", long.length === 4 && [/31 words/, /21 words/, /Checked:/, /same number of cells/].every((x) => long.some((l) => x.test(l))), JSON.stringify(long));
+  // A fact that nobody can look up asks for trust, and a table with no marked column does not say which answer it proves
+  const noPlace = warns((s) => s.replace("Sales staff take the phone orders | requirement, line 2", "Sales staff take the phone orders"));
+  expect("check: a fact with no place to look it up is a FAIL", noPlace.length === 1 && /orders\.f2\.who/.test(noPlace[0]) && /no place/.test(noPlace[0]), JSON.stringify(noPlace));
+  const honest = warns((s) => s.replace("Requirement | Sales staff take the phone orders | requirement, line 2", "Not proven | Nobody wrote down who takes the orders"));
+  expect("check: Not proven needs no place", honest.length === 0, JSON.stringify(honest));
+  const noPick = warns((s) => s.replace(/\| \*Two drafts/, "| Two drafts"));
+  expect("check: an example with no marked answer column is a FAIL", noPick.length === 1 && /one column/.test(noPick[0]), JSON.stringify(noPick));
+  // A cell with a sentence makes the reader compare sentences. A value can be compared at a glance
+  const wordy = warns((s) => s.replace("Second | Draft B | Stopped", "Second | Draft B | No draft is open, so the call is lost"));
+  expect("check: a cell of the example that explains and does not show a value is a FAIL", wordy.length === 1 && /No draft is open/.test(wordy[0]) && /5 words/.test(wordy[0]), JSON.stringify(wordy));
 }
 expect("openPoints: 31 in the fixture", op.length === 31, String(op.length));
 expect("openPoints: each kind: a suggestion, a blank, a question", byId("orders.f2.who").state === "sug" && byId("orders.flow.draft-2.condition").state === "blank" && byId("orders.q1").state === "q");
@@ -139,8 +152,8 @@ expect("openPoints: a cell gives a full question that names its row", byId("orde
   const sug = load((s) => s.replace(/(<section data-part="metrics">)[\s\S]*?<\/section>/, '$1<h3>Success metrics</h3><table><thead><tr><th data-col="metric">Metric</th><th data-col="target">Target</th></tr></thead>' +
     '<tbody><tr><td data-edit data-suggest="Orders lost in a month" data-basis="b"></td><td data-edit></td></tr></tbody></table></section>')).model;
   // Success metrics are the job of the product owner: the page must never ask its reader for them
-  const asked = (mm) => C.check(mm, CODE).filter((r) => r.level === "WARN" && /success metrics have 2 open points/.test(r.msg)).length;
-  expect("metrics: the suggested action is text and no open point, and a metric to fill in is a WARN", !op.some((o) => o.part === "metrics") && asked(sug) === 1 && asked(m) === 0);
+  const asked = (mm) => C.check(mm, CODE).filter((r) => r.level === "FAIL" && /success metrics have 2 open points/.test(r.msg)).length;
+  expect("metrics: the suggested action is text and no open point, and a metric to fill in is a FAIL", !op.some((o) => o.part === "metrics") && asked(sug) === 1 && asked(m) === 0);
   const at = (mm, id) => (C.openPoints(mm).find((p) => p.part === "metrics" && p.id.endsWith(id)) || {}).label;
   expect("openPoints: a suggested row name is used in the question", at(sug, ".metric") && at(sug, ".target") === 'What is the target for "Orders lost in a month"?', String(at(sug, ".target")));
   expect("openPoints: no question shows an id of the file", [m, sug].every((x) => C.openPoints(x).every((p) => !/\brow r?\d|\.f\d|-\d+\.\d/.test(p.label) && /\?/.test(p.label) && p.label.split(" ").length > 3)));
@@ -274,7 +287,7 @@ const err = (text) => { try { C.parseReview(text); return null; } catch (e) { re
   const r = C.applyReview(sp.tree, p, {});
   const out = H.serialize(sp.root);
   expect("applyReview: applied, unknown and conflicts are counted", r.applied.length === 8 && r.unknown.length === 1 && r.conflicts.length === 1, [r.applied.length, r.skipped.length, r.unknown.length, r.conflicts.length].join("/"));
-  expect("applyReview: accept writes the suggestion as the person's text and removes data-suggest", /<div data-part="who" data-edit data-basis="[^"]*" data-evidence="[^"]*" data-id="orders.f2.who" data-user-edited="1" data-by="Ben" data-at="2026-12-02T10:00:00Z">Sales staff<\/div>/.test(out));
+  expect("applyReview: accept writes the suggestion as the person's text and removes data-suggest", /<div data-part="who" data-edit data-basis="[^"]*" data-evidence="[^"]*" data-id="orders.f2.who" data-user-edited="1" data-by="Ben" data-at="2026-12-02T10:00:00Z" data-ai-answer="Sales staff">Sales staff<\/div>/.test(out));
   expect("applyReview: a text of another person is a conflict and stays", (r.conflicts[0] || {}).id === "product.users.sales-staff.what-they-do-here" && out.includes(">Find and create orders<") && !out.includes("Only find orders"));
   expect("applyReview: the unknown id is named with its line", (r.unknown[0] || {}).id === "orders.f9.nothing" && r.unknown[0].line === 12);
   expect("applyReview: a comment goes into the comments aside of the screen of its target", /<aside data-part="comments" hidden>\s*<div class="comment"[^>]*>Is the reference unique per customer\?<\/div>\s*<div class="comment" data-id="c-\d+-ben" data-on="orders.f2" data-type="question" data-by="Ben"/.test(out));

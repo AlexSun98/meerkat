@@ -195,14 +195,14 @@ An element with no `data-id` still works in the page. The review text leaves it 
 
 - Base a suggestion on the requirement, the prototype or the source. With no basis, write no `data-suggest`.
 - Never write a suggestion as the text of the element. Text reads as a decision.
-- Accept writes the suggestion as the text, sets `data-user-edited="1"`, `data-by`, `data-at`, and removes `data-suggest`.
+- Accept writes the suggestion as the text, sets `data-user-edited="1"`, `data-by`, `data-at`, and removes `data-suggest`. With a proof, `data-ai-answer` keeps the suggestion.
 - Never overwrite an element with `data-user-edited`. Put `data-agent-edited="1"` on each element that you change by chat.
 - The Decide tab has "Needs you" first (blanks, questions, suggestions with `data-ask`), grouped by function, with "Screen" and "Product".
   Below it, folded, "AI assumptions" with Accept all. The items have the numbers 1, 2, 3 and the name of their function.
   All counts are Needs you. The tab, the rail and the screen switch count the screen plus the product.
 - A click on a question goes to its place in the spec. A pink box marks the place for 6 seconds. The tab also lists open questions and change requests.
-  At the end, "Decided" lists what a person decided. It also lists each question that you answered by chat.
-  Such a question shows its `data-basis`, its proof and the mark "Decided by the AI".
+  At the end, "Decided" lists what a person decided. It also lists each question that you answered by chat. Both have a green "Show the proof" button.
+  A question that you answered has the mark "Decided by the AI".
   Answer a question by chat only when the person asks you to decide it.
 - An orange "!" marks what needs a person: cards, folded sections, values, badges. The Product and Spec tabs have a bar with Previous and Next. It goes through the items in the order of the Decide tab.
 - Each "Done when" line has a tag for where its test runs: Storybook (no `data-level`, or `story`), E2E or Person.

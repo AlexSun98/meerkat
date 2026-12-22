@@ -154,6 +154,14 @@ const TEST = `<script>
     qe.removeAttribute('data-suggest'); setT(qe, 'Yes, two drafts'); MeerkatShell.store.changed(); V.refresh();
     out.ai.after = byAi(); D.querySelector('#decidePane [data-act="dshow"][data-id="orders.f2.q1"]').click(); await wait(200); out.ai.goes = marked();
     qe = V.byId('orders.f2.q1'); setT(qe, ''); qe.setAttribute('data-suggest', qs); MeerkatShell.store.changed(); Meerkat.setTab('decide'); V.closeAllSections(); V.refresh(); await wait(100); out.ai.end = byAi();
+    // After a person decided, the proof stays behind the same green button as for an answer of the AI. Before, it was gone after Accept
+    var foldOf = function (t) { qe = V.byId('orders.f2.q1'); qe.removeAttribute('data-suggest'); qe.setAttribute('data-user-edited', '1'); qe.setAttribute('data-ai-answer', qs); setT(qe, t); MeerkatShell.store.changed(); V.refresh();
+      var f = D.querySelector('#decidePane [data-act="dshow"][data-id="orders.f2.q1"]').parentNode.querySelector('.mk-pf-fold'); return f && { open: f.open, label: f.querySelector('summary').textContent, color: getComputedStyle(f.querySelector('summary')).backgroundColor, other: !!f.querySelector('.mk-pf-other'), proof: f.querySelector('.mk-pf').textContent }; };
+    out.kept = { same: foldOf(qs), other: foldOf('No, one draft') };
+    qe.removeAttribute('data-user-edited'); qe.removeAttribute('data-ai-answer'); setT(qe, 'Yes, two drafts'); MeerkatShell.store.changed(); V.refresh();
+    var af = D.querySelector('#decidePane [data-act="dshow"][data-id="orders.f2.q1"]').parentNode.querySelector('.mk-pf-fold');
+    out.kept.ai = af && [af.open, af.querySelector('summary').textContent, getComputedStyle(af.querySelector('summary')).backgroundColor].join();
+    qe = V.byId('orders.f2.q1'); setT(qe, ''); qe.setAttribute('data-suggest', qs); MeerkatShell.store.changed(); V.refresh(); await wait(100);
     var allBtn = D.querySelector('#decidePane [data-act="accept-all"]');
     out.tier.hasAll = !!allBtn;
     if (allBtn) { allBtn.click(); await wait(400); }
@@ -248,6 +256,9 @@ expect("Accept keeps the AI assumptions open, and the next item takes the place 
 expect("after a jump to the spec, the Decide tab is open at the same place, and a closed list stays closed", r.fold.back && r.fold.top > 0 && r.fold.closed, JSON.stringify(r.fold));
 expect("Needs you shows the proof: a table with the suggested column in green, the point, and a source to open", r.pf && r.pf.pick === "Two drafts,Draft A,Draft B" && r.pf.color === "rgb(181, 242, 106)" && /second call is lost/.test(r.pf.so) && r.pf.link === "https://example.com/requirement#line-3" && r.pf.own === "_blank" && r.pf.none === 1 && r.pf.wide && r.pf.saved, JSON.stringify(r.pf));
 expect("a source that is no web address is text, and an AI assumption shows no proof", r.pf && r.pf.links === 0 && r.pf.place === "requirement, whole text" && r.pf.asm === 0, JSON.stringify(r.pf));
+expect("an accepted answer keeps its proof in the Decided list, behind a green button", r.kept.same && !r.kept.same.open && r.kept.same.label === "Show the proof" && r.kept.same.color === "rgb(181, 242, 106)" && !r.kept.same.other && /second call is lost/.test(r.kept.same.proof), JSON.stringify(r.kept));
+expect("an answer of the AI has the same button as an answer of a person", r.kept.ai === "false,Show the proof,rgb(181, 242, 106)", JSON.stringify(r.kept.ai));
+expect("a different answer of a person says that the proof belongs to the AI suggestion", r.kept.other && r.kept.other.label === "Show the proof" && r.kept.other.other && /Your answer is different/.test(r.kept.other.proof), JSON.stringify(r.kept));
 expect("a question that the AI answered shows its proof in the Decided list", /second call is lost/.test(r.ai.after), r.ai.after);
 expect("a question that the AI answered is in the Decided list with its reason, and a click goes to it", !r.ai.before && /Yes, two drafts/.test(r.ai.after) && /Why: The requirement does not limit it/.test(r.ai.after) && /Decided by the AI/.test(r.ai.after) && r.ai.goes === "orders.f2.q1" && !r.ai.end, JSON.stringify(r.ai));
 expect("Accept all clears every AI assumption of the screen and the product, and leaves Needs you alone", r.tier.hasAll && r.tier.after === 0 && r.tier.asksAfter === r.tier.asks, JSON.stringify(r.tier));

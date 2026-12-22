@@ -269,15 +269,21 @@ body[data-lock="deliver"] #specBody [data-edit][data-optional]:empty::after{cont
 .mk-pf li span{min-width:0}
 .mk-pf code{font:12px/1.4 var(--mk-mono);color:var(--mk-muted);overflow-wrap:anywhere}
 .mk-pf a{color:var(--mk-accent-strong);text-decoration:underline}
+.mk-pf-fold{margin:6px 0}
+.mk-pf-fold > summary{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px 0 6px;border:1.5px solid var(--mk-ink);border-radius:var(--mk-r1);background:var(--mk-lime);color:var(--mk-ink);font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.mk-pf-fold > summary::-webkit-details-marker{display:none}
+.mk-dz-di .mk-pf-fold > summary .mk-ico{width:14px;height:14px;margin:0;color:inherit;transition:transform 150ms var(--mk-ease)}
+.mk-dz-di .mk-pf-fold[open] > summary .mk-ico{transform:rotate(90deg)}
+.mk-pf .mk-pf-other{margin-bottom:8px;font-weight:600;color:var(--mk-amber-text)}
 .mk-dz-none{margin-top:4px;font-size:12px;color:var(--mk-muted)}
 .mk-dz-act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .mk-dz-box{margin-top:8px;display:flex;flex-direction:column;gap:6px}
 .mk-dz-box textarea{min-height:36px}
 .mk-dz-done{margin-top:8px;border-top:1px solid var(--mk-line-soft);padding-top:8px}
-.mk-dz-done summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mk-text-2);padding:4px 0;list-style:none;display:flex;align-items:center;gap:6px}
-.mk-dz-done summary::-webkit-details-marker{display:none}
-.mk-dz-done summary .mk-ico{width:14px;height:14px;transition:transform 150ms var(--mk-ease)}
-.mk-dz-done[open] summary .mk-ico{transform:rotate(90deg)}
+.mk-dz-done > summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mk-text-2);padding:4px 0;list-style:none;display:flex;align-items:center;gap:6px}
+.mk-dz-done > summary::-webkit-details-marker{display:none}
+.mk-dz-done > summary .mk-ico{width:14px;height:14px;transition:transform 150ms var(--mk-ease)}
+.mk-dz-done[open] > summary .mk-ico{transform:rotate(90deg)}
 .mk-dz-di{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--mk-line-soft);font-size:13px}
 .mk-dz-di:first-of-type{border-top:0}
 .mk-dz-di .mk-ico{color:var(--mk-faint);margin-top:2px}
@@ -418,7 +424,7 @@ body[data-lock="deliver"] .mk-edit-only{display:none !important}
 #specAside .mk-fn-meta,#specAside .mk-okby,#specAside .mk-cmt-h,#specAside .mk-sg-b,#specAside .mk-rollup-sub,#specAside .mk-pane-end h4,#specAside .mk-us-bar{font-size:13px}
 #specAside #specBody [data-ui-st="blank"]::after,#specAside #specBody [data-edit][data-optional]:empty::after{font-size:13px}
 #specAside .mk-cmt,#specAside .mk-dz-di,#specAside .mk-dz-prog{font-size:14px}
-#specAside .mk-dz-q,#specAside .mk-ac,#specAside .mk-dz-done summary{font-size:15px}
+#specAside .mk-dz-q,#specAside .mk-ac,#specAside .mk-dz-done > summary{font-size:15px}
 #specAside .mk-dz-sub,#specAside .mk-dz-basis,#specAside .mk-dz-none,#specAside .mk-dz-di-m,#specAside .mk-hint,#specAside .mk-other,#specAside .mk-bd-states,#specAside .mk-bd-blk,#specAside .mk-bd-comp,#specAside .mk-bd-lvl{font-size:13px}
 #specAside .mk-form label{font-size:13px}
 #specAside .mk-form input,#specAside .mk-form textarea,#specAside .mk-dz-box textarea{font-size:15px}

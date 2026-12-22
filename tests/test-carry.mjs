@@ -46,7 +46,7 @@ const swap = (a, b) => { if (s2.split(a).length !== 2) throw new Error("found " 
 const el = (id) => s2.match(new RegExp('<(\\w+)\\b[^>]*\\sdata-id="' + id.replace(/\./g, "\\.") + '"[^>]*>[\\s\\S]*?</\\1>'))[0];
 swap(el("orders.f2.who"), el("orders.f2.who").replace('data-suggest="Sales staff"', 'data-suggest="Sales manager only"'));
 swap(el("product.q1"), el("product.q1").replace(/ data-suggest="[^"]*"/, "").replace("></li>", ">No approval step</li>"));
-swap(el("orders.q1"), el("orders.q1").replace("></li>", ">Yes, greyed out</li>"));
+swap(el("orders.q1"), el("orders.q1").replace("></li>", ' data-evidence="Not proven | The requirement has no line about cancelled orders">Yes, greyed out</li>'));
 swap(el("orders.f3.priority"), "");
 fs.writeFileSync(specFile, s2, "utf8");
 const b2 = build();

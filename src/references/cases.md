@@ -98,6 +98,8 @@ Change only `src/spec.html`. Change the prototype only when the user agrees to i
    - Put `data-agent-edited="1"` on each `[data-edit]` element that you change.
    - A value from the user is text: write it and remove `data-suggest`. A value that you propose goes into
      `data-suggest`, with its reason in `data-basis`. When the user asks you to decide, add the proof (`prd-template.md`, "Proof").
+   - An answer to an open point that the user gives in chat is a decision of the user. Save it as a review text with
+     `accept <id>` or `answer <id> :: <text>` and the name of the user, then do Case B. The gate then protects it. Do not ask again.
    - Do not overwrite an element that has `data-user-edited`. List the conflict and let the user decide.
    - Do not change a `data-id` or a `data-ac`. A new criterion takes the next free number of its function.
    - Do not change a components part.
